@@ -7737,3 +7737,342 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   font-size: clamp(36px, 4.4vw, 58px);
   line-height: 1.08;
 }
+
+/* ============================================================================
+   PRICING
+   Two plan cards, an add-ons strip, the Enterprise block, the Founding Member line
+   and the FAQ. Boxes are the site's ink-outlined squares; the one dark box is
+   Enterprise, the way the terminal itself is the one dark node in the home page's
+   diagram. Every figure is written by tools/build-pricing.py from tools/pricing.json.
+   ========================================================================== */
+.minimal main.page > #plans { padding-top: 40px; }
+.minimal .pr-head .pr-switches { align-self: end; justify-self: end; }
+
+.pr-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.pr-switches[hidden] { display: none; }
+.pr-seg {
+  display: inline-flex;
+  border: 1px solid var(--text);
+  background: #fff;
+}
+.pr-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pr-seg button + button { border-left: 1px solid var(--text); }
+.pr-seg button:hover { color: var(--text); }
+.pr-seg button[aria-pressed="true"] { background: var(--text); color: #fff; }
+.pr-seg button:focus-visible { outline: 2px solid #9810fa; outline-offset: 2px; }
+.pr-save {
+  color: #9810fa;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+}
+.pr-seg button[aria-pressed="true"] .pr-save { color: #d9b3ff; }
+
+.pr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.pr-plan {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px 28px 24px;
+  border: 1px solid var(--text);
+  background: #fff;
+  scroll-margin-top: 96px;
+}
+/* One pixel heavier than its neighbour, drawn inside so the two cards stay level. */
+.pr-plan-featured { box-shadow: inset 0 0 0 1px var(--text); }
+.pr-plan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.minimal .pr-plan-name {
+  margin: 0;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.pr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+  padding: 0 9px;
+  background: var(--text);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pr-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9810fa;
+}
+.minimal .pr-plan-line {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.minimal .pr-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 22px 0 0;
+  padding-top: 20px;
+  background: var(--dash-h) left top / 8px 1px repeat-x;
+  color: var(--text);
+}
+.pr-amount {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(36px, 3.6vw, 46px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.pr-per {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.minimal .pr-billing {
+  margin: 10px 0 0;
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.minimal .pr-cta {
+  align-self: flex-start;
+  margin-top: 20px;
+}
+.minimal .pr-cta:not(.primary) { border-color: var(--text); }
+/* Between the phone and the wide layout one tagline wraps and the other may not;
+   two lines reserved keeps the two prices level. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .minimal .pr-plan-line { min-height: 3.2em; }
+}
+.pr-features {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pr-features li {
+  position: relative;
+  padding: 10px 0 10px 20px;
+  background: var(--dash-h) left top / 8px 1px repeat-x;
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 22px;
+}
+.pr-features li::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--text);
+}
+.pr-features li:first-child { font-weight: 600; }
+.pr-plan:not(.pr-plan-featured) .pr-features li:first-child { font-weight: 400; }
+
+.pr-addons {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 16px;
+  padding: 18px 24px;
+  border: 1px solid var(--text);
+  background: var(--panel-raised);
+}
+.minimal .pr-addons-h {
+  margin: 0;
+  color: var(--quiet);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.pr-addons-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pr-addons-list li {
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.pr-addons-list li + li::before {
+  content: "\00b7";
+  margin: 0 12px;
+  color: var(--quiet);
+}
+.minimal .pr-addons-note {
+  margin: 0;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+/* Enterprise: the one dark box on the page. */
+.pr-ent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  padding: 36px;
+  background: var(--text);
+  color: #fff;
+}
+.minimal .pr-ent-h {
+  margin: 0;
+  max-width: 18ch;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.minimal .pr-ent-price {
+  margin: 14px 0 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+.minimal .pr-ent-pilot {
+  margin: 10px 0 0;
+  max-width: 44ch;
+  color: #b9bdc7;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.pr-ent-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 26px;
+}
+.minimal .pr-ent-btn,
+.minimal .pr-ent-btn:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--text);
+}
+.minimal .pr-ent-btn:hover { background: #e9eaee; border-color: #e9eaee; }
+.pr-ent-mail {
+  color: #fff;
+  font-size: 14.5px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.pr-ent-mail:hover { color: #d9b3ff; }
+.pr-ent-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-self: start;
+}
+.pr-ent-list li {
+  position: relative;
+  padding: 11px 0 11px 20px;
+  background: linear-gradient(to right, #3a3f4b 0 4px, transparent 4px 8px) left top / 8px 1px repeat-x;
+  color: #e6e7eb;
+  font-size: 14.5px;
+  line-height: 22px;
+}
+.pr-ent-list li:last-child {
+  background:
+    linear-gradient(to right, #3a3f4b 0 4px, transparent 4px 8px) left top / 8px 1px repeat-x,
+    linear-gradient(to right, #3a3f4b 0 4px, transparent 4px 8px) left bottom / 8px 1px repeat-x;
+}
+.pr-ent-list li::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: 0;
+  /* two pixels: a one-pixel violet rule on a dark ground greys out wherever the row
+     lands on a half pixel */
+  width: 8px;
+  height: 2px;
+  background: #9810fa;
+}
+
+.minimal main.page > .section.pr-founding-band { padding: 40px 0 44px; }
+.minimal .pr-founding {
+  margin: 0;
+  max-width: 46ch;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.pr-founding strong { font-weight: 700; }
+.pr-founding a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.pr-founding a:hover { color: var(--muted); }
+
+.pr-faq { margin-top: 0; }
+.minimal main.page > .section#faq { padding-bottom: 56px; }
+
+@media (max-width: 900px) {
+  .pr-grid,
+  .pr-ent { grid-template-columns: 1fr; }
+  .pr-addons { grid-template-columns: 1fr; }
+  .minimal .pr-addons-note { white-space: normal; }
+  .minimal .pr-head .pr-switches { justify-self: start; margin-top: 6px; }
+}
+@media (max-width: 640px) {
+  .pr-plan { padding: 22px 18px 18px; }
+  .pr-ent { padding: 26px 20px; gap: 28px; }
+  .minimal .pr-head .pr-switches { justify-self: stretch; }
+  .minimal .pr-cta,
+  .minimal .pr-ent-btn { align-self: stretch; width: 100%; max-width: none; }
+  .pr-seg { flex: 1 1 auto; }
+  .pr-seg button { flex: 1 1 auto; justify-content: center; padding: 0 10px; }
+  .pr-addons { padding: 16px 18px; }
+  .pr-addons-list { flex-direction: column; }
+  .pr-addons-list li + li::before { content: none; }
+}

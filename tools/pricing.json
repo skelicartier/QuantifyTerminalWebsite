@@ -1,0 +1,80 @@
+{
+  "_about": "Every price on /pricing comes from this file and nowhere else. Edit it, then run `python3 tools/build-pricing.py` from the site root, which rewrites the generated parts of pricing.html (meta description, Product/Offer JSON-LD, the two plan cards, the add-ons strip and the figures the Monthly/Yearly and INR/USD switches use). `python3 tools/build-pricing.py --check` fails when pricing.html no longer matches this file.",
+  "_console_api": "The console will publish the catalogue at GET https://<account api>/api/v1/public/pricing. When it does, a build can read it instead of this file: fetch that URL in tools/build-pricing.py (load_catalogue), map its plans to the shape below (key, name, price.INR, price.USD, deep_research_runs) and write the page exactly as now, so the site still ships static HTML with the prices in it. Nothing fetches it today, at build time or in the browser; this file is the source until that is wired up and checked.",
+
+  "currency_default": "INR",
+  "currencies": {
+    "INR": { "symbol": "₹", "tax_note": "+ GST", "gst_rate": 0.18 },
+    "USD": { "symbol": "$", "tax_note": "", "gst_rate": 0 }
+  },
+  "_prices": "INR prices are before 18% GST; USD prices carry no GST. Both exactly as the founder wrote them on 30 Nov 2026.",
+
+  "yearly_months_charged": 10,
+  "_yearly": "Yearly = 10 x the monthly price, billed upfront, labelled '2 months free'.",
+  "yearly_label": "2 months free",
+
+  "signup_url": "https://console.quantifyterminal.com/signup",
+  "_signup": "Buttons link to signup_url?plan=<key>&interval=<month|year>&currency=<INR|USD>. `key` is the website's plan name; `console_plan` is the key the console stores (no data migration of keys).",
+
+  "plans": [
+    {
+      "key": "terminal",
+      "console_plan": "pro",
+      "name": "Terminal",
+      "tagline": "Everything you need to research and track markets in one place.",
+      "price": { "INR": 14000, "USD": 169 },
+      "deep_research_runs": {
+        "value": 10,
+        "confirmed": false,
+        "note": "Coordinator's default. The founder will confirm this figure."
+      },
+      "features": [
+        "Dashboard and watchlists",
+        "Market data across equities, bonds, commodities and crypto",
+        "Equity research: company pages, filings and fundamentals",
+        "Pulse: live news and market events",
+        "Deep Research ({runs} runs / month)",
+        "Watchlist price and news alerts"
+      ],
+      "cta": "Get Terminal",
+      "featured": false
+    },
+    {
+      "key": "terminal-pro",
+      "console_plan": "desk",
+      "name": "Terminal Pro",
+      "badge": "Most popular",
+      "tagline": "The full terminal, plus a risk engine that runs 24/7 on your holdings.",
+      "price": { "INR": 24999, "USD": 299 },
+      "deep_research_runs": {
+        "value": 40,
+        "confirmed": false,
+        "note": "Coordinator's default. The founder will confirm this figure."
+      },
+      "features": [
+        "Everything in Terminal",
+        "24/7 pilot on your holdings: every direct and indirect market event, traced to your positions",
+        "Thesis tracking with instant alerts when a thesis breaks",
+        "Nightly portfolio digest",
+        "Portfolio Digital Twin and Scenario Lab",
+        "Financial Model Compiler and Decision Ledger",
+        "Deep Research ({runs} runs / month)"
+      ],
+      "trial_days": 7,
+      "_trial": "The founder chose 7 days (his page text said 14). No card is asked to start the trial.",
+      "cta": "Start 7-day free trial",
+      "featured": true
+    }
+  ],
+
+  "addons": {
+    "items": [
+      "Real-time exchange data",
+      "Extra portfolios",
+      "Extra Deep Research runs",
+      "API access"
+    ],
+    "note": "Available on both plans.",
+    "_not_shown": "The founder also named More AI, Premium data and Extra modules (tabs held back for add-on). They are not on the page until he words them; add them to `items` to show them."
+  }
+}
