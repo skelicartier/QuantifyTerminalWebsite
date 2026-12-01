@@ -105,7 +105,8 @@ def block_head(cat):
     def both(plan):
         return f"{money(cat, 'INR', plan['price']['INR'])} a month + GST ({money(cat, 'USD', plan['price']['USD'])})"
 
-    desc = (f"{t['name']} {both(t)}. {p['name']} {both(p)}, with a {p['trial_days']}-day free trial. "
+    trial = f", with a {p['trial_days']}-day free trial" if p.get("trial_days") else ""
+    desc = (f"{t['name']} {both(t)}. {p['name']} {both(p)}{trial}. "
             f"Yearly plans: {cat['yearly_label']}. Enterprise pricing for teams of five or more.")
     d = html.escape(desc, quote=True)
 

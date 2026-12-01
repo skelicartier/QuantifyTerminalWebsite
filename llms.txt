@@ -10,7 +10,7 @@ For analysts and portfolio managers who maintain their own models. Desktop termi
 - [What changed today](https://www.quantifyterminal.com/what-changed-today): the format the daily public brief will take, and the ninety-second walkthrough. Briefs begin with the next release.
 - [Product](https://www.quantifyterminal.com/product): the eight systems: Pulse, Deep Research, Financial Model Compiler, Thesis and Health, Portfolio Digital Twin, Decision Ledger and Replay, Scenario Lab and Red Team, agent access.
 - [Vision](https://www.quantifyterminal.com/vision): the system that maintains conviction, not just information; what it is, the order it is built in, what it is not.
-- [Pricing](https://www.quantifyterminal.com/pricing): Terminal and Terminal Pro, monthly or yearly, in INR (before GST) or USD; a 7-day free trial of Terminal Pro; Enterprise for teams of five or more.
+- [Pricing](https://www.quantifyterminal.com/pricing): Terminal and Terminal Pro, monthly or yearly, in INR (before GST) or USD; Enterprise for teams of five or more.
 - [Early access](https://www.quantifyterminal.com/early-access): the request form; access is by application for analysts and funds.
 - [Download](https://www.quantifyterminal.com/download): desktop builds.
 - [Agents](https://www.quantifyterminal.com/agents): an MCP server with ten read-only verbs for Claude and your own agents; the Python SDK over the same server, with an HTTP API being built next; and Excel and Google Sheets formulas.

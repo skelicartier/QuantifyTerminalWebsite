@@ -60,9 +60,9 @@
         "Financial Model Compiler and Decision Ledger",
         "Deep Research ({runs} runs / month)"
       ],
-      "trial_days": 7,
-      "_trial": "The founder chose 7 days (his page text said 14). No card is asked to start the trial.",
-      "cta": "Start 7-day free trial",
+      "trial_days": 0,
+      "_trial": "No automatic trial (the founder, 2 Dec 2026): a trial is given by the company to one account at a time. Set trial_days above 0 only if that changes.",
+      "cta": "Get Terminal Pro",
       "featured": true
     }
   ],
