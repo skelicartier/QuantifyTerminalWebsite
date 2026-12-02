@@ -32,7 +32,7 @@
             "name": "Terminal, monthly, INR",
             "price": 14000,
             "priceCurrency": "INR",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/PreOrder",
             "url": "https://www.quantifyterminal.com/pricing#terminal",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
@@ -48,7 +48,7 @@
             "name": "Terminal, yearly, INR",
             "price": 140000,
             "priceCurrency": "INR",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/PreOrder",
             "url": "https://www.quantifyterminal.com/pricing#terminal",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
@@ -64,7 +64,7 @@
             "name": "Terminal, monthly, USD",
             "price": 169,
             "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/PreOrder",
             "url": "https://www.quantifyterminal.com/pricing#terminal",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
@@ -79,7 +79,7 @@
             "name": "Terminal, yearly, USD",
             "price": 1690,
             "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/PreOrder",
             "url": "https://www.quantifyterminal.com/pricing#terminal",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
@@ -95,7 +95,7 @@
         "@type": "Product",
         "@id": "https://www.quantifyterminal.com/pricing#terminal-pro",
         "name": "Quantify Terminal Pro",
-        "description": "The full terminal, plus a risk engine that runs 24/7 on your holdings.",
+        "description": "The full terminal, plus a watch on your holdings and the record of every decision.",
         "image": "https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2",
         "brand": {
           "@type": "Brand",
@@ -109,7 +109,7 @@
             "name": "Terminal Pro, monthly, INR",
             "price": 24999,
             "priceCurrency": "INR",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/PreOrder",
             "url": "https://www.quantifyterminal.com/pricing#terminal-pro",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
@@ -125,7 +125,7 @@
             "name": "Terminal Pro, yearly, INR",
             "price": 249990,
             "priceCurrency": "INR",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/PreOrder",
             "url": "https://www.quantifyterminal.com/pricing#terminal-pro",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
@@ -141,7 +141,7 @@
             "name": "Terminal Pro, monthly, USD",
             "price": 299,
             "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/PreOrder",
             "url": "https://www.quantifyterminal.com/pricing#terminal-pro",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
@@ -156,7 +156,7 @@
             "name": "Terminal Pro, yearly, USD",
             "price": 2990,
             "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/PreOrder",
             "url": "https://www.quantifyterminal.com/pricing#terminal-pro",
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
@@ -200,23 +200,56 @@
     ]
   }
   </script>
+  <!-- pricing:faq-ld (written by tools/build-pricing.py from tools/pricing.json; do not edit by hand) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Do prices include GST?", "acceptedAnswer": { "@type": "Answer", "text": "Indian prices are shown before 18% GST. International customers pay no GST." } },
-      { "@type": "Question", "name": "Can I pay from outside India?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pay by international card or bank transfer, in USD." } },
-      { "@type": "Question", "name": "Can I cancel anytime?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Monthly plans can be cancelled at any time. Annual plans are billed upfront." } }
+      {
+        "@type": "Question",
+        "name": "Can I buy today?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not yet. Purchases open soon, once our payment provider is set up. You can create your account now. For a pilot for your fund, write to founders@quantifyterminal.com."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do prices include GST?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Indian prices are shown before 18% GST, and GST is added at checkout. International customers pay no GST."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I pay from outside India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, once purchases open. International prices are in US dollars. The ways to pay are shown at checkout."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I cancel anytime?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Cancelling stops the next renewal, and you keep access to the end of the period you have paid for. Yearly plans are billed upfront."
+        }
+      }
     ]
   }
   </script>
+  <!-- /pricing:faq-ld -->
 </head>
 <body class="minimal">
   <div class="topbar">
     <div class="topbar-bar">
-      <p class="topbar-in">Terminal Pro: the full terminal, plus a risk engine that runs 24/7 on your holdings &ndash;
-        <a class="topbar-link" data-signup="terminal-pro" href="https://console.quantifyterminal.com/signup?plan=terminal-pro&amp;interval=month&amp;currency=INR">Get Terminal Pro.</a></p>
+      <!-- pricing:topbar (written by tools/build-pricing.py from tools/pricing.json; do not edit by hand) -->
+      <p class="topbar-in">Terminal Pro: the full terminal, plus a watch on your holdings and the record of every decision. Purchases open soon. &ndash;
+        <a class="topbar-link" data-signup="terminal-pro" href="https://console.quantifyterminal.com/signup?plan=terminal-pro&amp;interval=month&amp;currency=INR">Create an account.</a></p>
+      <!-- /pricing:topbar -->
     </div>
   </div>
   <header class="hdr" data-hdr>
@@ -282,11 +315,11 @@
             </div>
             <p class="pr-plan-line">Everything you need to research and track markets in one place.</p>
             <p class="pr-price"><span class="pr-amount" data-amount>₹14,000</span> <span class="pr-per" data-per>/ month + GST</span></p>
-            <p class="pr-billing" data-billing>Billed monthly. Cancel anytime.</p>
-            <a class="btn pr-cta" data-signup="terminal" href="https://console.quantifyterminal.com/signup?plan=terminal&amp;interval=month&amp;currency=INR">Get Terminal</a>
+            <p class="pr-billing" data-billing>Purchases open soon. Then billed monthly. Cancel anytime.</p>
+            <a class="btn pr-cta" data-signup="terminal" href="https://console.quantifyterminal.com/signup?plan=terminal&amp;interval=month&amp;currency=INR">Create an account</a>
             <ul class="pr-features" aria-label="Terminal includes">
               <li>Dashboard and watchlists</li>
-              <li>Market data across equities, bonds, commodities and crypto</li>
+              <li>Market data across equities, funds, FX, crypto and commodities</li>
               <li>Equity research: company pages, filings and fundamentals</li>
               <li>Pulse: live news and market events</li>
               <li>Deep Research (10 runs / month)</li>
@@ -296,21 +329,21 @@
           <article class="pr-plan pr-plan-featured" id="terminal-pro" data-plan="terminal-pro" aria-labelledby="plan-terminal-pro">
             <div class="pr-plan-top">
               <h3 class="pr-plan-name" id="plan-terminal-pro">Terminal Pro</h3>
-              <span class="pr-badge">Most popular</span>
             </div>
-            <p class="pr-plan-line">The full terminal, plus a risk engine that runs 24/7 on your holdings.</p>
+            <p class="pr-plan-line">The full terminal, plus a watch on your holdings and the record of every decision.</p>
             <p class="pr-price"><span class="pr-amount" data-amount>₹24,999</span> <span class="pr-per" data-per>/ month + GST</span></p>
-            <p class="pr-billing" data-billing>Billed monthly. Cancel anytime.</p>
-            <a class="btn primary pr-cta" data-signup="terminal-pro" href="https://console.quantifyterminal.com/signup?plan=terminal-pro&amp;interval=month&amp;currency=INR">Get Terminal Pro</a>
+            <p class="pr-billing" data-billing>Purchases open soon. Then billed monthly. Cancel anytime.</p>
+            <a class="btn primary pr-cta" data-signup="terminal-pro" href="https://console.quantifyterminal.com/signup?plan=terminal-pro&amp;interval=month&amp;currency=INR">Create an account</a>
             <ul class="pr-features" aria-label="Terminal Pro includes">
               <li>Everything in Terminal</li>
-              <li>24/7 pilot on your holdings: every direct and indirect market event, traced to your positions</li>
-              <li>Thesis tracking with instant alerts when a thesis breaks</li>
-              <li>Nightly portfolio digest</li>
+              <li>Portfolio watch: SEC filings and macro prints read against your holdings and theses, in the app, or in the background on your computer when you switch it on</li>
+              <li>Thesis tracking, with an alert when an assumption breaks</li>
+              <li>Overnight portfolio brief</li>
               <li>Portfolio Digital Twin and Scenario Lab</li>
               <li>Financial Model Compiler and Decision Ledger</li>
               <li>Deep Research (40 runs / month)</li>
             </ul>
+            <p class="pr-dev">In development, not yet in the plan: market events connected to your holdings directly and indirectly, running for you around the clock.</p>
           </article>
           <!-- /pricing:plans -->
         </div>
@@ -319,12 +352,15 @@
         <div class="pr-addons" aria-labelledby="addons-h">
           <h3 class="pr-addons-h" id="addons-h">Add-ons</h3>
           <ul class="pr-addons-list">
-            <li>Real-time exchange data</li>
-            <li>Extra portfolios</li>
+            <li>AI Plus</li>
             <li>Extra Deep Research runs</li>
-            <li>API access</li>
+            <li>Extra portfolios</li>
+            <li>Trading pack</li>
+            <li>Global Intelligence pack</li>
+            <li>API access, set up with you</li>
+            <li>Real-time exchange data, on request</li>
           </ul>
-          <p class="pr-addons-note">Available on both plans.</p>
+          <p class="pr-addons-note">On both plans, when purchases open.</p>
         </div>
         <!-- /pricing:addons -->
       </div>
@@ -338,6 +374,7 @@
             <h2 id="enterprise-h">For funds, family offices and research desks.</h2>
           </div>
         </div>
+        <!-- pricing:enterprise (written by tools/build-pricing.py from tools/pricing.json; do not edit by hand) -->
         <div class="pr-ent">
           <div class="pr-ent-main">
             <h3 class="pr-ent-h">Quantify Terminal for your whole team</h3>
@@ -350,34 +387,36 @@
           </div>
           <ul class="pr-ent-list" aria-label="Enterprise includes">
             <li>Everything in Terminal Pro, for every seat</li>
-            <li>Team workspace with roles for analysts, portfolio managers, risk and compliance</li>
-            <li>Unlimited portfolios and holdings</li>
-            <li>Complete decision record and audit trail for compliance</li>
-            <li>Broker, custodian and data integrations</li>
-            <li>API access, single sign-on and dedicated support</li>
+            <li>The Trading and Global Intelligence packs</li>
+            <li>Unlimited portfolios</li>
+            <li>Decision record and audit trail for compliance</li>
+            <li>Dedicated support</li>
+            <li>On request, scoped in your contract: team roles, single sign-on, custodian and data integrations, API access</li>
           </ul>
         </div>
+        <!-- /pricing:enterprise -->
       </div>
     </section>
 
-    <section class="section tight pr-founding-band" aria-label="Founding Member offer">
-      <div class="container">
-        <p class="pr-founding"><strong>Founding Member offer:</strong> join from the <a href="/early-access">waitlist</a> in December and keep your launch price for as long as you stay subscribed<span class="mark-dot">.</span></p>
-      </div>
-    </section>
+    <!-- pricing:founding (written by tools/build-pricing.py from tools/pricing.json; do not edit by hand) -->
+    <!-- The Founding Member offer shows only once purchases are open (purchases_open in tools/pricing.json). -->
+    <!-- /pricing:founding -->
 
     <section class="section tight" id="faq" aria-labelledby="faq-h">
       <div class="container">
         <div class="section-head reveal">
           <div>
             <div class="eyebrow">FAQ</div>
-            <h2 id="faq-h">GST, paying and cancelling.</h2>
+            <h2 id="faq-h">Buying, GST and cancelling.</h2>
           </div>
         </div>
         <ul class="rule-list pr-faq">
-          <li><strong>Do prices include GST?</strong><span>Indian prices are shown before 18% GST. International customers pay no GST.</span></li>
-          <li><strong>Can I pay from outside India?</strong><span>Yes. Pay by international card or bank transfer, in USD.</span></li>
-          <li><strong>Can I cancel anytime?</strong><span>Yes. Monthly plans can be cancelled at any time. Annual plans are billed upfront.</span></li>
+          <!-- pricing:faq (written by tools/build-pricing.py from tools/pricing.json; do not edit by hand) -->
+          <li><strong>Can I buy today?</strong><span>Not yet. Purchases open soon, once our payment provider is set up. You can create your account now. For a pilot for your fund, write to founders@quantifyterminal.com.</span></li>
+          <li><strong>Do prices include GST?</strong><span>Indian prices are shown before 18% GST, and GST is added at checkout. International customers pay no GST.</span></li>
+          <li><strong>Can I pay from outside India?</strong><span>Yes, once purchases open. International prices are in US dollars. The ways to pay are shown at checkout.</span></li>
+          <li><strong>Can I cancel anytime?</strong><span>Yes. Cancelling stops the next renewal, and you keep access to the end of the period you have paid for. Yearly plans are billed upfront.</span></li>
+          <!-- /pricing:faq -->
         </ul>
       </div>
     </section>
@@ -442,7 +481,7 @@
   </footer>
 
   <!-- pricing:data (written by tools/build-pricing.py from tools/pricing.json; do not edit by hand) -->
-  <script type="application/json" id="qt-pricing">{"signup":"https://console.quantifyterminal.com/signup","currencies":["INR","USD"],"default":"INR","symbols":{"INR":"₹","USD":"$"},"per":{"INR":{"month":"/ month + GST","year":"/ year + GST"},"USD":{"month":"/ month","year":"/ year"}},"plans":{"terminal":{"amounts":{"INR":{"month":14000,"year":140000},"USD":{"month":169,"year":1690}},"billing":{"month":"Billed monthly. Cancel anytime.","year":"Billed yearly, upfront. 2 months free."}},"terminal-pro":{"amounts":{"INR":{"month":24999,"year":249990},"USD":{"month":299,"year":2990}},"billing":{"month":"Billed monthly. Cancel anytime.","year":"Billed yearly, upfront. 2 months free."}}}}</script>
+  <script type="application/json" id="qt-pricing">{"signup":"https://console.quantifyterminal.com/signup","currencies":["INR","USD"],"default":"INR","symbols":{"INR":"₹","USD":"$"},"per":{"INR":{"month":"/ month + GST","year":"/ year + GST"},"USD":{"month":"/ month","year":"/ year"}},"plans":{"terminal":{"amounts":{"INR":{"month":14000,"year":140000},"USD":{"month":169,"year":1690}},"billing":{"month":"Purchases open soon. Then billed monthly. Cancel anytime.","year":"Purchases open soon. Then billed yearly, upfront. 2 months free."}},"terminal-pro":{"amounts":{"INR":{"month":24999,"year":249990},"USD":{"month":299,"year":2990}},"billing":{"month":"Purchases open soon. Then billed monthly. Cancel anytime.","year":"Purchases open soon. Then billed yearly, upfront. 2 months free."}}}}</script>
   <!-- /pricing:data -->
   <script src="/pricing.js" defer></script>
   <script src="/main.js"></script>

@@ -9,17 +9,26 @@ Monthly/Yearly and INR/USD switches can never disagree. Run from the site root:
 
 What it owns in pricing.html, each between <!-- pricing:NAME --> and <!-- /pricing:NAME -->:
 
-- head:   meta description, Open Graph and Twitter descriptions, Product/Offer JSON-LD;
-- plans:  the two plan cards, rendered as Monthly in the default currency, so the page
-          reads correctly with scripts off and to a crawler;
-- addons: the add-ons strip;
-- data:   the figures the page's own script switches between.
+- head:       meta description, Open Graph and Twitter descriptions, Product/Offer JSON-LD;
+- faq-ld:     the FAQ's structured data;
+- topbar:     the line above the header;
+- plans:      the two plan cards, rendered as Monthly in the default currency, so the page
+              reads correctly with scripts off and to a crawler;
+- addons:     the add-ons strip;
+- enterprise: the Enterprise box;
+- founding:   the Founding Member band, empty while purchases are closed;
+- faq:        the FAQ list;
+- data:       the figures the page's own script switches between.
 
 Every <a data-signup="KEY"> on the page also gets its default sign-up URL here; the
 page script rewrites it when the visitor changes interval or currency.
 
-Everything else on the page (Enterprise, the Founding Member line, the FAQ) is
-hand-written HTML: it carries no price.
+While `purchases_open` is false (payments switched off), every button says what happens
+now (create an account), every billing line says purchases open soon, and the offers are
+PreOrder, never InStock: nothing on the page may lead a visitor to think they can pay today.
+
+The backend catalogue the console sells from is compared with this file by
+tools/check-catalogue.py.
 """
 import html
 import json
@@ -77,11 +86,22 @@ def per_label(cat, currency, interval):
     return f"/ {interval}" + (f" {tax}" if tax else "")
 
 
+def is_open(cat):
+    return bool(cat.get("purchases_open"))
+
+
+def cta(cat, plan):
+    return plan["cta"] if is_open(cat) else cat["cta_closed"]
+
+
 def billing(cat, plan, interval):
     if interval == "month":
         tail = "billed monthly. Cancel anytime."
     else:
         tail = f"billed yearly, upfront. {cat['yearly_label']}."
+    if not is_open(cat):
+        # Say what happens now; the billing words follow, so the price still reads right.
+        return f"{cat['closed_note']} Then {tail}"
     if plan.get("trial_days"):
         return f"{plan['trial_days']}-day free trial, then {tail}"
     return tail[0].upper() + tail[1:]
@@ -129,7 +149,8 @@ def block_head(cat):
                     "name": f"{plan['name']}, {'monthly' if interval == 'month' else 'yearly'}, {cur}",
                     "price": price,
                     "priceCurrency": cur,
-                    "availability": "https://schema.org/InStock",
+                    # Nothing can be bought while payments are off: PreOrder, never InStock.
+                    "availability": "https://schema.org/" + ("InStock" if is_open(cat) else "PreOrder"),
                     "url": f"{SITE}/pricing#{plan['key']}",
                     "priceSpecification": spec,
                 })
@@ -164,6 +185,8 @@ def card(cat, plan):
     btn = "btn primary pr-cta" if plan.get("featured") else "btn pr-cta"
     badge = f'\n            <span class="pr-badge">{html.escape(plan["badge"])}</span>' if plan.get("badge") else ""
     items = "\n".join(f"            <li>{html.escape(f)}</li>" for f in features(plan))
+    dev = (f'\n          <p class="pr-dev">{html.escape(plan["in_development"])}</p>'
+           if plan.get("in_development") else "")
     return f"""        <article class="{cls}" id="{key}" data-plan="{key}" aria-labelledby="plan-{key}">
           <div class="pr-plan-top">
             <h3 class="pr-plan-name" id="plan-{key}">{html.escape(plan["name"])}</h3>{badge}
@@ -171,10 +194,10 @@ def card(cat, plan):
           <p class="pr-plan-line">{html.escape(plan["tagline"])}</p>
           <p class="pr-price"><span class="pr-amount" data-amount>{money(cat, cur, price)}</span> <span class="pr-per" data-per>{html.escape(per_label(cat, cur, "month"))}</span></p>
           <p class="pr-billing" data-billing>{html.escape(billing(cat, plan, "month"))}</p>
-          <a class="{btn}" data-signup="{key}" href="{html.escape(signup(cat, key))}">{html.escape(plan["cta"])}</a>
+          <a class="{btn}" data-signup="{key}" href="{html.escape(signup(cat, key))}">{html.escape(cta(cat, plan))}</a>
           <ul class="pr-features" aria-label="{html.escape(plan["name"])} includes">
 {items}
-          </ul>
+          </ul>{dev}
         </article>"""
 
 
@@ -185,7 +208,7 @@ def block_plans(cat):
 
 def block_addons(cat):
     a = cat["addons"]
-    items = "\n".join(f"            <li>{html.escape(i)}</li>" for i in a["items"])
+    items = "\n".join(f"            <li>{html.escape(i['shown_as'])}</li>" for i in a["items"])
     return f"""        <div class="pr-addons" aria-labelledby="addons-h">
           <h3 class="pr-addons-h" id="addons-h">Add-ons</h3>
           <ul class="pr-addons-list">
@@ -193,6 +216,70 @@ def block_addons(cat):
           </ul>
           <p class="pr-addons-note">{html.escape(a["note"])}</p>
         </div>"""
+
+
+def block_topbar(cat):
+    pro = cat["plans"][1]
+    line = f"{pro['name']}: {pro['tagline'][0].lower()}{pro['tagline'][1:].rstrip('.')}."
+    if is_open(cat):
+        link = f"Get {pro['name']}."
+    else:
+        line += f" {cat['closed_note']}"
+        link = f"{cat['cta_closed']}."
+    href = html.escape(signup(cat, pro["key"]))
+    return (f'      <p class="topbar-in">{html.escape(line)} &ndash;\n'
+            f'        <a class="topbar-link" data-signup="{pro["key"]}" href="{href}">{html.escape(link)}</a></p>')
+
+
+def block_enterprise(cat):
+    e = cat["enterprise"]
+    price, _, pilot = e["note"].partition(". ")
+    mail = html.escape(e["contact_email"])
+    items = "\n".join(f"            <li>{html.escape(f, quote=False)}</li>" for f in e["features"])
+    return f"""        <div class="pr-ent">
+          <div class="pr-ent-main">
+            <h3 class="pr-ent-h">{html.escape(e["tagline"], quote=False)}</h3>
+            <p class="pr-ent-price">{html.escape(price, quote=False)}.</p>
+            <p class="pr-ent-pilot">{html.escape(pilot, quote=False)}</p>
+            <div class="pr-ent-act">
+              <a class="btn pr-ent-btn" href="mailto:{mail}">{html.escape(e["cta"])}</a>
+              <a class="pr-ent-mail" href="mailto:{mail}">{mail}</a>
+            </div>
+          </div>
+          <ul class="pr-ent-list" aria-label="{html.escape(e["name"])} includes">
+{items}
+          </ul>
+        </div>"""
+
+
+def block_founding(cat):
+    if not is_open(cat):
+        return "    <!-- The Founding Member offer shows only once purchases are open (purchases_open in tools/pricing.json). -->"
+    head, _, rest = cat["founding_member"].partition(": ")
+    rest = html.escape(rest.rstrip(".")).replace("waitlist", '<a href="/early-access">waitlist</a>', 1)
+    return f"""    <section class="section tight pr-founding-band" aria-label="Founding Member offer">
+      <div class="container">
+        <p class="pr-founding"><strong>{html.escape(head)}:</strong> {rest}<span class="mark-dot">.</span></p>
+      </div>
+    </section>"""
+
+
+def block_faq(cat):
+    return "\n".join(
+        f"          <li><strong>{html.escape(f['q'], quote=False)}</strong><span>{html.escape(f['a'], quote=False)}</span></li>"
+        for f in cat["faq"]
+    )
+
+
+def block_faq_ld(cat):
+    entities = [
+        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+        for f in cat["faq"]
+    ]
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities},
+                    indent=2, ensure_ascii=False)
+    ld = "\n".join("  " + line for line in ld.splitlines())
+    return "  <script type=\"application/ld+json\">\n" + ld + "\n  </script>"
 
 
 def block_data(cat):
@@ -214,7 +301,17 @@ def block_data(cat):
     return f'  <script type="application/json" id="qt-pricing">{body}</script>'
 
 
-BLOCKS = {"head": block_head, "plans": block_plans, "addons": block_addons, "data": block_data}
+BLOCKS = {
+    "head": block_head,
+    "faq-ld": block_faq_ld,
+    "topbar": block_topbar,
+    "plans": block_plans,
+    "addons": block_addons,
+    "enterprise": block_enterprise,
+    "founding": block_founding,
+    "faq": block_faq,
+    "data": block_data,
+}
 
 
 def render(text, cat):
@@ -242,6 +339,13 @@ def check_data(cat):
                 sys.exit(f"{DATA}: {p['key']} has no whole-number {cur} price")
         if "{runs}" not in "".join(p["features"]):
             sys.exit(f"{DATA}: {p['key']} has no Deep Research line to put its runs in")
+    known = cat["addons"]["catalogue"]
+    for item in cat["addons"]["items"]:
+        key = item.get("key")
+        if key is not None and not known.get(key, {}).get("offered"):
+            sys.exit(f"{DATA}: the page shows add-on {key!r}, which the catalogue does not offer")
+    if not is_open(cat) and not (cat.get("cta_closed") and cat.get("closed_note")):
+        sys.exit(f"{DATA}: purchases are closed, so cta_closed and closed_note are needed")
 
 
 def main():

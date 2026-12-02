@@ -1,28 +1,35 @@
 {
-  "_about": "Every price on /pricing comes from this file and nowhere else. Edit it, then run `python3 tools/build-pricing.py` from the site root, which rewrites the generated parts of pricing.html (meta description, Product/Offer JSON-LD, the two plan cards, the add-ons strip and the figures the Monthly/Yearly and INR/USD switches use). `python3 tools/build-pricing.py --check` fails when pricing.html no longer matches this file.",
+  "_about": "Every price and every plan, add-on and Enterprise line on /pricing comes from this file and nowhere else. Edit it, then run `python3 tools/build-pricing.py` from the site root, which rewrites the generated parts of pricing.html (meta description, Product/Offer JSON-LD, the FAQ JSON-LD, the two plan cards, the add-ons strip, Enterprise, the Founding Member band and the figures the Monthly/Yearly and INR/USD switches use). `python3 tools/build-pricing.py --check` fails when pricing.html no longer matches this file. `python3 tools/check-catalogue.py --backend <account_function dir>` (or `--url <public pricing URL>`) fails when this file and the backend catalogue the console sells from say different things.",
   "_console_api": "The console will publish the catalogue at GET https://<account api>/api/v1/public/pricing. When it does, a build can read it instead of this file: fetch that URL in tools/build-pricing.py (load_catalogue), map its plans to the shape below (key, name, price.INR, price.USD, deep_research_runs) and write the page exactly as now, so the site still ships static HTML with the prices in it. Nothing fetches it today, at build time or in the browser; this file is the source until that is wired up and checked.",
-
   "currency_default": "INR",
   "currencies": {
-    "INR": { "symbol": "₹", "tax_note": "+ GST", "gst_rate": 0.18 },
-    "USD": { "symbol": "$", "tax_note": "", "gst_rate": 0 }
+    "INR": {
+      "symbol": "₹",
+      "tax_note": "+ GST",
+      "gst_rate": 0.18
+    },
+    "USD": {
+      "symbol": "$",
+      "tax_note": "",
+      "gst_rate": 0
+    }
   },
   "_prices": "INR prices are before 18% GST; USD prices carry no GST. Both exactly as the founder wrote them on 30 Nov 2026.",
-
   "yearly_months_charged": 10,
   "_yearly": "Yearly = 10 x the monthly price, billed upfront, labelled '2 months free'.",
   "yearly_label": "2 months free",
-
   "signup_url": "https://console.quantifyterminal.com/signup",
   "_signup": "Buttons link to signup_url?plan=<key>&interval=<month|year>&currency=<INR|USD>. `key` is the website's plan name; `console_plan` is the key the console stores (no data migration of keys).",
-
   "plans": [
     {
       "key": "terminal",
       "console_plan": "pro",
       "name": "Terminal",
       "tagline": "Everything you need to research and track markets in one place.",
-      "price": { "INR": 14000, "USD": 169 },
+      "price": {
+        "INR": 14000,
+        "USD": 169
+      },
       "deep_research_runs": {
         "value": 10,
         "confirmed": false,
@@ -30,7 +37,7 @@
       },
       "features": [
         "Dashboard and watchlists",
-        "Market data across equities, bonds, commodities and crypto",
+        "Market data across equities, funds, FX, crypto and commodities",
         "Equity research: company pages, filings and fundamentals",
         "Pulse: live news and market events",
         "Deep Research ({runs} runs / month)",
@@ -43,9 +50,11 @@
       "key": "terminal-pro",
       "console_plan": "desk",
       "name": "Terminal Pro",
-      "badge": "Most popular",
-      "tagline": "The full terminal, plus a risk engine that runs 24/7 on your holdings.",
-      "price": { "INR": 24999, "USD": 299 },
+      "tagline": "The full terminal, plus a watch on your holdings and the record of every decision.",
+      "price": {
+        "INR": 24999,
+        "USD": 299
+      },
       "deep_research_runs": {
         "value": 40,
         "confirmed": false,
@@ -53,9 +62,9 @@
       },
       "features": [
         "Everything in Terminal",
-        "24/7 pilot on your holdings: every direct and indirect market event, traced to your positions",
-        "Thesis tracking with instant alerts when a thesis breaks",
-        "Nightly portfolio digest",
+        "Portfolio watch: SEC filings and macro prints read against your holdings and theses, in the app, or in the background on your computer when you switch it on",
+        "Thesis tracking, with an alert when an assumption breaks",
+        "Overnight portfolio brief",
         "Portfolio Digital Twin and Scenario Lab",
         "Financial Model Compiler and Decision Ledger",
         "Deep Research ({runs} runs / month)"
@@ -63,18 +72,142 @@
       "trial_days": 0,
       "_trial": "No automatic trial (the founder, 2 Dec 2026): a trial is given by the company to one account at a time. Set trial_days above 0 only if that changes.",
       "cta": "Get Terminal Pro",
-      "featured": true
+      "featured": true,
+      "_badge": "No badge: nothing has been bought yet, so 'Most popular' was not true (audit, 2 Dec 2026). Add one only when it is.",
+      "in_development": "In development, not yet in the plan: market events connected to your holdings directly and indirectly, running for you around the clock."
     }
   ],
-
   "addons": {
+    "_about": "`items` is what the page shows, in order. `catalogue` mirrors the backend's add-ons (commerce.DEFAULT_ADDONS) by key, so tools/check-catalogue.py can tell when the two drift; `shown_as` is the page's words for it.",
     "items": [
-      "Real-time exchange data",
-      "Extra portfolios",
-      "Extra Deep Research runs",
-      "API access"
+      {
+        "key": "ai_plus",
+        "shown_as": "AI Plus"
+      },
+      {
+        "key": "extra_research",
+        "shown_as": "Extra Deep Research runs"
+      },
+      {
+        "key": "extra_portfolios",
+        "shown_as": "Extra portfolios"
+      },
+      {
+        "key": "trading_pack",
+        "shown_as": "Trading pack"
+      },
+      {
+        "key": "global_intel_pack",
+        "shown_as": "Global Intelligence pack"
+      },
+      {
+        "key": "api_access",
+        "shown_as": "API access, set up with you"
+      },
+      {
+        "key": null,
+        "shown_as": "Real-time exchange data, on request"
+      }
     ],
-    "note": "Available on both plans.",
-    "_not_shown": "The founder also named More AI, Premium data and Extra modules (tabs held back for add-on). They are not on the page until he words them; add them to `items` to show them."
-  }
+    "catalogue": {
+      "ai_plus": {
+        "name": "AI Plus",
+        "price": {
+          "INR": 4999,
+          "USD": 59
+        },
+        "offered": true
+      },
+      "extra_research": {
+        "name": "Extra Deep Research",
+        "price": {
+          "INR": 2999,
+          "USD": 39
+        },
+        "offered": true
+      },
+      "extra_portfolios": {
+        "name": "Extra portfolios",
+        "price": {
+          "INR": 999,
+          "USD": 12
+        },
+        "offered": true
+      },
+      "api_access": {
+        "name": "API access",
+        "price": {
+          "INR": 7999,
+          "USD": 99
+        },
+        "offered": true
+      },
+      "trading_pack": {
+        "name": "Trading pack",
+        "price": {
+          "INR": 4999,
+          "USD": 59
+        },
+        "offered": true
+      },
+      "derivatives_pack": {
+        "name": "Derivatives pack",
+        "price": {
+          "INR": 2999,
+          "USD": 39
+        },
+        "offered": false
+      },
+      "global_intel_pack": {
+        "name": "Global Intelligence pack",
+        "price": {
+          "INR": 2999,
+          "USD": 39
+        },
+        "offered": true
+      }
+    },
+    "data_packs_status": "Available on request",
+    "note": "On both plans, when purchases open."
+  },
+  "purchases_open": false,
+  "_purchases": "False while payments are switched off (no Razorpay yet). It decides what the buttons say (create an account; purchases open soon, never 'Get'), the offers' availability in the structured data (PreOrder, not InStock), and whether the Founding Member band shows. Set it to true in the same release that switches payments on.",
+  "cta_closed": "Create an account",
+  "closed_note": "Purchases open soon.",
+  "enterprise": {
+    "name": "Enterprise",
+    "audience": "For funds, family offices and research desks.",
+    "tagline": "Quantify Terminal for your whole team",
+    "note": "Custom pricing for 5+ seats. Start with a paid pilot on your fund's real portfolio, credited to your annual plan.",
+    "features": [
+      "Everything in Terminal Pro, for every seat",
+      "The Trading and Global Intelligence packs",
+      "Unlimited portfolios",
+      "Decision record and audit trail for compliance",
+      "Dedicated support",
+      "On request, scoped in your contract: team roles, single sign-on, custodian and data integrations, API access"
+    ],
+    "cta": "Contact us",
+    "contact_email": "founders@quantifyterminal.com"
+  },
+  "founding_member": "Founding Member offer: join from the waitlist in December and keep your launch price for as long as you stay subscribed.",
+  "_founding_member": "Shown only while purchases_open is true: nobody can join or pay while payments are off (audit, 2 Dec 2026). Reword it with a real window before switching payments on.",
+  "faq": [
+    {
+      "q": "Can I buy today?",
+      "a": "Not yet. Purchases open soon, once our payment provider is set up. You can create your account now. For a pilot for your fund, write to founders@quantifyterminal.com."
+    },
+    {
+      "q": "Do prices include GST?",
+      "a": "Indian prices are shown before 18% GST, and GST is added at checkout. International customers pay no GST."
+    },
+    {
+      "q": "Can I pay from outside India?",
+      "a": "Yes, once purchases open. International prices are in US dollars. The ways to pay are shown at checkout."
+    },
+    {
+      "q": "Can I cancel anytime?",
+      "a": "Yes. Cancelling stops the next renewal, and you keep access to the end of the period you have paid for. Yearly plans are billed upfront."
+    }
+  ]
 }

@@ -7905,6 +7905,13 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   background: var(--text);
 }
 .pr-features li:first-child { font-weight: 600; }
+/* A line under the features for work that is not in the plan yet: quieter than a feature. */
+.minimal .pr-dev {
+  margin: 14px 0 0;
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 1.5;
+}
 .pr-plan:not(.pr-plan-featured) .pr-features li:first-child { font-weight: 400; }
 
 .pr-addons {
