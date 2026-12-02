@@ -163,7 +163,7 @@
     "@media print{.qtc{display:none}}"
   ].join("");
 
-  var POLICY = '<a href="/privacy#cookies">Privacy Policy</a>';
+  var POLICY = '<a href="/privacy#cookies">Privacy Notice</a>';
 
   var NOTICE =
     '<button type="button" class="qtc-x" data-qtc="close" aria-label="Close and reject analytics">&times;</button>' +

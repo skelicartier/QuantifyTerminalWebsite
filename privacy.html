@@ -5,11 +5,11 @@
   <script src="/consent.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Privacy Policy | Quantify Terminal</title>
-  <meta name="description" content="Privacy Policy for Quantify Terminal — how we handle information, data, and communication across the platform and website.">
+  <title>Privacy Notice | Quantify Terminal</title>
+  <meta name="description" content="Quantify Terminal's privacy notice: what the website, console and desktop app collect, why, which processors handle it and where, how long it is kept, and how to export or delete your account.">
   <meta name="theme-color" content="#9810fa">
-  <meta property="og:title" content="Privacy Policy | Quantify Terminal">
-  <meta property="og:description" content="How Quantify Terminal handles information and data.">
+  <meta property="og:title" content="Privacy Notice | Quantify Terminal">
+  <meta property="og:description" content="What Quantify Terminal collects, why, who processes it, where, and for how long.">
   <meta property="og:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.quantifyterminal.com/privacy">
@@ -20,8 +20,8 @@
   <meta property="og:url" content="https://www.quantifyterminal.com/privacy">
   <meta property="og:site_name" content="Quantify Terminal">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Privacy Policy | Quantify Terminal">
-  <meta name="twitter:description" content="How Quantify Terminal handles information and data.">
+  <meta name="twitter:title" content="Privacy Notice | Quantify Terminal">
+  <meta name="twitter:description" content="What Quantify Terminal collects, why, who processes it, where, and for how long.">
   <meta name="twitter:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <link rel="stylesheet" href="/style.css">
   <link rel="preload" href="/Public/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,48 +77,179 @@
   <main class="page">
     <section class="hero compact container">
       <div class="eyebrow reveal">Legal</div>
-      <h1 class="reveal">Privacy Policy</h1>
-      <p class="lead reveal">How Quantify Terminal handles information, data, and communication across the website and platform.</p>
+      <h1 class="reveal">Privacy Notice</h1>
+      <p class="lead reveal">What Quantify Terminal collects when you use the website, the console and the desktop app, why, who processes it, where, and for how long.</p>
     </section>
 
     <section class="section tight">
       <div class="container">
         <article class="prose legal reveal">
-          <p class="updated" data-document-version="2026-06-09">Last updated: June 9, 2026</p>
+          <!-- DRAFT for the founder and a lawyer. Every [BRACKETED] placeholder must be filled,
+               and tools/check-legal.py must pass, before this version is published. -->
+          <p class="updated" data-document-version="2026-12-02">Version 2026-12-02. Last updated: 2 December 2026</p>
           <!-- data-document-version is the identifier the console records against every
                signup consent, and a test checks the two against each other: a consent
                record naming a version that was never published is not a record of what
-               anyone agreed to. Change it in the same edit that changes the words. -->
+               anyone agreed to. Change it in the same edit that changes the words, and
+               change the console's PRIVACY_VERSION and the backend's published privacy
+               versions in the same release. -->
 
-          <p class="strong">Quantify Terminal respects your privacy and is committed to protecting any information you share with us.</p>
+          <p class="strong">This notice covers the Quantify Terminal service: the website at quantifyterminal.com, the console at console.quantifyterminal.com, the desktop app, and the cloud services behind them. It replaces the website-only policy of 9 June 2026.</p>
 
-          <h2>1. Information we collect</h2>
-          <p>Quantify Terminal is designed as a focused desktop market workstation. When you visit this website or contact us, we may collect limited information such as your email address (when you choose to contact us), and standard, anonymous technical data such as browser type, device type, and general usage patterns used to keep the site reliable.</p>
+          <h2>1. Who we are</h2>
+          <p>Quantify Terminal is provided by [COMPANY LEGAL NAME], a company registered in India at [REGISTERED ADDRESS] (&ldquo;we&rdquo;, &ldquo;us&rdquo;). We decide why and how your personal data is processed for the service, so under India&rsquo;s Digital Personal Data Protection Act, 2023 we are the data fiduciary for it. Where a fund or firm buys the service for its people and gives us data about its own clients or portfolios, [FOUNDER AND LAWYER: whether we act for that firm as its processor, and under what agreement].</p>
 
-          <h2>2. How we use information</h2>
-          <p>Any information you provide is used only to respond to your inquiries, deliver requested downloads or release access, provide support, and improve the platform. We do not sell, rent, or trade your personal information to third parties.</p>
+          <h2>2. What we collect, why, and how long we keep it</h2>
+          <p>&ldquo;For the life of the account&rdquo; means until the account is erased (section 6). Nothing below is sold, rented or traded, and we do not use it to train AI models.</p>
 
-          <h2>3. Communication</h2>
-          <p>When you email us or reach out through our official channels, we use your contact details solely to reply and assist you. We may keep a record of correspondence for support and quality purposes.</p>
+          <h3>Account and profile</h3>
+          <ul>
+            <li><strong>What:</strong> your email address, name, phone number and country; anything you add to your profile (occupation, company, display name, short bio, website, interests, markets, main workflow, experience, time zone, photo); your notification choices; the plan, add-ons and trial on your account; the versions of these terms and this notice you accepted, and when.</li>
+            <li><strong>Why:</strong> to create and run your account, give you what your plan includes, contact you about the service, and keep a record of what you agreed to.</li>
+            <li><strong>Kept:</strong> for the life of the account.</li>
+          </ul>
 
-          <h2 id="cookies">4. Cookies and analytics</h2>
-          <p>This website may use minimal cookies or privacy-respecting analytics to understand aggregate traffic and improve the experience. These do not personally identify you and can be controlled through your browser settings.</p>
+          <h3>Sign-in and passkeys</h3>
+          <ul>
+            <li><strong>What:</strong> your password, stored only as a one-way hash (PBKDF2-SHA256), never in readable form; for each passkey you add, its public key, credential ID, the name you give it, a use counter and when it was last used. The private half of a passkey stays on your device and never reaches us.</li>
+            <li><strong>Why:</strong> to let you, and only you, sign in, and to ask for a passkey before sensitive changes.</li>
+            <li><strong>Kept:</strong> for the life of the account, or until you remove the passkey. The short-lived challenge used while a passkey signs in is kept for 30 days.</li>
+          </ul>
 
-          <h2>5. Data security</h2>
-          <p>We take reasonable technical and organizational measures to protect information against unauthorized access, alteration, or disclosure. No method of transmission over the internet is fully secure, but we work to safeguard your data with care.</p>
+          <h3>Sessions and sign-in history</h3>
+          <ul>
+            <li><strong>What:</strong> for each signed-in session, the IP address, the browser or app&rsquo;s user agent, the device name, and when the session started, was last used and expires; a log of sign-in and account events (such as a sign-in, a failed sign-in or a password change), each with the IP address and user agent.</li>
+            <li><strong>Why:</strong> to keep you signed in, let you see and end your sessions, detect misuse, and investigate security problems.</li>
+            <li><strong>Kept:</strong> a session signs itself out after 30 days without use. The session records and the event log are kept for the life of the account. [FOUNDER: a shorter period for IP addresses and user agents is being considered; replace this line if one is set before publication.]</li>
+          </ul>
 
-          <h2>6. Third-party links</h2>
-          <p>Our website and channels may link to external services such as social platforms. We are not responsible for the privacy practices of those third parties, and we encourage you to review their policies.</p>
+          <h3>Broker connections</h3>
+          <ul>
+            <li><strong>What:</strong> if you connect a brokerage account (for example Alpaca or Upstox), the broker, a name for the connection, your account reference, the last four characters and a fingerprint of the credential, the trading limits you set, and the credential itself, encrypted (AES-GCM) with a key only our server holds; the orders you prepare and send, and their status.</li>
+            <li><strong>Why:</strong> to pass the orders you confirm to your broker, within the limits you set, and to keep a record of them.</li>
+            <li><strong>Kept:</strong> for the life of the account, or until you remove the connection. Your broker receives your orders and holds its own records under its own terms.</li>
+          </ul>
+
+          <h3>Portfolios and work synced from the desktop app</h3>
+          <ul>
+            <li><strong>What:</strong> the desktop app keeps your portfolios, holdings and transactions, watchlists, price alerts, app settings and notes, AI chat conversations and morning briefs in step with your account, so they are stored on our servers as well as on your computer.</li>
+            <li><strong>Why:</strong> so your work is the same on every computer you sign in on, and is not lost with one machine.</li>
+            <li><strong>Kept:</strong> for the life of the account; morning briefs, the last 30.</li>
+          </ul>
+
+          <h3>AI prompts and answers</h3>
+          <ul>
+            <li><strong>What:</strong> when you use AI chat, Deep Research or another AI feature, your question and the context the feature needs (which can include your holdings, for example the names, sectors and countries of the companies in a portfolio) are sent through our AI gateway to Anthropic, which generates the answer. The gateway records, for each request, the account, the task, the model, the tokens used and the cost, and not the text of the question or answer. Your AI chat conversations themselves are kept as synced work (above).</li>
+            <li><strong>Why:</strong> to answer you, hold each plan to its AI allowance, and know what the AI costs us.</li>
+            <li><strong>Kept:</strong> the usage records for the life of the account, and after erasure without your account on them (section 6). What Anthropic keeps is set by its terms with us: [FOUNDER: confirm Anthropic&rsquo;s retention for API requests under the company&rsquo;s agreement and state it here].</li>
+          </ul>
+
+          <h3>Support conversations</h3>
+          <ul>
+            <li><strong>What:</strong> the messages you send us and our replies, the email address and subject of each conversation, and notes our team adds to it.</li>
+            <li><strong>Why:</strong> to answer you and keep a record of what was asked and done.</li>
+            <li><strong>Kept:</strong> for the life of the account. Messages sent from an address that was never confirmed as yours are not tied to an account and are kept after an erasure (section 6).</li>
+          </ul>
+
+          <h3>Billing</h3>
+          <ul>
+            <li><strong>What:</strong> when purchases are open, payments are taken by Razorpay. We keep Razorpay&rsquo;s references for your customer record, subscription, payments and invoices, the amount, currency, plan and period paid for, the kind of payment method (for example card or UPI) and, for a card, its network. We never receive or store a card number, a UPI handle or bank details. Razorpay holds the tax invoice with your name and any GSTIN.</li>
+            <li><strong>Why:</strong> to sell and renew your plan and add-ons, and to keep the books Indian law requires.</li>
+            <li><strong>Kept:</strong> subscription records for the life of the account. A record of each payment and refund is kept, without your account, name or email address on it, for eight financial years, because the Companies Act 2013 (section 128), the CGST Act 2017 (section 36) and the Income-tax Act 1961 (section 44AA) require the company to keep its books that long.</li>
+          </ul>
+
+          <h3>Exports of your data</h3>
+          <ul>
+            <li><strong>What:</strong> when you ask for a copy of your data (section 7), we build a file of it.</li>
+            <li><strong>Why:</strong> to give you your data.</li>
+            <li><strong>Kept:</strong> the file for 7 days; each download link works for 15 minutes. The record that you asked, for 30 days.</li>
+          </ul>
+
+          <h3>Trials</h3>
+          <ul>
+            <li><strong>What:</strong> when an address has been given a trial, a keyed one-way hash of that address, not the address itself.</li>
+            <li><strong>Why:</strong> so a trial is given to an address once.</li>
+            <li><strong>Kept:</strong> [FOUNDER: no period is set in the code, and the hash is kept after an erasure; set a period or state that it is kept indefinitely].</li>
+          </ul>
+
+          <h3 id="cookies">Website visits and analytics</h3>
+          <ul>
+            <li><strong>What:</strong> the website needs no cookies. Only if you accept analytics in the cookie notice does Google Analytics load. It then sets the cookies <code>_ga</code> and <code>_ga_DLHEB50F0J</code> and records a random ID, the pages you visit and for how long, the referring site, your browser, device type and approximate country. Your choice itself is kept in your browser&rsquo;s local storage, never sent to us.</li>
+            <li><strong>Why:</strong> to see which pages are read, so we can improve the site.</li>
+            <li><strong>Kept:</strong> the Google Analytics cookies for two years; your choice for six months, after which we ask again. You can change it at any time from &ldquo;Cookie settings&rdquo; at the foot of every page; refusing removes the analytics cookies.</li>
+          </ul>
+
+          <h3>Messages you send us</h3>
+          <ul>
+            <li><strong>What:</strong> when you email us or use the early-access form (which opens an email in your own mail app), your email address and what you write.</li>
+            <li><strong>Why:</strong> to reply to you.</li>
+            <li><strong>Kept:</strong> [FOUNDER: retention period for correspondence that is not a support conversation].</li>
+          </ul>
+
+          <h3>Service logs and backups</h3>
+          <ul>
+            <li><strong>What:</strong> our servers write operating logs, and the database and stored files are backed up.</li>
+            <li><strong>Why:</strong> to run the service, find faults and recover from a failure.</li>
+            <li><strong>Kept:</strong> service logs for 30 days; automated database backups for 7 days; earlier versions of stored files for 30 days. Database snapshots taken by hand before a release are kept until they are deleted. [FOUNDER: set a period for those snapshots; until one is set, this line is the truth.]</li>
+          </ul>
+
+          <h2>3. Market data the desktop app fetches itself</h2>
+          <p>Some market data, such as charts, price history and Indian prices, is fetched by your copy of the desktop app directly from public sources such as Yahoo Finance. Those requests go from your computer to that source, which sees your IP address and handles it under its own terms. We do not receive them. See <a href="/data-rights">how we handle data rights</a>.</p>
+
+          <h2>4. Who processes your data, and where</h2>
+          <ul>
+            <li><strong>Amazon Web Services</strong>, in its Mumbai region (India): hosts our account service, database, stored files, AI gateway and backups.</li>
+            <li><strong>Anthropic</strong>, in the United States: generates AI answers from the questions and context sent to it (section 2).</li>
+            <li><strong>Brevo</strong>, our email sender: delivers the emails the service sends you, such as sign-in, confirmation and support emails. [CONFIRM: where Brevo processes data under its agreement.]</li>
+            <li><strong>Razorpay</strong>, in India: takes payments, once purchases open.</li>
+            <li><strong>Vercel</strong>: serves the website and the console. [CONFIRM: Vercel&rsquo;s processing locations under its agreement.]</li>
+            <li><strong>Google</strong>, in the United States: Google Analytics on the website, only after you accept it.</li>
+            <li><strong>Your broker</strong>, only if you connect one: receives the orders you confirm.</li>
+          </ul>
+          <p>Each processes your data only to provide its service to us. Where data goes to the United States, it is transferred under the terms of our agreements with these providers. [LAWYER: transfer basis under the DPDP Act and, for any users in the EU or UK, the GDPR.]</p>
+
+          <h2>5. How we protect it</h2>
+          <p>Data travels encrypted. The database is encrypted at rest. Passwords are stored only as hashes, and broker credentials are encrypted with a key only our server holds. Staff access is limited to the people who need it, and sensitive staff actions ask for a passkey. No method of storage or transmission is perfectly secure; if a breach affects your personal data, we will tell you and the Data Protection Board of India as the law requires.</p>
+
+          <h2>6. Deleting your account</h2>
+          <p>You can ask to delete your account from the Data page of your account in the console (<a href="https://console.quantifyterminal.com/account/data">console.quantifyterminal.com/account/data</a>). Deletion waits 14 days, during which you can cancel it. When the 14 days end, every record the service holds about you is erased and cannot be recovered: your account and profile, preferences and synced settings, sessions and sign-in history (with the IP addresses and devices recorded), broker connections, orders and authorisations (trading is switched off and every working order is asked to cancel first), portfolios, watchlists, alerts, chats, morning briefs, plan, subscriptions and usage, notices addressed to you, and your support conversations.</p>
+          <p>These are kept after an erasure:</p>
+          <ul>
+            <li>A record that an erasure happened: a one-way hash of the account ID, when, and how many records went. It holds no account ID, email address or name.</li>
+            <li>Support conversations sent from your email address before you confirmed it, because nothing shows they were yours.</li>
+            <li>A record of each payment and refund, without your account, name or email address on it, for eight financial years (section 2, Billing). Any subscription still running is cancelled first.</li>
+            <li>A record of what each AI request cost (the model, the tokens and the price), without your account on it. No question or answer is in it.</li>
+            <li>A record that a discount code was used (the code, the plan and when), without your account on it.</li>
+            <li>The keyed hash of an address that had a trial (section 2, Trials).</li>
+            <li>Copies in the database&rsquo;s automated backups and in earlier versions of stored files, until they are removed on their rolling schedule (7 and 30 days), and in any database snapshot taken by hand before a release, until it is deleted.</li>
+            <li>Records in our own sales and support systems, which are not erased automatically. Ask the grievance officer (section 9) and a person will erase them, except invoices and other records the law requires us to keep.</li>
+          </ul>
 
           <h2>7. Your rights</h2>
-          <p>You may request access to, correction of, or deletion of any personal information you have shared with us by contacting our official email below.</p>
+          <ul>
+            <li><strong>Access and a copy.</strong> Ask for a copy of your data from the Data page of your account. The file covers your profile, portfolios, lists, alerts, chats, settings, briefs, sessions, sign-in history, billing, AI usage, broker connections (never a credential) and support conversations. It leaves out notes our staff write about your account and internal support notes.</li>
+            <li><strong>Correction.</strong> Change your profile in the console at any time, or ask us to correct anything you cannot change yourself.</li>
+            <li><strong>Erasure.</strong> As in section 6.</li>
+            <li><strong>Withdrawing consent.</strong> Turn analytics off from &ldquo;Cookie settings&rdquo;. Where the service relies on your consent, you can withdraw it; the service may then no longer be able to provide what needed it.</li>
+            <li><strong>Nomination.</strong> You may name a person to exercise these rights for you if you die or become unable to. Write to the grievance officer.</li>
+            <li><strong>Grievances and complaints.</strong> Write to the grievance officer (section 9). If you are not satisfied with the answer, you may complain to the Data Protection Board of India.</li>
+          </ul>
+          <p>We answer requests within [RESPONSE PERIOD]. We may ask you to confirm it is you before acting on a request.</p>
 
-          <h2>8. Changes to this policy</h2>
-          <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+          <h2>8. Children</h2>
+          <p>The service is for professional investors and is not meant for anyone under 18. We do not knowingly collect personal data from children; if we learn we have, we delete it.</p>
 
-          <h2>9. Contact</h2>
-          <p>For any privacy questions or requests, contact us at <a href="mailto:sales@mail.quantifyterminal.com">sales@mail.quantifyterminal.com</a>.</p>
-          <p><strong>Registered Address:</strong> NH-44 Near IIT Jammu, 181221, Jammu, Jammu &amp; Kashmir</p>
+          <h2>9. Grievance officer and contact</h2>
+          <p>For any privacy question, request or complaint, write to our grievance officer:</p>
+          <ul>
+            <li>Name: [GRIEVANCE OFFICER NAME]</li>
+            <li>Email: [GRIEVANCE OFFICER EMAIL]</li>
+            <li>Post: [GRIEVANCE OFFICER POSTAL ADDRESS]</li>
+          </ul>
+          <p>[COMPANY LEGAL NAME], [REGISTERED ADDRESS].</p>
+
+          <h2>10. Changes to this notice</h2>
+          <p>When this notice changes, the new version is published on this page with a new version date. The version you accepted when you signed up is recorded against your account. [FOUNDER: how existing account holders are told of a new version and asked to accept it.]</p>
         </article>
       </div>
     </section>
