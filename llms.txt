@@ -2,24 +2,24 @@
 
 > Terminals tell you what happened. Quantify Terminal tells you what changed because it happened. When a filing or a macro print lands, Quantify Terminal proposes the model changes with the source attached to every changed number, the assumptions behind your thesis move, and your portfolio exposure is recomputed and recorded.
 
-For analysts and portfolio managers who maintain their own models. Desktop terminal for macOS, Windows and Linux.
+For analysts and portfolio managers who maintain their own models. A desktop terminal: macOS first, Windows and Linux to follow. There is no public download and no free plan; purchases open soon, and early access before then is by application.
 
 ## Main pages
 
 - [Home](https://www.quantifyterminal.com/): what it does, how it works in five steps, the thesis object, provenance, the desk, role templates, agents, the Data Fabric, proof.
-- [What changed today](https://www.quantifyterminal.com/what-changed-today): the format the daily public brief will take, and the ninety-second walkthrough. Briefs begin with the next release.
+- [What changed today](https://www.quantifyterminal.com/what-changed-today): the format the daily public brief will take, and the ninety-second walkthrough. No brief has been published yet.
 - [Product](https://www.quantifyterminal.com/product): the eight systems: Pulse, Deep Research, Financial Model Compiler, Thesis and Health, Portfolio Digital Twin, Decision Ledger and Replay, Scenario Lab and Red Team, agent access.
 - [Vision](https://www.quantifyterminal.com/vision): the system that maintains conviction, not just information; what it is, the order it is built in, what it is not.
-- [Pricing](https://www.quantifyterminal.com/pricing): Terminal and Terminal Pro, monthly or yearly, in INR (before GST) or USD; Enterprise for teams of five or more.
-- [Early access](https://www.quantifyterminal.com/early-access): the request form; access is by application for analysts and funds.
-- [Download](https://www.quantifyterminal.com/download): desktop builds.
+- [Pricing](https://www.quantifyterminal.com/pricing): Terminal and Terminal Pro, monthly or yearly, in INR (before GST) or USD; Enterprise for teams of five or more. No free plan and no automatic trial; purchases open soon.
+- [Early access](https://www.quantifyterminal.com/early-access): the request form; early access to the app before purchases open is by application, for analysts and funds.
+- [Download](https://www.quantifyterminal.com/download): no public download yet; macOS first, Windows and Linux to follow.
 - [Agents](https://www.quantifyterminal.com/agents): an MCP server with ten read-only verbs for Claude and your own agents; the Python SDK over the same server, with an HTTP API being built next; and Excel and Google Sheets formulas.
 
 ## Proof and trust
 
 - [Accuracy](https://www.quantifyterminal.com/accuracy): what is measured and when it abstains. The method is published; the numbers are not, and will not be invented.
-- [Trust](https://www.quantifyterminal.com/trust): security, data handling, export formats, escrow.
-- [Data rights](https://www.quantifyterminal.com/data-rights): display versus non-display, what the free tier is licensed for, how entitlements are enforced.
+- [Trust](https://www.quantifyterminal.com/trust): security, data handling, export formats, escrow. No installer or signed release is published yet.
+- [Data rights](https://www.quantifyterminal.com/data-rights): where launch market data comes from (live US quotes and fundamentals from the company's data service; charts, history and Indian prices fetched by the customer's own app from public sources such as Yahoo Finance, which carry no redistribution licence), no real-time Indian prices, and the company's data policy on export and AI use.
 
 ## Company
 
@@ -28,4 +28,4 @@ For analysts and portfolio managers who maintain their own models. Desktop termi
 - [Careers](https://www.quantifyterminal.com/careers): internship applications are closed.
 - [Contact](https://www.quantifyterminal.com/contact)
 - [Blog](https://www.quantifyterminal.com/blog)
-- [Privacy](https://www.quantifyterminal.com/privacy) · [Terms](https://www.quantifyterminal.com/terms)
+- [Privacy](https://www.quantifyterminal.com/privacy): what the service collects, who processes it, how long it is kept · [Terms](https://www.quantifyterminal.com/terms): the subscription terms
