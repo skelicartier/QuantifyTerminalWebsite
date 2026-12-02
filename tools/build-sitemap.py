@@ -68,6 +68,7 @@ PAGES = [
 EXCLUDED = {
     "404": "the error page, and noindex in its own head",
     "application": "internship applications are closed; /application redirects to /careers",
+    "yc-application": "unlisted YC application video, noindex in its own head and in vercel.json",
 }
 
 FOOTER = re.compile(r'<footer class="site-footer">.*?</footer>', re.S)
