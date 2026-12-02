@@ -6,10 +6,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Trust | Quantify Terminal</title>
-  <meta name="description" content="Security, data handling, export formats and escrow for Quantify Terminal: signed updates, credentials in the keychain or an encrypted file, entitlements enforced at retrieval, and append-only audit logs.">
+  <meta name="description" content="Security, data handling, export formats and escrow for Quantify Terminal: update signatures checked by the app, credentials in the keychain, a rights layer on every read, and append-only audit logs.">
   <meta name="theme-color" content="#9810fa">
   <meta property="og:title" content="Trust | Quantify Terminal">
-  <meta property="og:description" content="Security, data handling, export formats and escrow for Quantify Terminal: signed updates, credentials in the keychain or an encrypted file, entitlements enforced at retrieval, and append-only audit logs.">
+  <meta property="og:description" content="Security, data handling, export formats and escrow for Quantify Terminal: update signatures checked by the app, credentials in the keychain, a rights layer on every read, and append-only audit logs.">
   <meta property="og:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.quantifyterminal.com/trust">
@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="Quantify Terminal">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Trust | Quantify Terminal">
-  <meta name="twitter:description" content="Security, data handling, export formats and escrow for Quantify Terminal: signed updates, credentials in the keychain or an encrypted file, entitlements enforced at retrieval, and append-only audit logs.">
+  <meta name="twitter:description" content="Security, data handling, export formats and escrow for Quantify Terminal: update signatures checked by the app, credentials in the keychain, a rights layer on every read, and append-only audit logs.">
   <meta name="twitter:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <link rel="stylesheet" href="/style.css">
   <link rel="preload" href="/Public/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
@@ -87,22 +87,22 @@
         <article class="prose doc reveal">
           <h2>Security</h2>
           <ul>
-            <li><strong>Signed updates.</strong> Every release manifest is signed with an Ed25519 key held in a key vault. Each installed desktop embeds the public key and verifies the signature before it will install an update; a missing or wrong signature is rejected, not offered. Installers are additionally checked against a SHA-256 checksum on download.</li>
-            <li><strong>Credentials.</strong> Secrets on the desktop are held in the macOS keychain, and on Windows and Linux in an encrypted file in the app's data folder. A keychain failure cannot carry a secret out of the store.</li>
+            <li><strong>Update signatures.</strong> The desktop app embeds a public key and checks the Ed25519 signature on every update manifest before it will install an update; a missing or wrong signature is rejected, not offered. No installer has been published yet, so no signed update has been released: signed updates begin with the first public release. The installers are not yet signed with an Apple or Windows code-signing certificate.</li>
+            <li><strong>Credentials.</strong> Secrets on the desktop are held in the macOS keychain. Windows and Linux builds, when they ship, hold them in an encrypted file in the app's data folder. A keychain failure cannot carry a secret out of the store.</li>
             <li><strong>Sign-in.</strong> Account sign-in runs through the console at <a href="https://console.quantifyterminal.com" target="_blank" rel="noopener">console.quantifyterminal.com</a>; the desktop completes sign-in through the browser and never holds your password.</li>
             <li><strong>Audit.</strong> A recorded decision stores its evidence, the moment it was taken and the model version; rights decisions, private-library access and account events go to append-only logs.</li>
           </ul>
 
           <h2>Data handling</h2>
           <ul>
-            <li>We do not sell, rent or trade personal information. The website loads a third-party analytics script on every page. The full statement is the <a href="/privacy">privacy policy</a>.</li>
-            <li>Every source carries a machine-readable licence profile, applied on every read from the canonical store. See <a href="/data-rights">how we handle data rights</a>.</li>
+            <li>We do not sell, rent or trade personal information. The website loads Google Analytics only if you accept it in the cookie notice. What the service collects, who processes it and how long it is kept are in the <a href="/privacy">privacy notice</a>.</li>
+            <li>Every source carries a machine-readable licence profile, checked on every read from the canonical store together with the company's data policy, which allows export and AI use beyond some sources' terms. See <a href="/data-rights">how we handle data rights</a>.</li>
             <li>Private documents keep their own permissions. Retrieval access is document access: nothing surfaces through an AI answer that a user could not open directly.</li>
             <li>A fact in the canonical store carries point-in-time timestamps and a source fingerprint, so the screens that read it can be reproduced from the same snapshot.</li>
           </ul>
 
           <h2>Export formats</h2>
-          <p>Exports are open formats, and every paid plan includes them. Tables export as CSV, JSON and PDF, watchlists as CSV, and reports as PDF or Markdown. Workspace sheets import and export CSV, JSON and XLSX. Excel and Google Sheets read quotes and indicators from Quantify Terminal Cloud, not the terminal's own store; see <a href="/agents">agent access</a>.</p>
+          <p>Exports are open formats, and every paid plan includes them. Tables export as CSV, JSON and PDF, watchlists as CSV, and reports as PDF or Markdown. Workspace sheets import and export CSV, JSON and XLSX. A file that carries market data shown under the company's data policy, beyond the source's terms, says so in the file; exported data is for your own use. Excel and Google Sheets read quotes and indicators through a connector you deploy yourself, which calls a public source directly, not the terminal's own store; see <a href="/agents">agent access</a>.</p>
 
           <h2>Private deployment</h2>
           <p>The document store, the rights engine and its audit log run on your own machine; the account and entitlement service is hosted by Quantify Terminal, and every AI answer is generated by a hosted service. A containerised deployment inside your own network is not built today; ask about it in the first conversation.</p>

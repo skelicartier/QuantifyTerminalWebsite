@@ -6,10 +6,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Agent access: MCP server, Python SDK, API and spreadsheets | Quantify Terminal</title>
-  <meta name="description" content="Quantify Terminal inside Claude and your own AI agents through an MCP server, inside your systems and notebooks through the Python SDK and API, and inside Excel and Google Sheets. The same rights, point-in-time and audit checks as the desktop; every call is a read.">
+  <meta name="description" content="Quantify Terminal inside Claude and your own AI agents through an MCP server, inside your systems and notebooks through the Python SDK, and inside Excel and Google Sheets. The MCP server and the SDK carry the same rights, point-in-time and audit checks as the desktop; every call is a read.">
   <meta name="theme-color" content="#9810fa">
   <meta property="og:title" content="Agent access: MCP server, Python SDK, API and spreadsheets | Quantify Terminal">
-  <meta property="og:description" content="Quantify Terminal inside Claude and your own AI agents through an MCP server, inside your systems and notebooks through the Python SDK and API, and inside Excel and Google Sheets. The same rights, point-in-time and audit checks as the desktop; every call is a read.">
+  <meta property="og:description" content="Quantify Terminal inside Claude and your own AI agents through an MCP server, inside your systems and notebooks through the Python SDK, and inside Excel and Google Sheets. The MCP server and the SDK carry the same rights, point-in-time and audit checks as the desktop; every call is a read.">
   <meta property="og:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.quantifyterminal.com/agents">
@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="Quantify Terminal">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Agent access: MCP server, Python SDK, API and spreadsheets | Quantify Terminal">
-  <meta name="twitter:description" content="Quantify Terminal inside Claude and your own AI agents through an MCP server, inside your systems and notebooks through the Python SDK and API, and inside Excel and Google Sheets. The same rights, point-in-time and audit checks as the desktop; every call is a read.">
+  <meta name="twitter:description" content="Quantify Terminal inside Claude and your own AI agents through an MCP server, inside your systems and notebooks through the Python SDK, and inside Excel and Google Sheets. The MCP server and the SDK carry the same rights, point-in-time and audit checks as the desktop; every call is a read.">
   <meta name="twitter:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <link rel="stylesheet" href="/style.css">
   <link rel="preload" href="/Public/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,7 +79,7 @@
     <section class="hero compact container">
       <div class="eyebrow reveal">Agent access</div>
       <h1 class="reveal">The terminal, inside your agents, notebooks and spreadsheets.</h1>
-      <p class="lead reveal">Three ways in: an MCP server for Claude and your own AI agents, a Python SDK and API for your own systems, and Excel and Google Sheets. Each carries the same rights, point-in-time and audit checks as the desktop, and every call is a read.</p>
+      <p class="lead reveal">Three ways in: an MCP server for Claude and your own AI agents, a Python SDK for your own systems, and Excel and Google Sheets. The MCP server and the SDK carry the same rights, point-in-time and audit checks as the desktop, and every call is a read.</p>
     </section>
 
     <section class="section tight">
@@ -200,7 +200,7 @@
               <span class="spec-label">The formula</span>
 <pre class="spec-block">=QT("AAPL","price")</pre>
             </div>
-            <p class="spec-note">The connector is yours: you deploy it once, from the folder the terminal hands you, and the desk that deployed it holds the key. It returns market data and portfolio figures; for fields with their provenance, the door is the MCP server.</p>
+            <p class="spec-note">The connector is yours: you deploy it once, from the folder the terminal hands you, and the desk that deployed it holds the key. It returns market data and portfolio figures. Its market data comes from a public source, Yahoo Finance, which your own deployment calls directly: that data carries no licence to redistribute, is for your own use, and is not checked by the rights layer. For fields with their provenance, the door is the MCP server.</p>
           </div>
         </div>
       </div>
@@ -213,12 +213,12 @@
             <div class="eyebrow">Whichever way in</div>
             <h2>What an agent cannot do.</h2>
           </div>
-          <p>The same rules hold for the MCP server, the SDK and the spreadsheet connectors, because they are the server&rsquo;s rules, not the door&rsquo;s.</p>
+          <p>The same rules hold for the MCP server and the SDK, because they are the server&rsquo;s rules, not the door&rsquo;s. The spreadsheet connector is the exception: you deploy it, and it reads its public source directly.</p>
         </div>
         <ul class="rule-list">
           <li><strong>Write anything.</strong><span>Every verb is a read; nothing is saved, refreshed or spent.</span></li>
           <li><strong>Place an order.</strong><span>Nothing here prepares one, let alone sends it.</span></li>
-          <li><strong>See data it is not licensed to see.</strong><span>A value that may be shown on your screen but not placed in someone else&rsquo;s prompt is withheld, named and counted. See <a href="/data-rights">how we handle data rights</a>.</span></li>
+          <li><strong>Read past the rights layer.</strong><span>Every value is checked against its source&rsquo;s profile and the company&rsquo;s data policy before it reaches a prompt; what is not allowed is withheld, named and counted. See <a href="/data-rights">how we handle data rights</a>.</span></li>
           <li><strong>Read the past without point-in-time.</strong><span>An <em>as of</em> read on a plan without it is refused, with the same sentence the desktop shows.</span></li>
           <li><strong>Act without an audit row.</strong><span>Every rights decision is recorded with the account that asked and the call it belonged to, with the reason.</span></li>
         </ul>
