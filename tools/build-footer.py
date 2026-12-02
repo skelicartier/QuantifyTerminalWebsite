@@ -4,7 +4,8 @@ The footer is the site's visible sitemap: every page a visitor can use is one cl
 from every other page. It is kept here, once, because nineteen hand-copied footers drift
 the moment one of them is edited. Run from the site root:
 
-    python3 tools/build-footer.py
+    python3 tools/build-footer.py           # rewrite every footer
+    python3 tools/build-footer.py --check   # exit 1 if a footer has drifted
 
 Covers the root pages and blog/. A page opts out by having no <footer class="site-footer"> at all (download.html, a
 single-screen holding page, is one).
@@ -30,7 +31,7 @@ COLUMNS = [
     ("Company", [
         ("About", "/company"),
         ("Vision", "/vision"),
-        ("Founder", "/founder"),
+        ("Founders", "/founder"),
         ("Careers", "/careers"),
         ("Contact", "/contact"),
     ]),
@@ -39,11 +40,15 @@ COLUMNS = [
         ("Data rights", "/data-rights"),
         ("Privacy", "/privacy"),
         ("Terms", "/terms"),
+        # Not a page: reopens the cookie choice (consent.js answers data-cookie-settings).
+        ("Cookie settings", "#cookie-settings"),
     ]),
 ]
 
 TAGLINE = "Desktop research terminal for funds and investment teams."
 COPYRIGHT = "&copy; 2026 Quantify Terminal &middot; Jammu, India"
+#: The About page names the company in full.
+COPYRIGHT_BY_PAGE = {"company": "&copy; 2026 Quantify Terminal Technologies Private Limited &middot; Jammu, India"}
 
 SOCIAL = [
     ('X (Twitter)', 'https://x.com/quantifytml',
@@ -55,14 +60,19 @@ SOCIAL = [
 ]
 
 
-def footer(slug):
+def footer(slug, consent=True):
+    """consent: whether the page loads consent.js; a page that never loads analytics has
+    nothing to answer a Cookie settings link, so it gets none."""
     here = "/" if slug == "index" else "/" + slug
     cols = []
     for heading, links in COLUMNS:
         items = []
         for label, href in links:
+            if href == "#cookie-settings" and not consent:
+                continue
             current = ' aria-current="page"' if href == here else ""
-            items.append(f'            <li><a href="{href}"{current}>{html.escape(label)}</a></li>')
+            extra = " data-cookie-settings" if href == "#cookie-settings" else ""
+            items.append(f'            <li><a href="{href}"{current}{extra}>{html.escape(label)}</a></li>')
         cols.append(
             '        <div class="foot-col">\n'
             f'          <p class="foot-h">{html.escape(heading)}</p>\n'
@@ -76,12 +86,12 @@ def footer(slug):
         '<footer class="site-footer">\n'
         '    <div class="foot">\n'
         '      <div class="foot-brand">\n'
-        '        <a class="foot-mark" href="/">quantify</a>\n'
+        '        <a class="foot-mark" href="/" aria-label="Quantify Terminal home">quantify terminal<span class="mark-dot">.</span></a>\n'
         f'        <p class="foot-line">{html.escape(TAGLINE)}</p>\n'
         '      </div>\n'
         '      <nav class="foot-cols" aria-label="Site">\n' + "\n".join(cols) + '\n      </nav>\n'
         '      <div class="foot-bottom">\n'
-        f'        <p class="foot-copy">{COPYRIGHT}</p>\n'
+        f'        <p class="foot-copy">{COPYRIGHT_BY_PAGE.get(slug, COPYRIGHT)}</p>\n'
         '        <div class="footer-social" aria-label="Social links">\n' + social + '\n        </div>\n'
         '      </div>\n'
         '    </div>\n'
@@ -89,7 +99,8 @@ def footer(slug):
 
 
 def main():
-    hrefs = {href for _, links in COLUMNS for _, href in links}
+    check_only = "--check" in sys.argv[1:]
+    hrefs = {href for _, links in COLUMNS for _, href in links if href.startswith("/")}
     missing = sorted(h for h in hrefs if not os.path.exists(h.strip("/") + ".html"))
     if missing:
         sys.exit(f"the footer links to pages that are not on disk: {missing}")
@@ -101,10 +112,19 @@ def main():
         text = open(name, encoding="utf-8").read()
         if not pattern.search(text):
             continue
-        new = pattern.sub(lambda _: footer(name[:-5]), text, count=1)
+        consent = '<script src="/consent.js"' in text
+        new = pattern.sub(lambda _: footer(name[:-5], consent), text, count=1)
         if new != text:
-            open(name, "w", encoding="utf-8").write(new)
             changed += 1
+            if check_only:
+                print(f"{name}: footer differs from tools/build-footer.py")
+            else:
+                open(name, "w", encoding="utf-8").write(new)
+    if check_only:
+        if changed:
+            sys.exit(1)
+        print("every footer matches tools/build-footer.py")
+        return
     print(f"footer written to {changed} pages")
 
 
