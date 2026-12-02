@@ -6,10 +6,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>How we handle data rights | Quantify Terminal</title>
-  <meta name="description" content="Display versus non-display use, what each licence tier permits, why some data is delayed, and how entitlements are enforced at retrieval in Quantify Terminal.">
+  <meta name="description" content="Where Quantify Terminal's market data comes from, what each source's terms permit, why Indian prices are not real-time, and the company's data policy on export and AI use.">
   <meta name="theme-color" content="#9810fa">
   <meta property="og:title" content="How we handle data rights | Quantify Terminal">
-  <meta property="og:description" content="Display versus non-display use, what each licence tier permits, why some data is delayed, and how entitlements are enforced at retrieval in Quantify Terminal.">
+  <meta property="og:description" content="Where Quantify Terminal's market data comes from, what each source's terms permit, why Indian prices are not real-time, and the company's data policy on export and AI use.">
   <meta property="og:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.quantifyterminal.com/data-rights">
@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="Quantify Terminal">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How we handle data rights | Quantify Terminal">
-  <meta name="twitter:description" content="Display versus non-display use, what each licence tier permits, why some data is delayed, and how entitlements are enforced at retrieval in Quantify Terminal.">
+  <meta name="twitter:description" content="Where Quantify Terminal's market data comes from, what each source's terms permit, why Indian prices are not real-time, and the company's data policy on export and AI use.">
   <meta name="twitter:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <link rel="stylesheet" href="/style.css">
   <link rel="preload" href="/Public/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,29 +79,32 @@
     <section class="hero compact container">
       <div class="eyebrow reveal">Trust</div>
       <h1 class="reveal">How we handle data rights.</h1>
-      <p class="lead reveal">The institutional buyer's second question, answered in public: what you may see, what you may feed into a model, and how the system stops you from doing anything else.</p>
+      <p class="lead reveal">The institutional buyer's second question, answered in public: where the data comes from, what each source's terms permit, and what the product actually allows.</p>
     </section>
 
     <section class="section tight">
       <div class="container">
         <article class="prose doc reveal">
           <h2>Every source carries a licence profile</h2>
-          <p>Every market observation, corporate fact, filing claim, event and private document in Quantify Terminal is stored with the source it came from and a machine-readable licence profile for that source. The profile records what is permitted: display, non-display, derived use, caching, redistribution and AI retrieval. Those permissions are enforced by the read layer itself, at retrieval time: the licence profile travels with the value, so every caller that reads a field &mdash; the panels, the research engine, the exporters, the MCP server an agent talks to &mdash; is answered through the same check. The desk never depends on which vendor supplied a field, and no caller can read past what the licence allows.</p>
+          <p>Every market observation, corporate fact, filing claim, event and private document in Quantify Terminal is stored with the source it came from and a machine-readable licence profile for that source. The profile records what that source's terms permit, as far as we have read them: display, non-display, derived use, caching, redistribution and AI retrieval. Every caller that reads a field &mdash; the panels, the research engine, the exporters, the MCP server an agent talks to &mdash; asks the same rights layer, so the answer does not depend on which door you use. The profile is our record of the source's terms. What the product then allows is the company's data policy, set out below, and it can go further than those terms.</p>
 
           <h2>Display versus non-display</h2>
-          <p><strong>Display use</strong> is a person looking at data on a screen: a quote panel, a chart, a filing viewer. <strong>Non-display use</strong> is data consumed by a process rather than a person: fed into a model, a screen, a backtest, a risk calculation or an agent. Exchanges and data providers license the two differently, and many licence display use but restrict non-display use to separately entitled users. Quantify Terminal records which of the two each source permits and applies it. A field licensed for display only can be shown, but it will not be fed into a model, a screen or an agent.</p>
+          <p><strong>Display use</strong> is a person looking at data on a screen: a quote panel, a chart, a filing viewer. <strong>Non-display use</strong> is data consumed by a process rather than a person: fed into a model, a screen, a backtest, a risk calculation or an agent. Exchanges and data providers license the two differently, and many licence display use but restrict non-display use to separately entitled users. Quantify Terminal records which of the two each source permits.</p>
 
-          <h2>What each licence tier permits</h2>
-          <p>The free desktop terminal ships with delayed market data, core research, charting and portfolio tools. Delayed data is licensed for display and for the research and portfolio work that runs on the desk. Real-time and low-latency feeds carry per-user entitlement and reporting obligations, and they are part of the paid plans that open with the next release.</p>
+          <h2>Where your market data comes from</h2>
+          <p>There is no free tier: every plan is paid, and the plans are on the <a href="/pricing">pricing page</a>. At launch, market data comes from two kinds of source. Live US quotes and company fundamentals come from the company's own data service, which buys them from Twelve Data. Charts, price history and Indian prices are fetched by your own copy of the app, on your computer, from public sources such as Yahoo Finance. Those public sources carry no licence to redistribute their data, and we do not call that data licensed.</p>
 
-          <h2>Why some data is delayed</h2>
-          <p>Real-time redistribution of exchange data requires per-user entitlement, reporting back to the exchange, and in most cases a fee per user per month. Delayed data does not. Keeping an early-access licence on delayed data keeps it licence-clean for everyone who installs it, without a registration step that the data does not justify. When you move to a paid plan, the entitlement is recorded against your account and the real-time feed is switched on for you, not for the software in general.</p>
+          <h2>Why Indian prices are not real-time</h2>
+          <p>Real-time exchange data needs a licence from the exchange, per-user entitlement, reporting back to the exchange and, in most cases, a fee per user per month. NSE and BSE license real-time data directly, and we have not bought that licence. So Indian prices in Quantify Terminal are not real-time, and no real-time exchange feed is sold today: a real-time exchange data pack is available on request only.</p>
 
-          <h2>How entitlements are enforced</h2>
-          <p>Enforcement is not a setting. It sits in the layer every read goes through, so the desktop, a research run, an export and an agent calling the terminal as a tool are all answered by the same rules, and the rules are the source's own.</p>
+          <h2>The company's data policy</h2>
+          <p>The company can allow a use of a source beyond what that source's terms permit, for its customers, and it has. Since 2 December 2026, exporting and AI use are allowed for every account on every source that may be shown on screen, including sources whose terms allow display only. Every exported file says so in one line: <em>Shown under the Owner's data policy, beyond the source's terms.</em> A source whose profile says it may not be shown is still not shown. The policy is set per source and can change; this page will say when it does. What you may do with data you export is set out in our <a href="/terms">terms</a>: it is for your own use.</p>
+
+          <h2>How the rights layer works</h2>
+          <p>It sits in the layer every read goes through, so the desktop, a research run, an export and an agent calling the terminal as a tool are all answered by the same rules: the source's profile, then the company's data policy.</p>
           <ul>
-            <li>Each request is checked against the licence profile of every source it would touch.</li>
-            <li>A computed figure inherits the rights of what it was computed from. A ratio, a trailing-twelve-month line, a beta, a news tone or a last-reported date records the sources it was built on, and the answer for it is the strictest of theirs &mdash; so a multiple computed from a quote licensed for display only cannot be exported or placed in a model prompt, and the refusal names the source you would have to licence.</li>
+            <li>Each request is checked against the licence profile of every source it would touch, and against the data policy for that source.</li>
+            <li>A computed figure inherits the rights of what it was computed from. A ratio, a trailing-twelve-month line, a beta, a news tone or a last-reported date records the sources it was built on, and its profile is the strictest of theirs.</li>
             <li>When a feed fails, Data Guardian fails over only to an alternate provider you are entitled to. It never borrows from one you are not.</li>
             <li>For private documents, embedding access is document access. Vector indexes carry the same permissions as the documents they index, so nothing surfaces through an AI answer that a user could not open directly.</li>
             <li>Every rights decision is recorded, allowed or refused, with the source, the use and the reason, in the terminal's own audit log.</li>
@@ -109,14 +112,14 @@
 
           <h2>What the system will not do</h2>
           <ul>
-            <li>Show you data you are not licensed to see.</li>
-            <li>Feed display-only data into a model, screen, backtest or agent.</li>
-            <li>Retrieve a source for an AI answer where the licence forbids AI retrieval.</li>
-            <li>Cache or redistribute beyond what the licence permits.</li>
+            <li>Show data from a source whose profile says it may not be shown.</li>
+            <li>Surface a private document through an AI answer to someone who could not open it directly.</li>
+            <li>Fail over to a provider your account is not entitled to.</li>
+            <li>Export a file shown under the company's data policy without saying so in the file.</li>
           </ul>
 
           <h2>Every source, and what its licence permits</h2>
-          <p>The table below is generated from the licence profiles the software itself applies, not written by hand, so it cannot describe a policy the product is not keeping. <em>Shown to you</em> is display on the screen of the signed-in person whose subscription fetched it. <em>Republished</em> is reproduction somewhere anyone can read, which is a much narrower right. <em>Sent to a model</em> is placement in a language model's context, including through the MCP server &mdash; a value you may be shown is not thereby allowed into a prompt. <em>Terms verified</em> says whether a person has read that source's licence page; where it says no, the terminal applies the stricter reading until somebody has.</p>
+          <p>The table below is generated from the licence profiles in the software, not written by hand. It records each source's own terms as we read them. It does not show the company's data policy above, which allows export and AI use beyond those terms for every source that may be shown. <em>Shown to you</em> is display on the screen of the signed-in person whose subscription fetched it. <em>Republished</em> is reproduction somewhere anyone can read, which is a much narrower right. <em>Sent to a model</em> is placement in a language model's context, including through the MCP server &mdash; a value you may be shown is not thereby allowed into a prompt. <em>Terms verified</em> says whether a person has read that source's licence page; where it says no, the profile records the stricter reading until somebody has.</p>
           <div class="rights-wrap reveal">
           <!-- rights-table:start (generated by tools/data_rights_web.py — do not edit by hand) -->
           <table class="slo-table rights-table" aria-label="Every source and what its licence permits">
@@ -126,6 +129,9 @@
             <tbody>
               <tr><td>ACLED</td><td>Conflict event data</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
               <tr><td>Alpha Vantage</td><td>REST API</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
+              <tr><td>Association of Mutual Funds in India (AMFI)</td><td>Daily NAV file (NAVAll), NAV history and expense-ratio pages</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>session</td><td>yes</td></tr>
+              <tr><td>Bank of England</td><td>Bank of England Database (Bank Rate, SONIA), directly or as republished on FRED</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
+              <tr><td>Bank of England</td><td>SONIA (as republished on FRED: IUDSOIA)</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
               <tr><td>BlackRock iShares</td><td>Fund holdings files (public web pages)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
               <tr><td>BSE Ltd</td><td>Corporate announcements (public exchange endpoint)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
               <tr><td>CME Group</td><td>Market data (any product)</td><td>no</td><td>no</td><td>no</td><td>no</td><td>session</td><td>no</td></tr>
@@ -133,7 +139,7 @@
               <tr><td>European Central Bank</td><td>ECB Data Portal (statistics)</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
               <tr><td>Federal Reserve Bank of St. Louis</td><td>FRED / ALFRED API</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
               <tr><td>Financial Modeling Prep</td><td>REST API (fund holdings, ESG, dividends)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
-              <tr><td>FINRA</td><td>Bond market data and short-interest reports (public web services)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
+              <tr><td>FINRA</td><td>Bond market data and short-interest reports (public web services)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>session</td><td>yes</td></tr>
               <tr><td>GDELT Project</td><td>DOC 2.0 / GKG</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
               <tr><td>Global Disaster Alert and Coordination System</td><td>Disaster alerts feed</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
               <tr><td>Global Legal Entity Identifier Foundation</td><td>Global LEI Index (ISIN-to-LEI mapping)</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
@@ -145,6 +151,7 @@
               <tr><td>National Stock Exchange of India</td><td>Corporate announcements (public exchange endpoint)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
               <tr><td>NewsAPI</td><td>REST API</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>1 day</td><td>no</td></tr>
               <tr><td>NewsData.io</td><td>REST API</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>1 day</td><td>no</td></tr>
+              <tr><td>OECD</td><td>Main Economic Indicators series, as republished on FRED</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
               <tr><td>OpenSky Network</td><td>ADS-B</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>1 day</td><td>no</td></tr>
               <tr><td>Polygon.io</td><td>REST API</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
               <tr><td>Publisher RSS feeds</td><td>Headlines</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
@@ -155,23 +162,25 @@
               <tr><td>Quantify Terminal sector models</td><td>Sector cells summed across issuers</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>unlimited</td><td>no</td></tr>
               <tr><td>Quantify Terminal supply-chain map</td><td>Supplier and customer edges</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>unlimited</td><td>no</td></tr>
               <tr><td>Reddit</td><td>Public posts (sentiment desk)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>1 day</td><td>no</td></tr>
-              <tr><td>State Street Global Advisors</td><td>SPDR fund holdings files (public web pages)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
+              <tr><td>Reserve Bank of India (in the OECD's Main Economic Indicators, on FRED)</td><td>India 10-year government bond yield (INDIRLTLT01STM, IRLTLT01INM156N)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>session</td><td>no</td></tr>
+              <tr><td>State Street Global Advisors</td><td>SPDR fund holdings files (public web pages)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>yes</td></tr>
               <tr><td>Supplied by the caller</td><td>Rows handed to a backtest or a signal study</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>session</td><td>no</td></tr>
               <tr><td>Taiwan Stock Exchange</td><td>Open data API and market information pages</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
               <tr><td>The signed-in user</td><td>Notebook and private data</td><td>yes</td><td>no</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>Twelve Data</td><td>Global quotes, time series, company profile and statements</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>unlimited</td><td>no</td></tr>
+              <tr><td>Twelve Data</td><td>Quotes, streaming prices, history, fundamentals and reference data, served through the cloud market-data service</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>unlimited</td><td>no</td></tr>
               <tr><td>U.S. Securities and Exchange Commission</td><td>EDGAR current filings feed</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
               <tr><td>U.S. Securities and Exchange Commission</td><td>EDGAR APIs</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
               <tr><td>U.S. Securities and Exchange Commission</td><td>EDGAR full and daily indexes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
               <tr><td>Uppsala Conflict Data Program</td><td>UCDP Georeferenced Event Dataset (API)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
               <tr><td>Wikimedia Foundation</td><td>Pageviews REST API and the Wikidata Action API</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
+              <tr><td>Wikipedia (Wikimedia Foundation)</td><td>Article text: the published S&amp;P 500 and Nasdaq-100 constituent lists with their sectors, page summaries</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
               <tr><td>World Bank</td><td>Indicators API</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
               <tr><td>XBRL International</td><td>filings.xbrl.org (ESEF / UKSEF annual reports as Inline XBRL)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>unlimited</td><td>no</td></tr>
               <tr><td>Yahoo Finance (via the terminal price path)</td><td>Daily bars backfilled for a backtest</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
               <tr><td>Yahoo Finance (via yfinance)</td><td>Quotes, fundamentals, estimates, news</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
             </tbody>
           </table>
-          <p class="rights-stamp">45 sources, generated from the licence profiles the terminal enforces, on 6 October 2026.</p>
+          <p class="rights-stamp">51 sources, generated from the licence profiles the terminal enforces, on 2 December 2026.</p>
           <!-- rights-table:end -->
           </div>
 
@@ -183,7 +192,7 @@
 
     <section class="section closing ruled-top" aria-label="Next step">
       <div class="container closing-in">
-        <h2 class="closing-line">Every read from the Data Fabric checks the licence first<span class="mark-dot">.</span></h2>
+        <h2 class="closing-line">Every read asks the same rights layer, and every export says whose rules it was shown under<span class="mark-dot">.</span></h2>
         <div class="closing-act">
           <a class="btn primary" href="/early-access">Request early access</a>
           <a class="closing-link" href="/trust">Security and data handling &rarr;</a>
