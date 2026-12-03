@@ -27,8 +27,8 @@
       "name": "Terminal",
       "tagline": "Everything you need to research and track markets in one place.",
       "price": {
-        "INR": 14000,
-        "USD": 169
+        "INR": 24999,
+        "USD": 299
       },
       "deep_research_runs": {
         "value": 10,
@@ -40,7 +40,9 @@
         "Market data across equities, funds, FX, crypto and commodities",
         "Equity research: company pages, filings and fundamentals",
         "Pulse: live news and market events",
+        "Exposure: every market event traced to your holdings, directly and indirectly",
         "Deep Research ({runs} runs / month)",
+        "Archive: every answer and report you keep",
         "Watchlist price and news alerts"
       ],
       "cta": "Get Terminal",
@@ -52,8 +54,8 @@
       "name": "Terminal Pro",
       "tagline": "The full terminal, plus a watch on your holdings and a decision record.",
       "price": {
-        "INR": 24999,
-        "USD": 299
+        "INR": 33499,
+        "USD": 399
       },
       "deep_research_runs": {
         "value": 40,
@@ -62,9 +64,9 @@
       },
       "features": [
         "Everything in Terminal",
+        "The pilot: your holdings watched while you are away, with a brief of what reached them",
         "Portfolio watch: SEC filings and macro prints read against your holdings and theses, in the app, or in the background on your computer when you switch it on",
         "Thesis tracking, with an alert when an assumption breaks",
-        "Overnight portfolio brief",
         "Portfolio Digital Twin and Scenario Lab",
         "Financial Model Compiler and Decision Ledger",
         "Deep Research ({runs} runs / month)"
