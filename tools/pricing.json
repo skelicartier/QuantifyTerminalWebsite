@@ -744,6 +744,10 @@
     {
       "q": "Can I cancel anytime?",
       "a": "There is nothing to cancel. Each payment covers one month or one year, and nothing renews automatically. To keep access after that, you pay again."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Once a paid period has started, it is not refunded. A duplicate or failed charge, or a payment for which we could not give you access, is always refunded in full, to the way you paid, within 5 to 7 working days of approval. Write to support@quantifyterminal.com with your payment ID. The Refund and Cancellation Policy has the details."
     }
   ]
 }

@@ -61,6 +61,8 @@ PAGES = [
     "contact",
     "privacy",
     "terms",
+    "refund-policy",
+    "delivery-policy",
 ]
 
 # Pages that exist and are deliberately not submitted. A page is in one list or the other;

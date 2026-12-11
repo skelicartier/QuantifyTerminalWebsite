@@ -40,6 +40,8 @@ COLUMNS = [
         ("Data rights", "/data-rights"),
         ("Privacy", "/privacy"),
         ("Terms", "/terms"),
+        ("Refund policy", "/refund-policy"),
+        ("Shipping and delivery", "/delivery-policy"),
         # Not a page: reopens the cookie choice (consent.js answers data-cookie-settings).
         ("Cookie settings", "#cookie-settings"),
     ]),
