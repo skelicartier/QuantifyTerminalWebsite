@@ -274,9 +274,14 @@ def block_compare(cat):
             if row.get("addon"):
                 key = row["addon"]
                 price = money(cat, cur, cat["addons"]["catalogue"][key]["price"][cur])
-                out.append(f"""              <tr data-addon="{html.escape(key)}">
+                # The same price under every plan: the add-on is bought on either, for this much a
+                # month. Each cell names the add-on, so the currency switch moves every price.
+                cell = (f'<td class="pr-cmp-addon" data-addon="{html.escape(key)}"><span class="pr-cmp-price">'
+                        f'<span class="pr-addon-amount" data-amount>{price}</span> '
+                        f'<span class="pr-per" data-per>{per}</span></span></td>')
+                out.append(f"""              <tr>
                 {cap(row["name"], addon_desc[key])}
-                <td colspan="{len(plans)}" class="pr-cmp-addon"><span class="pr-cmp-tag">{html.escape(c["addon"])}</span> <span class="pr-cmp-price"><span class="pr-addon-amount" data-amount>{price}</span> <span class="pr-per" data-per>{per}</span></span></td>
+                {"".join(cell for _ in plans)}
               </tr>""")
                 continue
             if row.get("allowance"):

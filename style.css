@@ -8013,13 +8013,10 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
 }
 /* An add-on is the same on either plan: one cell under both, its price to the table's edge
    as in the add-ons list, and the tag at one place down the column. */
-.pr-cmp-table .pr-cmp-addon { text-align: right; }
-.pr-cmp-price {
-  display: inline-block;
-  min-width: 152px;
-  white-space: nowrap;
-}
-.pr-cmp-price .pr-per { font-size: 13px; }
+.pr-cmp-table .pr-cmp-addon { text-align: center; }
+/* The price over its period, so "₹1,499 / month + GST" fits a plan column at every width. */
+.pr-cmp-price { display: block; white-space: nowrap; }
+.pr-cmp-price .pr-per { display: block; font-size: 12px; line-height: 16px; }
 /* Read out, not shown: what a tick or a dash means. */
 .pr-sr {
   position: absolute;
