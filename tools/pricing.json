@@ -1,7 +1,7 @@
 {
   "_about": "Every price and every plan, add-on and Enterprise line on /pricing comes from this file and nowhere else. Edit it, then run `python3 tools/build-pricing.py` from the site root, which rewrites the generated parts of pricing.html (meta description, Product/Offer JSON-LD, the FAQ JSON-LD, the two plan cards, the add-ons strip, Enterprise, the Founding Member band and the figures the Monthly/Yearly and INR/USD switches use). `python3 tools/build-pricing.py --check` fails when pricing.html no longer matches this file. `python3 tools/check-catalogue.py --backend <account_function dir>` (or `--url <public pricing URL>`) fails when this file and the backend catalogue the console sells from say different things.",
   "_console_api": "The console will publish the catalogue at GET https://<account api>/api/v1/public/pricing. When it does, a build can read it instead of this file: fetch that URL in tools/build-pricing.py (load_catalogue), map its plans to the shape below (key, name, price.INR, price.USD, deep_research_runs) and write the page exactly as now, so the site still ships static HTML with the prices in it. Nothing fetches it today, at build time or in the browser; this file is the source until that is wired up and checked.",
-  "currency_default": "INR",
+  "currency_default": "USD",
   "currencies": {
     "INR": {
       "symbol": "₹",
@@ -25,25 +25,44 @@
       "key": "terminal",
       "console_plan": "pro",
       "name": "Terminal",
-      "tagline": "Everything you need to research and track markets in one place.",
+      "tagline": "Professional markets, research and everyday portfolio work in one desktop.",
       "price": {
         "INR": 24999,
         "USD": 299
       },
       "deep_research_runs": {
-        "value": 10,
-        "confirmed": false,
-        "note": "Coordinator's default. The founder will confirm this figure."
+        "value": 0,
+        "confirmed": true,
+        "note": "Deep Research is a Terminal Pro workspace."
       },
       "features": [
-        "Dashboard and watchlists",
+        "20 professional workspaces for markets, research and portfolio monitoring",
         "Market data across equities, funds, FX, crypto and commodities",
-        "Equity research: company pages, filings and fundamentals",
-        "Pulse: live news and market events",
-        "Exposure: every market event traced to your holdings, directly and indirectly",
-        "Deep Research ({runs} runs / month)",
-        "Archive: every answer and report you keep",
-        "Watchlist price and news alerts"
+        "Company profiles, screening, analysis, filings and equity research",
+        "Portfolio, alerts, live news, AI Chat and the connected research workspace",
+        "Relationship Map and Supply Chain"
+      ],
+      "tabs": [
+        "Dashboard",
+        "Portfolio",
+        "Watchlist",
+        "Charts",
+        "Markets",
+        "Heatmap",
+        "Trade Desk",
+        "Profile",
+        "Screener",
+        "Analysis",
+        "Investors",
+        "News",
+        "Equity Research",
+        "Alerts",
+        "Workspace",
+        "AI Chat",
+        "Relationship Map",
+        "Supply Chain",
+        "Live News",
+        "Account"
       ],
       "cta": "Get Terminal",
       "featured": false
@@ -52,31 +71,45 @@
       "key": "terminal-pro",
       "console_plan": "desk",
       "name": "Terminal Pro",
-      "tagline": "The full terminal, plus a watch on your holdings and a decision record.",
+      "tagline": "Terminal plus portfolio intelligence, risk and the complete decision workflow.",
       "price": {
         "INR": 33499,
         "USD": 399
       },
       "deep_research_runs": {
         "value": 40,
-        "confirmed": false,
-        "note": "Coordinator's default. The founder will confirm this figure."
+        "confirmed": true,
+        "note": "Terminal Pro includes 40 Deep Research runs each month."
       },
       "features": [
         "Everything in Terminal",
-        "The pilot: your holdings watched while you are away, with a brief of what reached them",
-        "Portfolio watch: SEC filings and macro prints read against your holdings and theses, in the app, or in the background on your computer when you switch it on",
-        "Thesis tracking, with an alert when an assumption breaks",
-        "Portfolio Digital Twin and Scenario Lab",
-        "Financial Model Compiler and Decision Ledger",
+        "13 additional portfolio-intelligence and decision workspaces",
+        "Overnight, Exposure and Portfolios",
+        "Geo Intelligence, Economics and Geopolitics",
+        "Algo Trading, Quant Studio and Risk Management",
+        "Pulse, Deep Research, Theses and Archive",
         "Deep Research ({runs} runs / month)"
+      ],
+      "tabs": [
+        "Overnight",
+        "Exposure",
+        "Portfolios",
+        "Geo Intelligence",
+        "Economics",
+        "Geopolitics",
+        "Algo Trading",
+        "Quant Studio",
+        "Risk Management",
+        "Pulse",
+        "Deep Research",
+        "Theses",
+        "Archive"
       ],
       "trial_days": 0,
       "_trial": "No automatic trial (the founder, 2 Dec 2026): a trial is given by the company to one account at a time. Set trial_days above 0 only if that changes.",
       "cta": "Get Terminal Pro",
       "featured": true,
-      "_badge": "No badge: nothing has been bought yet, so 'Most popular' was not true (audit, 2 Dec 2026). Add one only when it is.",
-      "in_development": "In development, not yet in the plan: the pilot running for you around the clock on our own machines, rather than while the terminal is open on yours."
+      "_badge": "No badge: nothing has been bought yet, so 'Most popular' was not true (audit, 2 Dec 2026). Add one only when it is."
     }
   ],
   "addons": {
@@ -88,27 +121,37 @@
       },
       {
         "key": "extra_research",
-        "shown_as": "Extra Deep Research runs"
+        "shown_as": "Extra Deep Research"
       },
       {
-        "key": "extra_portfolios",
-        "shown_as": "Extra portfolios"
+        "key": "mutual_funds",
+        "shown_as": "Mutual Funds",
+        "show_when_unavailable": true
       },
       {
-        "key": "trading_pack",
-        "shown_as": "Trading pack"
+        "key": "options_chain",
+        "shown_as": "Options Chain",
+        "show_when_unavailable": true
       },
       {
-        "key": "global_intel_pack",
-        "shown_as": "Global Intelligence pack"
+        "key": "bond_market",
+        "shown_as": "Bond Market",
+        "show_when_unavailable": true
       },
       {
-        "key": "api_access",
-        "shown_as": "API access, set up with you"
+        "key": "derivatives",
+        "shown_as": "Derivatives",
+        "show_when_unavailable": true
       },
       {
-        "key": null,
-        "shown_as": "Real-time exchange data, on request"
+        "key": "insider_trading",
+        "shown_as": "Insider Trading",
+        "show_when_unavailable": true
+      },
+      {
+        "key": "dividend_tracker",
+        "shown_as": "Dividend Tracker",
+        "show_when_unavailable": true
       }
     ],
     "catalogue": {
@@ -128,13 +171,43 @@
         },
         "offered": true
       },
+      "mutual_funds": {
+        "name": "Mutual Funds",
+        "price": null,
+        "offered": false
+      },
+      "options_chain": {
+        "name": "Options Chain",
+        "price": null,
+        "offered": false
+      },
+      "bond_market": {
+        "name": "Bond Market",
+        "price": null,
+        "offered": false
+      },
+      "derivatives": {
+        "name": "Derivatives",
+        "price": null,
+        "offered": false
+      },
+      "insider_trading": {
+        "name": "Insider Trading",
+        "price": null,
+        "offered": false
+      },
+      "dividend_tracker": {
+        "name": "Dividend Tracker",
+        "price": null,
+        "offered": false
+      },
       "extra_portfolios": {
         "name": "Extra portfolios",
         "price": {
           "INR": 999,
           "USD": 12
         },
-        "offered": true
+        "offered": false
       },
       "api_access": {
         "name": "API access",
@@ -142,7 +215,7 @@
           "INR": 7999,
           "USD": 99
         },
-        "offered": true
+        "offered": false
       },
       "trading_pack": {
         "name": "Trading pack",
@@ -150,7 +223,7 @@
           "INR": 4999,
           "USD": 59
         },
-        "offered": true
+        "offered": false
       },
       "derivatives_pack": {
         "name": "Derivatives pack",
@@ -166,11 +239,11 @@
           "INR": 2999,
           "USD": 39
         },
-        "offered": true
+        "offered": false
       }
     },
     "data_packs_status": "Available on request",
-    "note": "On both plans, when purchases open."
+    "note": "AI Plus works with either plan. Extra Deep Research requires Terminal Pro. Specialist modules are purchased separately when available."
   },
   "purchases_open": false,
   "_purchases": "False while payments are switched off (no Razorpay yet). It decides what the buttons say (create an account; purchases open soon, never 'Get'), the offers' availability in the structured data (PreOrder, not InStock), and whether the Founding Member band shows. Set it to true in the same release that switches payments on.",
@@ -183,7 +256,7 @@
     "note": "Custom pricing for 5+ seats. Start with a paid pilot on your fund's real portfolio, credited to your annual plan.",
     "features": [
       "Everything in Terminal Pro, for every seat",
-      "The Trading and Global Intelligence packs",
+      "All 33 Terminal and Terminal Pro workspaces",
       "Unlimited portfolios",
       "Decision record and audit trail for compliance",
       "Dedicated support",
@@ -208,8 +281,8 @@
       "a": "Yes, once purchases open. International prices are in US dollars. The ways to pay are shown at checkout."
     },
     {
-      "q": "Can I cancel anytime?",
-      "a": "Yes. Cancelling stops the next renewal, and you keep access to the end of the period you have paid for. Yearly plans are billed upfront."
+      "q": "Does a plan renew automatically?",
+      "a": "No. A plan is paid for once for the selected month or year and does not renew automatically."
     }
   ]
 }

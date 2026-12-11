@@ -7914,11 +7914,41 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
 }
 .pr-plan:not(.pr-plan-featured) .pr-features li:first-child { font-weight: 400; }
 
+.minimal .pr-tabs-head {
+  margin: 24px 0 0;
+  color: var(--quiet);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pr-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pr-tabs li {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  background: var(--panel-raised);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 560;
+  line-height: 1.2;
+}
+.pr-plan-featured .pr-tabs li {
+  border-color: rgba(152, 16, 250, 0.24);
+  background: rgba(152, 16, 250, 0.045);
+}
+
 .pr-addons {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: 1fr;
   align-items: center;
-  gap: 12px 28px;
+  gap: 14px;
   margin-top: 16px;
   padding: 18px 24px;
   border: 1px solid var(--text);
@@ -7933,22 +7963,34 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   text-transform: uppercase;
 }
 .pr-addons-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .pr-addons-list li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line-soft);
+  background: #fff;
   color: var(--text);
-  font-size: 14.5px;
-  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1.35;
 }
+.pr-addons-list li strong { font-weight: 650; }
 .pr-addons-list li + li::before {
-  content: "\00b7";
-  margin: 0 12px;
+  content: none;
+}
+.pr-addon-price {
   color: var(--quiet);
+  font-size: 11.5px;
+  font-weight: 550;
 }
 .minimal .pr-addons-note {
   margin: 0;
@@ -8068,6 +8110,7 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   .pr-grid,
   .pr-ent { grid-template-columns: 1fr; }
   .pr-addons { grid-template-columns: 1fr; }
+  .pr-addons-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .minimal .pr-addons-note { white-space: normal; }
   .minimal .pr-head .pr-switches { justify-self: start; margin-top: 6px; }
 }
@@ -8080,6 +8123,6 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   .pr-seg { flex: 1 1 auto; }
   .pr-seg button { flex: 1 1 auto; justify-content: center; padding: 0 10px; }
   .pr-addons { padding: 16px 18px; }
-  .pr-addons-list { flex-direction: column; }
+  .pr-addons-list { grid-template-columns: 1fr; }
   .pr-addons-list li + li::before { content: none; }
 }
