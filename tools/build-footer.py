@@ -48,9 +48,9 @@ COLUMNS = [
 ]
 
 TAGLINE = "Desktop research terminal for funds and investment teams."
-COPYRIGHT = "&copy; 2026 Quantify Terminal &middot; Jammu, India"
+COPYRIGHT = "&copy; 2026 Quantify Terminal &middot; Narwana, Haryana, India"
 #: The About page names the company in full.
-COPYRIGHT_BY_PAGE = {"company": "&copy; 2026 Quantify Terminal Technologies Private Limited &middot; Jammu, India"}
+COPYRIGHT_BY_PAGE = {"company": "&copy; 2026 Quantify Terminal Technologies Private Limited &middot; Narwana, Haryana, India"}
 
 SOCIAL = [
     ('X (Twitter)', 'https://x.com/quantifytml',
