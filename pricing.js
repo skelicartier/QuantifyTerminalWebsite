@@ -57,13 +57,15 @@
       if (per) per.textContent = data.per[state.currency][state.interval];
       if (billing) billing.textContent = plan.billing[state.interval];
     });
+    // Add-ons are priced by the month only: the currency moves them, the interval does not.
+    // A tab sold as an add-on shows its price twice: in the add-ons list and in the Compare table.
     Object.keys(data.addons || {}).forEach(function (key) {
-      var addon = data.addons[key];
-      var row = document.querySelector('[data-addon="' + key + '"]');
-      var price = row ? row.querySelector("[data-addon-price]") : null;
-      if (!price) return;
-      price.textContent = format(state.currency, addon.amounts[state.currency][state.interval]) +
-        (state.interval === "month" ? " / month" : " / year");
+      document.querySelectorAll('[data-addon="' + key + '"]').forEach(function (row) {
+        var amount = row.querySelector("[data-amount]");
+        var per = row.querySelector("[data-per]");
+        if (amount) amount.textContent = format(state.currency, data.addons[key][state.currency]);
+        if (per) per.textContent = data.per[state.currency].month;
+      });
     });
     document.querySelectorAll("a[data-signup]").forEach(function (a) {
       a.setAttribute("href", signupUrl(a.getAttribute("data-signup")));

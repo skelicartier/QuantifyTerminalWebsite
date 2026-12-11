@@ -1,5 +1,5 @@
 {
-  "_about": "Every price and every plan, add-on and Enterprise line on /pricing comes from this file and nowhere else. Edit it, then run `python3 tools/build-pricing.py` from the site root, which rewrites the generated parts of pricing.html (meta description, Product/Offer JSON-LD, the FAQ JSON-LD, the two plan cards, the add-ons strip, Enterprise, the Founding Member band and the figures the Monthly/Yearly and INR/USD switches use). `python3 tools/build-pricing.py --check` fails when pricing.html no longer matches this file. `python3 tools/check-catalogue.py --backend <account_function dir>` (or `--url <public pricing URL>`) fails when this file and the backend catalogue the console sells from say different things.",
+  "_about": "Every price and every plan, add-on and Enterprise line on /pricing comes from this file and nowhere else. Edit it, then run `python3 tools/build-pricing.py` from the site root, which rewrites the generated parts of pricing.html (meta description, Product/Offer JSON-LD, the FAQ JSON-LD, the two plan cards, the Compare plans table, the add-ons list, Enterprise, the Founding Member band and the figures the Monthly/Yearly and INR/USD switches use). `python3 tools/build-pricing.py --check` fails when pricing.html no longer matches this file. `python3 tools/check-catalogue.py --backend <account_function dir>` (or `--url <public pricing URL>`) fails when this file and the backend catalogue the console sells from say different things.",
   "_console_api": "The console will publish the catalogue at GET https://<account api>/api/v1/public/pricing. When it does, a build can read it instead of this file: fetch that URL in tools/build-pricing.py (load_catalogue), map its plans to the shape below (key, name, price.INR, price.USD, deep_research_runs) and write the page exactly as now, so the site still ships static HTML with the prices in it. Nothing fetches it today, at build time or in the browser; this file is the source until that is wired up and checked.",
   "currency_default": "USD",
   "currencies": {
@@ -18,6 +18,11 @@
   "yearly_months_charged": 10,
   "_yearly": "Yearly = 10 x the monthly price, billed upfront, labelled '2 months free'.",
   "yearly_label": "2 months free",
+  "billing_lines": {
+    "month": "One payment for a month; nothing renews automatically.",
+    "year": "One payment for a year, {yearly_label}; nothing renews automatically."
+  },
+  "_billing_lines": "The line under each price. Payment at launch is one-time: the customer pays for one month or one year and pays again to renew; nothing is charged automatically, so nothing here may say 'billed monthly', 'renews' or 'cancel anytime'. While purchases are closed the page puts closed_note in front.",
   "signup_url": "https://console.quantifyterminal.com/signup",
   "_signup": "Buttons link to signup_url?plan=<key>&interval=<month|year>&currency=<INR|USD>. `key` is the website's plan name; `console_plan` is the key the console stores (no data migration of keys).",
   "plans": [
@@ -25,7 +30,7 @@
       "key": "terminal",
       "console_plan": "pro",
       "name": "Terminal",
-      "tagline": "Professional markets, research and everyday portfolio work in one desktop.",
+      "tagline": "The research and markets workstation.",
       "price": {
         "INR": 24999,
         "USD": 299
@@ -33,36 +38,24 @@
       "deep_research_runs": {
         "value": 0,
         "confirmed": true,
-        "note": "Deep Research is a Terminal Pro workspace."
+        "note": "Terminal has no Deep Research tab (the founder, 10 Dec 2026); Deep Research is in Terminal Pro."
       },
+      "allowances": {
+        "portfolios": 2,
+        "ai_chat_messages": 300
+      },
+      "_allowances": "Monthly AI Chat messages and the portfolios the plan keeps, as the cloud's entitlements have them (Terminal 300 and 2, Terminal Pro 1,000 and 10). The check compares portfolios; the cloud's public price list does not carry the AI Chat figure, so that one is kept in step by hand.",
+      "_features": "What the plan gives you, one line each, written 'Label: what it is' (the page sets the label in ink and the rest quieter; a line with no ': ' is all label). {runs}, {portfolios} and {ai_chat} are filled from deep_research_runs and allowances, so a figure is written once. Every claim is one the app or the product page already makes; no line names a tab without saying what it does. Which tabs a plan opens is the Compare plans table's job (`compare`), and that is what tools/check-catalogue.py holds against the cloud's tabs. The cloud's own `features` lines are compared with these only once it carries the same text (COMPARE_FEATURE_LINES in tools/check-catalogue.py).",
       "features": [
-        "20 professional workspaces for markets, research and portfolio monitoring",
-        "Market data across equities, funds, FX, crypto and commodities",
-        "Company profiles, screening, analysis, filings and equity research",
-        "Portfolio, alerts, live news, AI Chat and the connected research workspace",
-        "Relationship Map and Supply Chain"
-      ],
-      "tabs": [
-        "Dashboard",
-        "Portfolio",
-        "Watchlist",
-        "Charts",
-        "Markets",
-        "Heatmap",
-        "Trade Desk",
-        "Profile",
-        "Screener",
-        "Analysis",
-        "Investors",
-        "News",
-        "Equity Research",
-        "Alerts",
-        "Workspace",
-        "AI Chat",
-        "Relationship Map",
-        "Supply Chain",
-        "Live News",
-        "Account"
+        "Markets: a market dashboard, watchlists, a heatmap and data across equities, funds, FX, crypto and commodities",
+        "Charts: multi-chart boards with indicators, comparisons and drawing tools",
+        "Company research: company profiles, financial statements, valuation, filings and analyst ratings",
+        "Screener and analysis: filter the market on price, fundamentals and technicals, then read one company's ratios, peers and a DCF",
+        "Portfolio and trade desk: {portfolios} portfolios with holdings, performance and transactions, and orders through your connected broker",
+        "Ownership and links: funds and top investors with their holdings, a company's relationship map, and its suppliers and customers",
+        "News and alerts: a news desk, live news channels on screen, and price, indicator and news alerts",
+        "AI Chat: {ai_chat} messages a month on the market and your own book",
+        "Workspace: notes, journals, a spreadsheet and scheduled exports"
       ],
       "cta": "Get Terminal",
       "featured": false
@@ -71,7 +64,7 @@
       "key": "terminal-pro",
       "console_plan": "desk",
       "name": "Terminal Pro",
-      "tagline": "Terminal plus portfolio intelligence, risk and the complete decision workflow.",
+      "tagline": "Terminal, plus the overnight desk, exposure and risk, Deep Research and a decision record.",
       "price": {
         "INR": 33499,
         "USD": 399
@@ -81,77 +74,485 @@
         "confirmed": true,
         "note": "Terminal Pro includes 40 Deep Research runs each month."
       },
+      "allowances": {
+        "portfolios": 10,
+        "ai_chat_messages": 1000
+      },
       "features": [
         "Everything in Terminal",
-        "13 additional portfolio-intelligence and decision workspaces",
-        "Overnight, Exposure and Portfolios",
-        "Geo Intelligence, Economics and Geopolitics",
-        "Algo Trading, Quant Studio and Risk Management",
-        "Pulse, Deep Research, Theses and Archive",
-        "Deep Research ({runs} runs / month)"
-      ],
-      "tabs": [
-        "Overnight",
-        "Exposure",
-        "Portfolios",
-        "Geo Intelligence",
-        "Economics",
-        "Geopolitics",
-        "Algo Trading",
-        "Quant Studio",
-        "Risk Management",
-        "Pulse",
-        "Deep Research",
-        "Theses",
-        "Archive"
+        "Overnight: your holdings watched while you are away, with a brief of what reached them",
+        "Exposure: market events traced to your holdings, directly and indirectly, with the money at stake",
+        "Deep Research: {runs} runs a month, each a cited report with its sources checked",
+        "Pulse: what changed across your holdings and watchlists, ranked, with the reason for each move",
+        "Portfolio watch: SEC filings and macro prints read against your holdings and theses",
+        "Theses and Archive: thesis tracking with an alert when an assumption breaks, and every answer and report you keep",
+        "Portfolios and risk: every mandate with its drift and limits, the Portfolio Digital Twin and Scenario Lab, and value at risk",
+        "Decision record: the Financial Model Compiler, and a Decision Ledger of what you decided and why",
+        "Economics and geopolitics: country indicators and the economic calendar, a globe of world events, and conflict incidents by country",
+        "Quant Studio and Algo Trading: a Python strategy notebook and backtest engine, and a visual builder for rule-based strategies",
+        "Allowances: {portfolios} portfolios and {ai_chat} AI Chat messages a month"
       ],
       "trial_days": 0,
       "_trial": "No automatic trial (the founder, 2 Dec 2026): a trial is given by the company to one account at a time. Set trial_days above 0 only if that changes.",
       "cta": "Get Terminal Pro",
       "featured": true,
-      "_badge": "No badge: nothing has been bought yet, so 'Most popular' was not true (audit, 2 Dec 2026). Add one only when it is."
+      "_badge": "No badge: nothing has been bought yet, so 'Most popular' was not true (audit, 2 Dec 2026). Add one only when it is.",
+      "in_development": "In development, not yet in the plan: Overnight running for you around the clock on our own machines, rather than while the terminal is open on yours."
     }
   ],
+  "compare": {
+    "_about": "The Compare plans table under the cards: every desktop tab once, in headed groups, with one line on what it does. `tab` is the cloud's tab id and `name` the founder's name for it (the cloud's `tab_names`); `plans` are the plans that open it, by plan key. A row with `addon` is a tab sold as an add-on: its line is that add-on's `desc` and its cell says Add-on with the monthly price. A row with `allowance` shows a figure per plan (portfolios, ai_chat_messages or deep_research_runs; nothing where a plan has none). tools/check-catalogue.py fails when a plan's tabs, a tab's name or an add-on's tab here and in the cloud differ, or when a tab is missing or listed twice.",
+    "heading": "Compare plans",
+    "note": "Every tab, by plan.",
+    "included": "Included",
+    "not_included": "Not included",
+    "addon": "Add-on",
+    "groups": [
+      {
+        "title": "Markets and charts",
+        "rows": [
+          {
+            "tab": "dashboard",
+            "name": "Dashboard",
+            "desc": "Indices, movers, sectors, news and the economic calendar on one screen.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "market_data",
+            "name": "Markets",
+            "desc": "World indices, rates, commodities, currencies, futures and crypto.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "heatmap",
+            "name": "Heatmap",
+            "desc": "An index's constituents coloured by move and grouped by sector.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "charts",
+            "name": "Charts",
+            "desc": "Multi-chart boards with indicators, comparisons and drawing tools.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "watchlist",
+            "name": "Watchlist",
+            "desc": "Lists of symbols with quotes, alerts and a technical scorecard.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Research",
+        "rows": [
+          {
+            "tab": "profile",
+            "name": "Profile",
+            "desc": "One security in full: chart, fundamentals, financial statements, ratings and news.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "equity_research",
+            "name": "Equity Research",
+            "desc": "Financial statements, valuation with a DCF model, ownership, ratings and filings.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "analysis",
+            "name": "Analysis",
+            "desc": "Ratios, valuation, growth, peer comparison and a DCF for one company.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "screener",
+            "name": "Screener",
+            "desc": "Filter the market on price, fundamentals and technicals, and keep your screens.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "investors",
+            "name": "Investors",
+            "desc": "Funds and top investors, with their holdings by sector and country.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "relationship_map",
+            "name": "Relationship Map",
+            "desc": "A company's holders, subsidiaries and competitors drawn as a network.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "supply_chain",
+            "name": "Supply Chain",
+            "desc": "A company's suppliers and customers, mapped, with its revenue breakdown.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Portfolio and trading",
+        "rows": [
+          {
+            "tab": "portfolio",
+            "name": "Portfolio",
+            "desc": "Holdings, performance, allocation, transactions and risk metrics for your book.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "trade_desk",
+            "name": "Trade Desk",
+            "desc": "An order ticket, open positions and open orders through your connected broker.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "News and alerts",
+        "rows": [
+          {
+            "tab": "news",
+            "name": "News",
+            "desc": "A news feed with an article viewer, saved articles and news alerts.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "live_news",
+            "name": "Live News / Monitors",
+            "desc": "Up to four live news channels on screen, with notes.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "alerts",
+            "name": "Alerts",
+            "desc": "Price, volume, indicator and news alerts, with schedules and a history.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "AI and workspace",
+        "rows": [
+          {
+            "tab": "ai_chat",
+            "name": "AI Chat",
+            "desc": "Questions on the market and your own book, answered in plain words.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "workspace",
+            "name": "Workspace",
+            "desc": "Notes, journals, a trade log, a spreadsheet and scheduled exports.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "account",
+            "name": "Account / System",
+            "desc": "Your account, plan, brokers, preferences and data settings.",
+            "plans": [
+              "terminal",
+              "terminal-pro"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Portfolio intelligence",
+        "rows": [
+          {
+            "tab": "overnight",
+            "name": "Overnight",
+            "desc": "Your holdings watched while you are away, with a brief of what reached them.",
+            "plans": [
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "exposure",
+            "name": "Exposure",
+            "desc": "Market events traced to your holdings, directly and indirectly, with the money at stake.",
+            "plans": [
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "pulse",
+            "name": "Pulse",
+            "desc": "What changed across your holdings and watchlists, ranked, with the reason for each move.",
+            "plans": [
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "portfolios",
+            "name": "Portfolios",
+            "desc": "Every mandate with its targets, drift and restrictions, and where you hold each name.",
+            "plans": [
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "risk_management",
+            "name": "Risk Management",
+            "desc": "Portfolio risk, stress scenarios, drawdown and value at risk, with position sizing.",
+            "plans": [
+              "terminal-pro"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Research and decisions",
+        "rows": [
+          {
+            "tab": "deep_research",
+            "name": "Deep Research",
+            "desc": "Research runs that return a cited report with its sources checked.",
+            "plans": [
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "theses",
+            "name": "Theses",
+            "desc": "Your theses, their assumptions and evidence, with an alert when an assumption breaks.",
+            "plans": [
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "archive",
+            "name": "Archive",
+            "desc": "Every answer, report and document you keep, in one place.",
+            "plans": [
+              "terminal-pro"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Macro and geopolitics",
+        "rows": [
+          {
+            "tab": "economics",
+            "name": "Economics",
+            "desc": "Country profiles, GDP, trade and government indicators, and the economic calendar.",
+            "plans": [
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "geo_intelligence",
+            "name": "Geo Intelligence",
+            "desc": "A 3D globe with layers for weather, shipping and conflict, and world clocks.",
+            "plans": [
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "geopolitics",
+            "name": "Geopolitics",
+            "desc": "Conflict events and incidents on a map, with country intelligence.",
+            "plans": [
+              "terminal-pro"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Quant and automation",
+        "rows": [
+          {
+            "tab": "quant_studio",
+            "name": "Quant Studio",
+            "desc": "A Python strategy notebook, a backtest engine and a research pipeline.",
+            "plans": [
+              "terminal-pro"
+            ]
+          },
+          {
+            "tab": "algo_trading",
+            "name": "Algo Trading",
+            "desc": "A visual strategy builder, backtests and a monitor for running strategies.",
+            "plans": [
+              "terminal-pro"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Allowances",
+        "rows": [
+          {
+            "name": "Portfolios",
+            "desc": "Portfolios you can keep.",
+            "allowance": "portfolios"
+          },
+          {
+            "name": "AI Chat",
+            "desc": "Messages a month.",
+            "allowance": "ai_chat_messages"
+          },
+          {
+            "name": "Deep Research",
+            "desc": "Runs a month.",
+            "allowance": "deep_research_runs"
+          }
+        ]
+      },
+      {
+        "title": "Add-ons",
+        "rows": [
+          {
+            "tab": "mutual_funds",
+            "name": "Mutual Funds",
+            "addon": "mutual_funds"
+          },
+          {
+            "tab": "dividend_tracker",
+            "name": "Dividend Tracker",
+            "addon": "dividend_tracker"
+          },
+          {
+            "tab": "insider_trading",
+            "name": "Insider Trading",
+            "addon": "insider_trading"
+          },
+          {
+            "tab": "bond_market",
+            "name": "Bond Market",
+            "addon": "bond_market"
+          },
+          {
+            "tab": "options_chain",
+            "name": "Options Chain",
+            "addon": "options_chain"
+          },
+          {
+            "tab": "derivatives",
+            "name": "Derivatives",
+            "addon": "derivatives"
+          }
+        ]
+      }
+    ]
+  },
   "addons": {
-    "_about": "`items` is what the page shows, in order. `catalogue` mirrors the backend's add-ons (commerce.DEFAULT_ADDONS) by key, so tools/check-catalogue.py can tell when the two drift; `shown_as` is the page's words for it.",
+    "_about": "`items` are the add-ons the page lists with a price, in order: each takes its monthly price from `catalogue` by key and says what it is in `desc`. `also` are the ones the page names without a price. `catalogue` mirrors the cloud's add-ons (commerce.DEFAULT_ADDONS, served by public/pricing) by key: name, monthly price and the plans each is for (`plans`, by the website's plan keys), so tools/check-catalogue.py can tell when the two drift; `shown_as` is the page's words for it.",
+    "_prices": "Monthly, before GST, as decided on 10 Dec 2026: the six tab add-ons and Extra Deep Research. AI Plus is the catalogue's own figure, unchanged. Add-on prices are monthly only; the page shows no yearly add-on price.",
+    "purchasable": false,
+    "_purchasable": "False while the cloud serves every add-on with `purchasable: false` (payment is by one-time order, so no add-on is sold at checkout): the page shows each price with 'On request' and the contact address, and no button. tools/check-catalogue.py fails when this and the cloud differ.",
     "items": [
-      {
-        "key": "ai_plus",
-        "shown_as": "AI Plus"
-      },
-      {
-        "key": "extra_research",
-        "shown_as": "Extra Deep Research"
-      },
       {
         "key": "mutual_funds",
         "shown_as": "Mutual Funds",
-        "show_when_unavailable": true
-      },
-      {
-        "key": "options_chain",
-        "shown_as": "Options Chain",
-        "show_when_unavailable": true
-      },
-      {
-        "key": "bond_market",
-        "shown_as": "Bond Market",
-        "show_when_unavailable": true
-      },
-      {
-        "key": "derivatives",
-        "shown_as": "Derivatives",
-        "show_when_unavailable": true
-      },
-      {
-        "key": "insider_trading",
-        "shown_as": "Insider Trading",
-        "show_when_unavailable": true
+        "desc": "Fund NAVs, side-by-side fund comparison, SIP and goal calculators, and top performers."
       },
       {
         "key": "dividend_tracker",
         "shown_as": "Dividend Tracker",
-        "show_when_unavailable": true
+        "desc": "Upcoming dividends, ex-dividend dates, dividend history, a yield screener and an income calculator."
+      },
+      {
+        "key": "insider_trading",
+        "shown_as": "Insider Trading",
+        "desc": "Insider and director transactions, bulk and block deals, promoter holdings and pledges."
+      },
+      {
+        "key": "bond_market",
+        "shown_as": "Bond Market",
+        "desc": "Government yields, corporate bonds, credit spreads and a bond calculator."
+      },
+      {
+        "key": "options_chain",
+        "shown_as": "Options Chain",
+        "desc": "Option chains with Greeks and implied volatility, flow and positioning, and a strategy lab."
+      },
+      {
+        "key": "derivatives",
+        "shown_as": "Derivatives",
+        "desc": "Futures chains, open interest and rollover, basis and carry, and FII derivatives positions."
+      },
+      {
+        "key": "ai_plus",
+        "shown_as": "AI Plus",
+        "desc": "More AI Chat messages each month."
+      },
+      {
+        "key": "extra_research",
+        "shown_as": "Extra Deep Research",
+        "desc": "20 more Deep Research runs a month. Terminal Pro only."
+      }
+    ],
+    "also": [
+      {
+        "key": "extra_portfolios",
+        "shown_as": "Extra portfolios"
+      },
+      {
+        "key": "api_access",
+        "shown_as": "API access, set up with you"
+      },
+      {
+        "key": null,
+        "shown_as": "Real-time exchange data, on request"
       }
     ],
     "catalogue": {
@@ -161,45 +562,22 @@
           "INR": 4999,
           "USD": 59
         },
-        "offered": true
+        "offered": true,
+        "plans": [
+          "terminal",
+          "terminal-pro"
+        ]
       },
       "extra_research": {
         "name": "Extra Deep Research",
         "price": {
-          "INR": 2999,
-          "USD": 39
+          "INR": 4999,
+          "USD": 59
         },
-        "offered": true
-      },
-      "mutual_funds": {
-        "name": "Mutual Funds",
-        "price": null,
-        "offered": false
-      },
-      "options_chain": {
-        "name": "Options Chain",
-        "price": null,
-        "offered": false
-      },
-      "bond_market": {
-        "name": "Bond Market",
-        "price": null,
-        "offered": false
-      },
-      "derivatives": {
-        "name": "Derivatives",
-        "price": null,
-        "offered": false
-      },
-      "insider_trading": {
-        "name": "Insider Trading",
-        "price": null,
-        "offered": false
-      },
-      "dividend_tracker": {
-        "name": "Dividend Tracker",
-        "price": null,
-        "offered": false
+        "offered": true,
+        "plans": [
+          "terminal-pro"
+        ]
       },
       "extra_portfolios": {
         "name": "Extra portfolios",
@@ -207,7 +585,11 @@
           "INR": 999,
           "USD": 12
         },
-        "offered": false
+        "offered": true,
+        "plans": [
+          "terminal",
+          "terminal-pro"
+        ]
       },
       "api_access": {
         "name": "API access",
@@ -215,7 +597,11 @@
           "INR": 7999,
           "USD": 99
         },
-        "offered": false
+        "offered": true,
+        "plans": [
+          "terminal",
+          "terminal-pro"
+        ]
       },
       "trading_pack": {
         "name": "Trading pack",
@@ -223,7 +609,8 @@
           "INR": 4999,
           "USD": 59
         },
-        "offered": false
+        "offered": false,
+        "_retired": "No longer an add-on (the founder, 10 Dec 2026): its tabs are inside the plans."
       },
       "derivatives_pack": {
         "name": "Derivatives pack",
@@ -231,7 +618,8 @@
           "INR": 2999,
           "USD": 39
         },
-        "offered": false
+        "offered": false,
+        "_retired": "Replaced by the Options Chain and Derivatives add-ons, sold one tab each (10 Dec 2026)."
       },
       "global_intel_pack": {
         "name": "Global Intelligence pack",
@@ -239,11 +627,85 @@
           "INR": 2999,
           "USD": 39
         },
-        "offered": false
+        "offered": false,
+        "_retired": "No longer an add-on (the founder, 10 Dec 2026): its tabs are inside the plans."
+      },
+      "mutual_funds": {
+        "name": "Mutual Funds",
+        "price": {
+          "INR": 999,
+          "USD": 12
+        },
+        "offered": true,
+        "plans": [
+          "terminal",
+          "terminal-pro"
+        ]
+      },
+      "dividend_tracker": {
+        "name": "Dividend Tracker",
+        "price": {
+          "INR": 999,
+          "USD": 12
+        },
+        "offered": true,
+        "plans": [
+          "terminal",
+          "terminal-pro"
+        ]
+      },
+      "insider_trading": {
+        "name": "Insider Trading",
+        "price": {
+          "INR": 1499,
+          "USD": 19
+        },
+        "offered": true,
+        "plans": [
+          "terminal",
+          "terminal-pro"
+        ]
+      },
+      "bond_market": {
+        "name": "Bond Market",
+        "price": {
+          "INR": 1999,
+          "USD": 25
+        },
+        "offered": true,
+        "plans": [
+          "terminal",
+          "terminal-pro"
+        ]
+      },
+      "options_chain": {
+        "name": "Options Chain",
+        "price": {
+          "INR": 2999,
+          "USD": 39
+        },
+        "offered": true,
+        "plans": [
+          "terminal",
+          "terminal-pro"
+        ]
+      },
+      "derivatives": {
+        "name": "Derivatives",
+        "price": {
+          "INR": 2999,
+          "USD": 39
+        },
+        "offered": true,
+        "plans": [
+          "terminal",
+          "terminal-pro"
+        ]
       }
     },
     "data_packs_status": "Available on request",
-    "note": "AI Plus works with either plan. Extra Deep Research requires Terminal Pro. Specialist modules are purchased separately when available."
+    "note": "On either plan unless noted.",
+    "_note": "While add-ons are not purchasable the page adds 'On request:' and contact_email (the Enterprise one) after it; once they are, and while purchases are closed, closed_note."
   },
   "purchases_open": false,
   "_purchases": "False while payments are switched off (no Razorpay yet). It decides what the buttons say (create an account; purchases open soon, never 'Get'), the offers' availability in the structured data (PreOrder, not InStock), and whether the Founding Member band shows. Set it to true in the same release that switches payments on.",
@@ -256,7 +718,6 @@
     "note": "Custom pricing for 5+ seats. Start with a paid pilot on your fund's real portfolio, credited to your annual plan.",
     "features": [
       "Everything in Terminal Pro, for every seat",
-      "All 33 Terminal and Terminal Pro workspaces",
       "Unlimited portfolios",
       "Decision record and audit trail for compliance",
       "Dedicated support",
@@ -270,7 +731,7 @@
   "faq": [
     {
       "q": "Can I buy today?",
-      "a": "Not yet. Purchases open soon, once our payment provider is set up. You can create your account now. For a pilot for your fund, write to founders@quantifyterminal.com."
+      "a": "Not yet. Purchases open soon, once our payment provider is set up. You can choose your plan and create your account now, and your account opens as soon as you pay. For a pilot for your fund, write to founders@quantifyterminal.com."
     },
     {
       "q": "Do prices include GST?",
@@ -281,8 +742,8 @@
       "a": "Yes, once purchases open. International prices are in US dollars. The ways to pay are shown at checkout."
     },
     {
-      "q": "Does a plan renew automatically?",
-      "a": "No. A plan is paid for once for the selected month or year and does not renew automatically."
+      "q": "Can I cancel anytime?",
+      "a": "There is nothing to cancel. Each payment covers one month or one year, and nothing renews automatically. To keep access after that, you pay again."
     }
   ]
 }
