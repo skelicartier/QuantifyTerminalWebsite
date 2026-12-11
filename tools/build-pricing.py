@@ -96,9 +96,9 @@ def cta(cat, plan):
 
 def billing(cat, plan, interval):
     if interval == "month":
-        tail = "billed monthly. Cancel anytime."
+        tail = "one payment for one month. Does not renew automatically."
     else:
-        tail = f"billed yearly, upfront. {cat['yearly_label']}."
+        tail = f"one payment for one year, upfront. {cat['yearly_label']}. Does not renew automatically."
     if not is_open(cat):
         # Say what happens now; the billing words follow, so the price still reads right.
         return f"{cat['closed_note']} Then {tail}"
@@ -185,6 +185,11 @@ def card(cat, plan):
     btn = "btn primary pr-cta" if plan.get("featured") else "btn pr-cta"
     badge = f'\n            <span class="pr-badge">{html.escape(plan["badge"])}</span>' if plan.get("badge") else ""
     items = "\n".join(f"            <li>{html.escape(f)}</li>" for f in features(plan))
+    tabs = "\n".join(f"            <li>{html.escape(tab)}</li>" for tab in plan["tabs"])
+    tabs_heading = (
+        f"{len(plan['tabs'])} included tabs" if plan["key"] == "terminal"
+        else f"Everything in Terminal, plus {len(plan['tabs'])} Pro tabs"
+    )
     dev = (f'\n          <p class="pr-dev">{html.escape(plan["in_development"])}</p>'
            if plan.get("in_development") else "")
     return f"""        <article class="{cls}" id="{key}" data-plan="{key}" aria-labelledby="plan-{key}">
@@ -197,6 +202,10 @@ def card(cat, plan):
           <a class="{btn}" data-signup="{key}" href="{html.escape(signup(cat, key))}">{html.escape(cta(cat, plan))}</a>
           <ul class="pr-features" aria-label="{html.escape(plan["name"])} includes">
 {items}
+          </ul>
+          <p class="pr-tabs-head">{html.escape(tabs_heading)}</p>
+          <ul class="pr-tabs" aria-label="{html.escape(tabs_heading)}">
+{tabs}
           </ul>{dev}
         </article>"""
 
@@ -208,7 +217,23 @@ def block_plans(cat):
 
 def block_addons(cat):
     a = cat["addons"]
-    items = "\n".join(f"            <li>{html.escape(i['shown_as'])}</li>" for i in a["items"])
+    currency = cat["currency_default"]
+    rows = []
+    for item in a["items"]:
+        key = item["key"]
+        addon = a["catalogue"][key]
+        price = addon.get("price")
+        if price:
+            amount = money(cat, currency, price[currency])
+            status = f'<span class="pr-addon-price" data-addon-price>{amount} / month</span>'
+            data = f' data-addon="{html.escape(key)}"'
+        else:
+            status = '<span class="pr-addon-price">Available separately</span>'
+            data = ""
+        rows.append(
+            f'            <li{data}><strong>{html.escape(item["shown_as"])}</strong>{status}</li>'
+        )
+    items = "\n".join(rows)
     return f"""        <div class="pr-addons" aria-labelledby="addons-h">
           <h3 class="pr-addons-h" id="addons-h">Add-ons</h3>
           <ul class="pr-addons-list">
@@ -296,6 +321,11 @@ def block_data(cat):
             }
             for p in cat["plans"]
         },
+        "addons": {
+            key: {"amounts": amounts(cat, {"price": addon["price"]})}
+            for key, addon in cat["addons"]["catalogue"].items()
+            if addon.get("offered") and addon.get("price")
+        },
     }
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     return f'  <script type="application/json" id="qt-pricing">{body}</script>'
@@ -337,12 +367,14 @@ def check_data(cat):
         for cur in cat["currencies"]:
             if not isinstance(p["price"].get(cur), int):
                 sys.exit(f"{DATA}: {p['key']} has no whole-number {cur} price")
-        if "{runs}" not in "".join(p["features"]):
+        if p["deep_research_runs"]["value"] and "{runs}" not in "".join(p["features"]):
             sys.exit(f"{DATA}: {p['key']} has no Deep Research line to put its runs in")
+        if not p.get("tabs"):
+            sys.exit(f"{DATA}: {p['key']} has no tab list")
     known = cat["addons"]["catalogue"]
     for item in cat["addons"]["items"]:
         key = item.get("key")
-        if key is not None and not known.get(key, {}).get("offered"):
+        if key is not None and not known.get(key, {}).get("offered") and not item.get("show_when_unavailable"):
             sys.exit(f"{DATA}: the page shows add-on {key!r}, which the catalogue does not offer")
     if not is_open(cat) and not (cat.get("cta_closed") and cat.get("closed_note")):
         sys.exit(f"{DATA}: purchases are closed, so cta_closed and closed_note are needed")
