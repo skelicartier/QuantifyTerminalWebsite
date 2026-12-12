@@ -495,8 +495,8 @@
     ]
   },
   "addons": {
-    "_about": "`items` are the add-ons the page lists with a price, in order: each takes its monthly price from `catalogue` by key and says what it is in `desc`. `also` are the ones the page names without a price. `catalogue` mirrors the cloud's add-ons (commerce.DEFAULT_ADDONS, served by public/pricing) by key: name, monthly price and the plans each is for (`plans`, by the website's plan keys), so tools/check-catalogue.py can tell when the two drift; `shown_as` is the page's words for it.",
-    "_prices": "Monthly, before GST, as decided on 10 Dec 2026: the six tab add-ons and Extra Deep Research. AI Plus is the catalogue's own figure, unchanged. Add-on prices are monthly only; the page shows no yearly add-on price.",
+    "_about": "`items` are the add-ons the page lists with a price, in order: each takes its monthly price from `catalogue` by key and says what it is in `desc`. `also` are the ones the page names without a price: today only the market data packs as a kind (the entry marked `data_packs`), whose words are the cloud's `data_packs.label` and `data_packs.description` joined by '. ', which tools/check-catalogue.py holds equal while no pack is on sale. `catalogue` mirrors the cloud's add-ons (commerce.DEFAULT_ADDONS, served by public/pricing) by key: name, monthly price and the plans each is for (`plans`, by the website's plan keys), so tools/check-catalogue.py can tell when the two drift; `shown_as` is the page's words for it.",
+    "_prices": "Monthly, before GST, as decided on 10 Dec 2026: the six tab add-ons and Extra Deep Research. AI Plus, Extra portfolios and API access are the catalogue's own figures, unchanged; the last two are priced on the page since 12 Dec 2026, as the others are. Add-on prices are monthly only; the page shows no yearly add-on price.",
     "purchasable": false,
     "_purchasable": "False while the cloud serves every add-on with `purchasable: false` (payment is by one-time order, so no add-on is sold at checkout): the page shows each price with 'On request' and the contact address, and no button. tools/check-catalogue.py fails when this and the cloud differ.",
     "items": [
@@ -533,26 +533,29 @@
       {
         "key": "ai_plus",
         "shown_as": "AI Plus",
-        "desc": "The strongest AI model for chat and research, plus 1,000 more chat messages a month."
+        "desc": "1,000 more AI Chat messages a month, on the strongest AI model, which Deep Research also uses on Terminal Pro."
       },
       {
         "key": "extra_research",
         "shown_as": "Extra Deep Research",
         "desc": "20 more Deep Research runs a month. Terminal Pro only."
+      },
+      {
+        "key": "extra_portfolios",
+        "shown_as": "Extra portfolios",
+        "desc": "5 more portfolios."
+      },
+      {
+        "key": "api_access",
+        "shown_as": "API access",
+        "desc": "The Python SDK and MCP server, set up with you."
       }
     ],
     "also": [
       {
-        "key": "extra_portfolios",
-        "shown_as": "Extra portfolios"
-      },
-      {
-        "key": "api_access",
-        "shown_as": "API access, set up with you"
-      },
-      {
         "key": null,
-        "shown_as": "Real-time exchange data, on request"
+        "data_packs": true,
+        "shown_as": "Market data packs. More markets and feeds, as a later add-on. None is on sale yet."
       }
     ],
     "catalogue": {
