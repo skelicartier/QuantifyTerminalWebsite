@@ -55,7 +55,7 @@
         "Ownership and links: funds and top investors with their holdings, a company's relationship map, and its suppliers and customers",
         "News and alerts: a news desk, live news channels on screen, and price, indicator and news alerts",
         "AI Chat: {ai_chat} messages a month on the market and your own book",
-        "Workspace: notes, journals, a spreadsheet and scheduled exports"
+        "Workspace: notes, journals, a spreadsheet, Excel and Google Sheets formulas, and scheduled exports"
       ],
       "cta": "Get Terminal",
       "featured": false
