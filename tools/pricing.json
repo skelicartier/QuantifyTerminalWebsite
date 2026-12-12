@@ -513,7 +513,7 @@
       {
         "key": "insider_trading",
         "shown_as": "Insider Trading",
-        "desc": "Insider and director transactions, bulk and block deals, promoter holdings and pledges."
+        "desc": "Insider and director transactions, bulk and block deals, promoter holdings and pledges, from published disclosures."
       },
       {
         "key": "bond_market",
@@ -523,7 +523,7 @@
       {
         "key": "options_chain",
         "shown_as": "Options Chain",
-        "desc": "Option chains with Greeks and implied volatility, flow and positioning, and a strategy lab."
+        "desc": "Option chains for US-listed stocks only, with Greeks and implied volatility, flow and positioning, and a strategy lab."
       },
       {
         "key": "derivatives",
@@ -533,7 +533,7 @@
       {
         "key": "ai_plus",
         "shown_as": "AI Plus",
-        "desc": "More AI Chat messages each month."
+        "desc": "The strongest AI model for chat and research, plus 1,000 more chat messages a month."
       },
       {
         "key": "extra_research",

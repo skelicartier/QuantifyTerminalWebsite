@@ -14,7 +14,8 @@ and then pays on the other, so the two must agree on what is sold:
 - the tabs sold as add-ons: each such row is a tab of the add-on it names;
 - Enterprise;
 - the add-ons on sale: key, name, monthly price in every currency, the plans each is for, and
-  whether any can be bought at checkout (while none can, the website says "On request").
+  whether any can be bought at checkout (while none can, the website says "On request");
+- what each priced add-on is: its line on the page against the backend's description.
 
 Not compared yet: the lines on the plan cards against the backend's `features`. The website's
 cards say what a plan gives you ("Label: what it is"); the backend still carries its earlier
@@ -221,6 +222,14 @@ def compare(site, doc):
              bool(theirs.get("purchasable")))
     for key in sold:
         diffs.append(f"add-on {key}: on sale in the backend, not on the website")
+    # What each priced add-on is, in the backend's words, so the page and the console describe
+    # it alike (Options Chain's "US-listed stocks only" above all). The page may add the plan it
+    # is for ("Terminal Pro only."), nothing else.
+    descriptions = {a.get("key"): a.get("description") for a in doc.get("addons", [])}
+    for item in site["addons"]["items"]:
+        if item["key"] in descriptions:
+            ours = item["desc"].removesuffix(" Terminal Pro only.")
+            same(f"add-on {item['key']} description", ours, descriptions[item["key"]])
     # Every add-on the page shows a price for must be one the backend sells at that price.
     for item in site["addons"]["items"]:
         if not catalogue.get(item["key"], {}).get("offered"):
