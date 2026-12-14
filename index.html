@@ -35,21 +35,38 @@
         "@type": "Organization",
         "@id": "https://www.quantifyterminal.com/#organization",
         "name": "Quantify Terminal",
+        "legalName": "Quantify Terminal Technologies Private Limited",
         "url": "https://www.quantifyterminal.com/",
+        "description": "Quantify Terminal builds desktop software for investment teams to research companies, update financial models and monitor portfolio risk.",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://www.quantifyterminal.com/Public/logo.PNG"
+          "url": "https://www.quantifyterminal.com/Public/icons/quantify-logo-1024.png",
+          "width": 1024,
+          "height": 1024
         },
+        "mainEntityOfPage": { "@id": "https://www.quantifyterminal.com/company" },
+        "foundingDate": "2026",
         "founder": [
-          { "@type": "Person", "name": "Aaryan Saroha", "jobTitle": "Founder and Chief Executive Officer" },
-          { "@type": "Person", "name": "Jaswinder Saroha", "jobTitle": "Co-founder and Chief Operating Officer" }
+          {
+            "@type": "Person",
+            "@id": "https://www.quantifyterminal.com/founder#person",
+            "name": "Aaryan Saroha",
+            "jobTitle": "Founder and Chief Executive Officer",
+            "url": "https://www.quantifyterminal.com/founder#aaryan-saroha"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.quantifyterminal.com/founder#jaswinder-saroha",
+            "name": "Jaswinder Saroha",
+            "jobTitle": "Co-founder and Chief Operating Officer",
+            "url": "https://www.quantifyterminal.com/founder#jaswinder-saroha"
+          }
         ],
         "sameAs": [
-          "https://x.com/quantifytml",
           "https://www.linkedin.com/company/quantify-terminal/",
+          "https://x.com/quantifytml",
           "https://www.youtube.com/@QuantifyTerminal"
-        ],
-        "description": "Quantify Terminal builds event-to-decision infrastructure for investors: a Data Fabric with canonical identifiers, point-in-time observations and machine-readable data rights; a World Model and evidence graph that turn filings, news, macro prints and private documents into facts, claims and quoted sentences; a Financial Model Compiler and thesis graph that propagate each change into versioned models and thesis health; a Portfolio Digital Twin that recomputes look-through risk; and a Decision Ledger that records every decision inside explicit mandates and human approval gates, all on an institutional desktop terminal for quantitative analysts, hedge funds, portfolio managers, risk teams and institutional investors."
+        ]
       },
       {
         "@type": "WebSite",
@@ -76,10 +93,12 @@
       },
       {
         "@type": "SoftwareApplication",
+        "@id": "https://www.quantifyterminal.com/product#software",
+        "publisher": { "@id": "https://www.quantifyterminal.com/#organization" },
         "name": "Quantify Terminal",
         "operatingSystem": "macOS",
         "applicationCategory": "FinanceApplication",
-        "url": "https://www.quantifyterminal.com/",
+        "url": "https://www.quantifyterminal.com/product",
         "description": "Quantify Terminal is an institutional desktop terminal built on financial intelligence infrastructure. When a filing or macro print lands, it proposes model changes with the source attached to every changed number, moves the assumptions behind the thesis, recomputes portfolio exposure and records the decision so it can be replayed.",
         "offers": {
           "@type": "Offer",

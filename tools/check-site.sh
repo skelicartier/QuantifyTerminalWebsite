@@ -20,6 +20,7 @@ run pricing python3 tools/build-pricing.py --check
 run consent python3 tools/check-analytics-consent.py
 run footer python3 tools/build-footer.py --check
 run links python3 tools/check-links.py
+run organization python3 tools/check-organization.py
 run csp python3 tools/check-csp.py
 run legal python3 tools/check-legal.py
 

@@ -5,11 +5,11 @@
   <script src="/consent.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Company | Quantify Terminal</title>
-  <meta name="description" content="Quantify Terminal Technologies Private Limited builds research and decision infrastructure for investment teams. Founded in 2026 in Jammu, India.">
+  <title>About Quantify Terminal | Company and founders</title>
+  <meta name="description" content="Quantify Terminal Technologies Private Limited builds financial research software for investment teams. Founded in 2026 and registered in Narwana, Haryana, India.">
   <meta name="theme-color" content="#9810fa">
   <meta property="og:title" content="About Quantify Terminal">
-  <meta property="og:description" content="The decision layer for public markets. Quantify Terminal Technologies Private Limited builds research and decision infrastructure for investment teams.">
+  <meta property="og:description" content="Quantify Terminal Technologies Private Limited builds financial research software for investment teams. Founded in 2026 and registered in Narwana, Haryana, India.">
   <meta property="og:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.quantifyterminal.com/company">
@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="Quantify Terminal">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About Quantify Terminal">
-  <meta name="twitter:description" content="The decision layer for public markets. Quantify Terminal Technologies Private Limited builds research and decision infrastructure for investment teams.">
+  <meta name="twitter:description" content="Quantify Terminal Technologies Private Limited builds financial research software for investment teams. Founded in 2026 and registered in Narwana, Haryana, India.">
   <meta name="twitter:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <link rel="stylesheet" href="/style.css">
   <link rel="preload" href="/Public/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,30 +36,62 @@
         "@id": "https://www.quantifyterminal.com/#organization",
         "name": "Quantify Terminal",
         "legalName": "Quantify Terminal Technologies Private Limited",
-        "description": "Quantify Terminal Technologies Private Limited builds research and decision infrastructure for investment teams.",
         "url": "https://www.quantifyterminal.com/",
-        "logo": "https://www.quantifyterminal.com/Public/icons/quantify-logo-1024.png",
-        "image": "https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2",
+        "description": "Quantify Terminal builds desktop software for investment teams to research companies, update financial models and monitor portfolio risk.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.quantifyterminal.com/Public/icons/quantify-logo-1024.png",
+          "width": 1024,
+          "height": 1024
+        },
+        "mainEntityOfPage": { "@id": "https://www.quantifyterminal.com/company" },
         "foundingDate": "2026",
         "founder": [
-          { "@type": "Person", "name": "Aaryan Saroha", "jobTitle": "Founder and Chief Executive Officer" },
-          { "@type": "Person", "name": "Jaswinder Saroha", "jobTitle": "Co-founder and Chief Operating Officer" }
+          {
+            "@type": "Person",
+            "@id": "https://www.quantifyterminal.com/founder#person",
+            "name": "Aaryan Saroha",
+            "jobTitle": "Founder and Chief Executive Officer",
+            "url": "https://www.quantifyterminal.com/founder#aaryan-saroha"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.quantifyterminal.com/founder#jaswinder-saroha",
+            "name": "Jaswinder Saroha",
+            "jobTitle": "Co-founder and Chief Operating Officer",
+            "url": "https://www.quantifyterminal.com/founder#jaswinder-saroha"
+          }
         ],
+        "sameAs": [
+          "https://www.linkedin.com/company/quantify-terminal/",
+          "https://x.com/quantifytml",
+          "https://www.youtube.com/@QuantifyTerminal"
+        ],
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "CIN",
+          "value": "U62011HR2026PTC152889"
+        },
+        "taxID": "06AABCQ3545Q1Z0",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Sub-Urban Narwana",
-          "addressLocality": "Narwana, District Jind",
+          "addressLocality": "Narwana",
           "addressRegion": "Haryana",
           "postalCode": "126116",
           "addressCountry": "IN"
         },
         "email": "contact@quantifyterminal.com",
-        "telephone": "+91 8901751774",
-        "sameAs": [
-          "https://www.linkedin.com/company/quantify-terminal/",
-          "https://x.com/quantifytml",
-          "https://www.youtube.com/@QuantifyTerminal"
-        ]
+        "telephone": "+918901751774"
+      },
+      {
+        "@type": "AboutPage",
+        "@id": "https://www.quantifyterminal.com/company",
+        "url": "https://www.quantifyterminal.com/company",
+        "name": "About Quantify Terminal",
+        "isPartOf": { "@id": "https://www.quantifyterminal.com/#website" },
+        "publisher": { "@id": "https://www.quantifyterminal.com/#organization" },
+        "mainEntity": { "@id": "https://www.quantifyterminal.com/#organization" }
       },
       {
         "@type": "BreadcrumbList",
@@ -112,7 +144,7 @@
     <section class="hero compact container">
       <div class="eyebrow reveal">Company information</div>
       <h1 class="reveal company-name-title">Quantify Terminal Technologies Private Limited</h1>
-      <p class="lead reveal">An Indian private limited company building research and decision infrastructure for investment teams. Registered in Haryana.</p>
+      <p class="lead reveal">Quantify Terminal is an Indian software company. We build <a href="/product">desktop software for investment teams</a> to research companies, update financial models and monitor portfolio risk.</p>
     </section>
 
     <section class="section tight" id="company-information">
@@ -120,7 +152,7 @@
         <ul class="rule-list reveal">
           <li><strong>Legal form</strong><span>Private limited company</span></li>
           <li><strong>Founded</strong><span>2026</span></li>
-          <li><strong>Founders</strong><span>Aaryan Saroha and Jaswinder Saroha</span></li>
+          <li><strong>Founders</strong><span><a href="/founder#aaryan-saroha">Aaryan Saroha</a> and <a href="/founder#jaswinder-saroha">Jaswinder Saroha</a></span></li>
           <li><strong>Registered office</strong><span>Sub-Urban Narwana, Narwana, District Jind, Haryana 126116, India</span></li>
           <li><strong>CIN</strong><span>U62011HR2026PTC152889</span></li>
           <li><strong>GSTIN</strong><span>06AABCQ3545Q1Z0</span></li>
