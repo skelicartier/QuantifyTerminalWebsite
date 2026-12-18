@@ -51,8 +51,8 @@
         "Charts: multi-chart boards with indicators, comparisons and drawing tools",
         "Company research: company profiles, financial statements, valuation, filings and analyst ratings",
         "Screener and analysis: filter the market on price, fundamentals and technicals, then read one company's ratios, peers and a DCF",
-        "Portfolio and trade desk: {portfolios} portfolios with holdings, performance and transactions, and orders through your connected broker",
-        "Algo Trading and Quant Studio: build, backtest and paper-trade strategies, and run them on your connected broker",
+        "Portfolio and trade desk: {portfolios} portfolios with holdings, performance and transactions, and broker orders (Indian brokers read-only)",
+        "Algo Trading and Quant Studio: build, backtest and paper-trade strategies, and run them live on a connected broker that takes orders",
         "Ownership and links: funds and top investors with their holdings, a company's relationship map, and its suppliers and customers",
         "News and alerts: a news desk, live news channels on screen, and price, indicator and news alerts",
         "AI Chat: {ai_chat} messages a month on the market and your own book",
@@ -241,7 +241,7 @@
           {
             "tab": "trade_desk",
             "name": "Trade Desk",
-            "desc": "An order ticket, open positions and open orders through your connected broker.",
+            "desc": "An order ticket, open positions and open orders through a connected broker; Indian brokers connect read-only.",
             "plans": [
               "terminal",
               "terminal-pro"
