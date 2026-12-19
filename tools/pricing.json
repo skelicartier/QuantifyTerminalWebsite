@@ -741,11 +741,11 @@
     },
     {
       "q": "Do prices include GST?",
-      "a": "Indian prices are shown before 18% GST, and GST is added at checkout. International customers pay no GST."
+      "a": "Prices are shown before 18% GST, which is added at checkout and shown in your order summary before you pay."
     },
     {
-      "q": "Can I pay from outside India?",
-      "a": "Not yet. Plans are paid in Indian rupees for now; payments in US dollars open once our payment provider approves them. Until then, write to founders@quantifyterminal.com."
+      "q": "Can I get a GST invoice for my company?",
+      "a": "Yes. Enter your company name and GSTIN at checkout, and the tax invoice is issued to your business and emailed to you as soon as you pay."
     },
     {
       "q": "Can I cancel anytime?",
