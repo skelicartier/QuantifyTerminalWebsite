@@ -51,8 +51,7 @@
         "Charts: multi-chart boards with indicators, comparisons and drawing tools",
         "Company research: company profiles, financial statements, valuation, filings and analyst ratings",
         "Screener and analysis: filter the market on price, fundamentals and technicals, then read one company's ratios, peers and a DCF",
-        "Portfolio and trade desk: {portfolios} portfolios with holdings, performance and transactions, and broker orders (Indian brokers read-only)",
-        "Algo Trading and Quant Studio: build, backtest and paper-trade strategies, and run them live on a connected broker that takes orders",
+        "Portfolio and trade desk: {portfolios} portfolios with holdings, performance and transactions, paper and practice orders, live brokers read-only",
         "Ownership and links: funds and top investors with their holdings, a company's relationship map, and its suppliers and customers",
         "News and alerts: a news desk, live news channels on screen, and price, indicator and news alerts",
         "AI Chat: {ai_chat} messages a month on the market and your own book",
@@ -90,6 +89,7 @@
         "Portfolios and risk: every mandate with its drift and limits, the Portfolio Digital Twin and Scenario Lab, and value at risk",
         "Decision record: the Financial Model Compiler, and a Decision Ledger of what you decided and why",
         "Economics and geopolitics: country indicators and the economic calendar, a globe of world events, and conflict incidents by country",
+        "Live trading and algos: live orders on a broker that takes them, and Algo Trading and Quant Studio to build, backtest and run strategies",
         "Allowances: {portfolios} portfolios and {ai_chat} AI Chat messages a month"
       ],
       "trial_days": 0,
@@ -241,7 +241,7 @@
           {
             "tab": "trade_desk",
             "name": "Trade Desk",
-            "desc": "An order ticket, open positions and open orders through a connected broker; Indian brokers connect read-only.",
+            "desc": "Paper and practice orders, and a connected broker's positions and orders; live orders on Terminal Pro.",
             "plans": [
               "terminal",
               "terminal-pro"
@@ -424,7 +424,6 @@
             "name": "Quant Studio",
             "desc": "A Python strategy notebook, a backtest engine and a research pipeline.",
             "plans": [
-              "terminal",
               "terminal-pro"
             ]
           },
@@ -433,7 +432,6 @@
             "name": "Algo Trading",
             "desc": "A visual strategy builder, backtests and a monitor for running strategies.",
             "plans": [
-              "terminal",
               "terminal-pro"
             ]
           }
