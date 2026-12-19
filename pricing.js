@@ -2,10 +2,12 @@
  *
  * Every figure comes from the JSON that tools/build-pricing.py writes into the page
  * (#qt-pricing) from tools/pricing.json; nothing here holds a price, and nothing is
- * fetched. The page is already correct with this script off: it shows Monthly in USD.
+ * fetched. The page is already correct with this script off: it shows Monthly in INR.
  *
- * Currency: ?currency=INR|USD wins; otherwise the catalogue's explicit default wins.
- * The public default is USD, consistently for every visitor.
+ * Currency: ?currency= wins when it names a currency on sale; otherwise the catalogue's
+ * default (INR). data.currencies lists only the currencies on sale, so a currency that is
+ * not sold yet (USD, until international payments are approved) is never selected, never
+ * put in a sign-up link, and the currency switch stays hidden while only one is on sale.
  */
 (function () {
   "use strict";
@@ -88,5 +90,7 @@
 
   var switches = document.querySelector("[data-pr-switches]");
   if (switches) switches.hidden = false;
+  var currencySwitch = document.querySelector("[data-pr-currency]");
+  if (currencySwitch) currencySwitch.hidden = data.currencies.length < 2;
   render();
 })();

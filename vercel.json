@@ -32,6 +32,11 @@
       "source": "/changelog",
       "destination": "/product",
       "permanent": true
+    },
+    {
+      "source": "/early-access",
+      "destination": "/pricing",
+      "permanent": true
     }
   ],
   "rewrites": [

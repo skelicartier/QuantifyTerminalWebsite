@@ -7754,7 +7754,8 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   gap: 10px;
   flex: 0 0 auto;
 }
-.pr-switches[hidden] { display: none; }
+.pr-switches[hidden],
+.pr-seg[hidden] { display: none; }
 .pr-seg {
   display: inline-flex;
   border: 1px solid var(--text);
@@ -7935,6 +7936,19 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
+}
+/* The payment line under the plan cards: who takes the payment, and the two policies. */
+.minimal .pr-pay-note {
+  margin: 18px 0 0;
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pr-pay-note a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 .minimal .pr-cmp-note {
   margin: 0;

@@ -2,7 +2,7 @@
 """Write every price on /pricing from tools/pricing.json.
 
 The prices live in one file so the page, its search snippet, its structured data and the
-Monthly/Yearly and INR/USD switches can never disagree. Run from the site root:
+Monthly/Yearly (and, once more than one currency is on sale, currency) switches can never disagree. Run from the site root:
 
     python3 tools/build-pricing.py           # rewrite the generated parts of pricing.html
     python3 tools/build-pricing.py --check   # exit 1 if pricing.html is out of date
@@ -21,7 +21,7 @@ What it owns in pricing.html, each between <!-- pricing:NAME --> and <!-- /prici
 - addons:     the add-ons list: each priced add-on with what it is and its monthly price,
               then the ones named without a price;
 - enterprise: the Enterprise box;
-- founding:   the Founding Member band, empty while purchases are closed;
+- founding:   the Founding Member band, empty unless purchases are open and founding_member_live;
 - faq:        the FAQ list;
 - data:       the figures the page's own script switches between (plans by interval and
               currency, add-ons by currency).
@@ -116,6 +116,11 @@ def billing(cat, plan, interval):
     return line
 
 
+def purchasable(cat):
+    """The currencies a visitor can pay in today, in catalogue order."""
+    return [c for c, v in cat["currencies"].items() if v.get("purchasable", True)]
+
+
 def signup(cat, key, interval="month", currency=None):
     q = urlencode({"plan": key, "interval": interval, "currency": currency or cat["currency_default"]})
     return f"{cat['signup_url']}?{q}"
@@ -162,7 +167,10 @@ def block_head(cat):
     t, p = cat["plans"][0], cat["plans"][1]
 
     def both(plan):
-        return f"{money(cat, 'INR', plan['price']['INR'])} a month + GST ({money(cat, 'USD', plan['price']['USD'])})"
+        line = f"{money(cat, 'INR', plan['price']['INR'])} a month + GST"
+        if "USD" in purchasable(cat):
+            line += f" ({money(cat, 'USD', plan['price']['USD'])})"
+        return line
 
     trial = f", with a {p['trial_days']}-day free trial" if p.get("trial_days") else ""
     desc = (f"{t['name']} {both(t)}. {p['name']} {both(p)}{trial}. "
@@ -173,6 +181,8 @@ def block_head(cat):
     for plan in cat["plans"]:
         offers = []
         for cur, by in amounts(cat, plan).items():
+            if cur not in purchasable(cat):
+                continue  # not sold in this currency yet: no offer in it
             for interval, price in by.items():
                 spec = {
                     "@type": "UnitPriceSpecification",
@@ -359,7 +369,7 @@ def block_topbar(cat):
         tagline = tagline[0].lower() + tagline[1:]
     line = f"{pro['name']}: {tagline}."
     if is_open(cat):
-        link = f"Get {pro['name']}."
+        link = f"{pro['cta']}."
     else:
         line += f" {cat['closed_note']}"
         link = f"{cat['cta_closed']}."
@@ -390,10 +400,10 @@ def block_enterprise(cat):
 
 
 def block_founding(cat):
-    if not is_open(cat):
-        return "    <!-- The Founding Member offer shows only once purchases are open (purchases_open in tools/pricing.json). -->"
+    if not (is_open(cat) and cat.get("founding_member_live")):
+        return "    <!-- The Founding Member offer shows only while purchases_open and founding_member_live are true (tools/pricing.json). -->"
     head, _, rest = cat["founding_member"].partition(": ")
-    rest = html.escape(rest.rstrip(".")).replace("waitlist", '<a href="/early-access">waitlist</a>', 1)
+    rest = html.escape(rest.rstrip("."))
     return f"""    <section class="section tight pr-founding-band" aria-label="Founding Member offer">
       <div class="container">
         <p class="pr-founding"><strong>{html.escape(head)}:</strong> {rest}<span class="mark-dot">.</span></p>
@@ -422,7 +432,8 @@ def block_faq_ld(cat):
 def block_data(cat):
     data = {
         "signup": cat["signup_url"],
-        "currencies": list(cat["currencies"]),
+        # Only the currencies on sale: the page offers no switch to, and no button in, any other.
+        "currencies": purchasable(cat),
         "default": cat["currency_default"],
         "symbols": {c: v["symbol"] for c, v in cat["currencies"].items()},
         "per": {c: {i: per_label(cat, c, i) for i in ("month", "year")} for c in cat["currencies"]},
@@ -540,6 +551,8 @@ def check_data(cat):
         for cur in cat["currencies"]:
             if not isinstance(known[key]["price"].get(cur), int):
                 sys.exit(f"{DATA}: add-on {key} has no whole-number {cur} price")
+    if cat["currency_default"] not in purchasable(cat):
+        sys.exit(f"{DATA}: currency_default {cat['currency_default']} is not purchasable")
     if not is_open(cat) and not (cat.get("cta_closed") and cat.get("closed_note")):
         sys.exit(f"{DATA}: purchases are closed, so cta_closed and closed_note are needed")
 

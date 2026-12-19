@@ -1,19 +1,22 @@
 {
   "_about": "Every price and every plan, add-on and Enterprise line on /pricing comes from this file and nowhere else. Edit it, then run `python3 tools/build-pricing.py` from the site root, which rewrites the generated parts of pricing.html (meta description, Product/Offer JSON-LD, the FAQ JSON-LD, the two plan cards, the Compare plans table, the add-ons list, Enterprise, the Founding Member band and the figures the Monthly/Yearly and INR/USD switches use). `python3 tools/build-pricing.py --check` fails when pricing.html no longer matches this file. `python3 tools/check-catalogue.py --backend <account_function dir>` (or `--url <public pricing URL>`) fails when this file and the backend catalogue the console sells from say different things.",
   "_console_api": "The console will publish the catalogue at GET https://<account api>/api/v1/public/pricing. When it does, a build can read it instead of this file: fetch that URL in tools/build-pricing.py (load_catalogue), map its plans to the shape below (key, name, price.INR, price.USD, deep_research_runs) and write the page exactly as now, so the site still ships static HTML with the prices in it. Nothing fetches it today, at build time or in the browser; this file is the source until that is wired up and checked.",
-  "currency_default": "USD",
+  "currency_default": "INR",
   "currencies": {
     "INR": {
       "symbol": "₹",
       "tax_note": "+ GST",
-      "gst_rate": 0.18
+      "gst_rate": 0.18,
+      "purchasable": true
     },
     "USD": {
       "symbol": "$",
       "tax_note": "",
-      "gst_rate": 0
+      "gst_rate": 0,
+      "purchasable": false
     }
   },
+  "_purchasable": "A currency with purchasable false is not sold yet (US-dollar payments wait for Razorpay to approve international payments, 19 Dec 2026): the page offers no switch to it, no button links to it and the structured data has no offer in it. The default currency must be purchasable.",
   "_prices": "INR prices are before 18% GST; USD prices carry no GST. Both exactly as the founder wrote them on 30 Nov 2026.",
   "yearly_months_charged": 10,
   "_yearly": "Yearly = 10 x the monthly price, billed upfront, labelled '2 months free'.",
@@ -57,7 +60,7 @@
         "AI Chat: {ai_chat} messages a month on the market and your own book",
         "Workspace: notes, journals, a spreadsheet, Excel and Google Sheets formulas, and scheduled exports"
       ],
-      "cta": "Get Terminal",
+      "cta": "Buy Terminal",
       "featured": false
     },
     {
@@ -94,7 +97,7 @@
       ],
       "trial_days": 0,
       "_trial": "No automatic trial (the founder, 2 Dec 2026): a trial is given by the company to one account at a time. Set trial_days above 0 only if that changes.",
-      "cta": "Get Terminal Pro",
+      "cta": "Buy Terminal Pro",
       "featured": true,
       "_badge": "No badge: nothing has been bought yet, so 'Most popular' was not true (audit, 2 Dec 2026). Add one only when it is.",
       "in_development": "In development, not yet in the plan: Overnight running for you around the clock on our own machines, rather than while the terminal is open on yours."
@@ -707,8 +710,8 @@
     "note": "On either plan unless noted.",
     "_note": "While add-ons are not purchasable the page adds 'On request:' and contact_email (the Enterprise one) after it; once they are, and while purchases are closed, closed_note."
   },
-  "purchases_open": false,
-  "_purchases": "False while payments are switched off (no Razorpay yet). It decides what the buttons say (create an account; purchases open soon, never 'Get'), the offers' availability in the structured data (PreOrder, not InStock), and whether the Founding Member band shows. Set it to true in the same release that switches payments on.",
+  "purchases_open": true,
+  "_purchases": "True since 19 Dec 2026, when Razorpay live payments were switched on. It decides what the buttons say (create an account; purchases open soon, never 'Get'), the offers' availability in the structured data (PreOrder, not InStock), and whether the Founding Member band shows. Set it to true in the same release that switches payments on.",
   "cta_closed": "Create an account",
   "closed_note": "Purchases open soon.",
   "enterprise": {
@@ -727,11 +730,12 @@
     "contact_email": "founders@quantifyterminal.com"
   },
   "founding_member": "Founding Member offer: join from the waitlist in December and keep your launch price for as long as you stay subscribed.",
-  "_founding_member": "Shown only while purchases_open is true: nobody can join or pay while payments are off (audit, 2 Dec 2026). Reword it with a real window before switching payments on.",
+  "founding_member_live": false,
+  "_founding_member": "Shown only while purchases_open and founding_member_live are both true. Off at the payments launch (19 Dec 2026): the line still names the waitlist, and the founder has not set its window. Shown only while purchases_open is true: nobody can join or pay while payments are off (audit, 2 Dec 2026). Reword it with a real window before switching payments on.",
   "faq": [
     {
       "q": "Can I buy today?",
-      "a": "Not yet. Purchases open soon, once our payment provider is set up. You can choose your plan and create your account now, and your account opens as soon as you pay. For a pilot for your fund, write to founders@quantifyterminal.com."
+      "a": "Yes. Choose your plan, create your account and pay through Razorpay; your account opens as soon as your payment is confirmed. For a pilot for your fund, write to founders@quantifyterminal.com."
     },
     {
       "q": "Do prices include GST?",
@@ -739,7 +743,7 @@
     },
     {
       "q": "Can I pay from outside India?",
-      "a": "Yes, once purchases open. International prices are in US dollars. The ways to pay are shown at checkout."
+      "a": "Not yet. Plans are paid in Indian rupees for now; payments in US dollars open once our payment provider approves them. Until then, write to founders@quantifyterminal.com."
     },
     {
       "q": "Can I cancel anytime?",
