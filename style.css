@@ -7937,9 +7937,9 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
-/* The payment line under the plan cards: who takes the payment, and the two policies. */
+/* The payment line just above the plan cards and their buttons: who takes the payment, and the two policies. */
 .minimal .pr-pay-note {
-  margin: 18px 0 0;
+  margin: 0 0 16px;
   color: var(--quiet);
   font-size: 13px;
   line-height: 1.5;
