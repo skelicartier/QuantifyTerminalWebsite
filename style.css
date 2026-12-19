@@ -8282,3 +8282,6 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   .pr-addon-desc { grid-row: auto; }
   .pr-addon-price { text-align: left; }
 }
+
+/* Terminal Pro while it is Coming soon: the same black button, not a link (19 Dec 2026). */
+.minimal .pr-cta-soon { cursor: default; pointer-events: none; }

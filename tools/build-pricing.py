@@ -199,7 +199,7 @@ def block_head(cat):
                     "price": price,
                     "priceCurrency": cur,
                     # Nothing can be bought while payments are off: PreOrder, never InStock.
-                    "availability": "https://schema.org/" + ("InStock" if is_open(cat) else "PreOrder"),
+                    "availability": "https://schema.org/" + ("InStock" if is_open(cat) and not plan.get("coming_soon") else "PreOrder"),
                     "url": f"{SITE}/pricing#{plan['key']}",
                     "priceSpecification": spec,
                 })
@@ -231,11 +231,15 @@ def card(cat, plan):
     key = plan["key"]
     price = amounts(cat, plan)[cur]["month"]
     cls = "pr-plan pr-plan-featured" if plan.get("featured") else "pr-plan"
-    btn = "btn primary pr-cta" if plan.get("featured") else "btn pr-cta"
+    btn = "btn primary pr-cta"  # both buttons solid black (the founder, 19 Dec 2026)
     badge = f'\n            <span class="pr-badge">{html.escape(plan["badge"])}</span>' if plan.get("badge") else ""
     items = "\n".join(f"            <li>{feature_html(f)}</li>" for f in features(plan))
     dev = (f'\n          <p class="pr-dev">{html.escape(plan["in_development"])}</p>'
            if plan.get("in_development") else "")
+    if plan.get("coming_soon"):
+        button = f'<span class="{btn} pr-cta-soon" aria-disabled="true">Coming soon</span>'
+    else:
+        button = f'<a class="{btn}" data-signup="{key}" href="{html.escape(signup(cat, key))}">{html.escape(cta(cat, plan))}</a>'
     return f"""        <article class="{cls}" id="{key}" data-plan="{key}" aria-labelledby="plan-{key}">
           <div class="pr-plan-top">
             <h3 class="pr-plan-name" id="plan-{key}">{html.escape(plan["name"])}</h3>{badge}
@@ -243,7 +247,7 @@ def card(cat, plan):
           <p class="pr-plan-line">{html.escape(plan["tagline"])}</p>
           <p class="pr-price"><span class="pr-amount" data-amount>{money(cat, cur, price)}</span> <span class="pr-per" data-per>{html.escape(per_label(cat, cur, "month"))}</span></p>
           <p class="pr-billing" data-billing>{html.escape(billing(cat, plan, "month"))}</p>
-          <a class="{btn}" data-signup="{key}" href="{html.escape(signup(cat, key))}">{html.escape(cta(cat, plan))}</a>
+          {button}
           <ul class="pr-features" aria-label="{html.escape(plan["name"])} includes">
 {items}
           </ul>{dev}
@@ -362,7 +366,9 @@ def block_addons(cat):
 
 
 def block_topbar(cat):
-    pro = cat["plans"][1]
+    # The plan the banner sells: the first one on sale (Terminal while Pro is Coming soon).
+    on_sale = [p for p in cat["plans"] if not p.get("coming_soon")]
+    pro = on_sale[-1] if on_sale else cat["plans"][1]
     tagline = pro["tagline"].rstrip(".")
     # A tagline that opens with a plan's name ("Terminal, plus ...") keeps its capital.
     if not any(tagline.startswith(p["name"]) for p in cat["plans"]):
