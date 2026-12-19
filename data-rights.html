@@ -6,10 +6,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>How we handle data rights | Quantify Terminal</title>
-  <meta name="description" content="Where Quantify Terminal's market data comes from, what each source's terms permit, why Indian prices are not real-time, and the company's data policy on export and AI use.">
+  <meta name="description" content="How Quantify Terminal delivers market data, handles delayed prices and applies data rights to display, exports and AI use.">
   <meta name="theme-color" content="#9810fa">
   <meta property="og:title" content="How we handle data rights | Quantify Terminal">
-  <meta property="og:description" content="Where Quantify Terminal's market data comes from, what each source's terms permit, why Indian prices are not real-time, and the company's data policy on export and AI use.">
+  <meta property="og:description" content="How Quantify Terminal delivers market data, handles delayed prices and applies data rights to display, exports and AI use.">
   <meta property="og:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.quantifyterminal.com/data-rights">
@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="Quantify Terminal">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How we handle data rights | Quantify Terminal">
-  <meta name="twitter:description" content="Where Quantify Terminal's market data comes from, what each source's terms permit, why Indian prices are not real-time, and the company's data policy on export and AI use.">
+  <meta name="twitter:description" content="How Quantify Terminal delivers market data, handles delayed prices and applies data rights to display, exports and AI use.">
   <meta name="twitter:image" content="https://www.quantifyterminal.com/Public/qt_images/optimized/image_30.jpg?v=2">
   <link rel="stylesheet" href="/style.css">
   <link rel="preload" href="/Public/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
@@ -75,7 +75,7 @@
     <section class="hero compact container">
       <div class="eyebrow reveal">Trust</div>
       <h1 class="reveal">How we handle data rights.</h1>
-      <p class="lead reveal">The institutional buyer's second question, answered in public: where the data comes from, what each source's terms permit, and what the product actually allows.</p>
+      <p class="lead reveal">How market data reaches your terminal and which rules apply when you view, export or use it in research.</p>
     </section>
 
     <section class="section tight">
@@ -88,7 +88,7 @@
           <p><strong>Display use</strong> is a person looking at data on a screen: a quote panel, a chart, a filing viewer. <strong>Non-display use</strong> is data consumed by a process rather than a person: fed into a model, a screen, a backtest, a risk calculation or an agent. Exchanges and data providers license the two differently, and many licence display use but restrict non-display use to separately entitled users. Quantify Terminal records which of the two each source permits.</p>
 
           <h2>Where your market data comes from</h2>
-          <p>There is no free tier: every plan is paid, and the plans are on the <a href="/pricing">pricing page</a>. At launch, market data comes from two kinds of source. Live US quotes and company fundamentals come from the company's own data service, which buys them from Twelve Data. Charts, price history and Indian prices are fetched by your own copy of the app, on your computer, from public sources such as Yahoo Finance. Those public sources carry no licence to redistribute their data, and we do not call that data licensed.</p>
+          <p>There is no free tier: every plan is paid, and the plans are on the <a href="/pricing">pricing page</a>. At launch, market data comes from two kinds of source. Live US quotes and company fundamentals come from the company's data service, which purchases them from a third party. Charts, price history and Indian prices are fetched by your own copy of the app, on your computer, from public sources. Those public sources carry no licence to redistribute their data, and we do not call that data licensed.</p>
 
           <h2>Why Indian prices are not real-time</h2>
           <p>Real-time exchange data needs a licence from the exchange, per-user entitlement, reporting back to the exchange and, in most cases, a fee per user per month. NSE and BSE license real-time data directly, and we have not bought that licence. So Indian prices in Quantify Terminal are not real-time, and no real-time exchange feed is sold today: a real-time exchange data pack is available on request only.</p>
@@ -114,71 +114,8 @@
             <li>Export a file shown under the company's data policy without saying so in the file.</li>
           </ul>
 
-          <h2>Every source, and what its licence permits</h2>
-          <p>The table below is generated from the licence profiles in the software, not written by hand. It records each source's own terms as we read them. It does not show the company's data policy above, which allows export and AI use beyond those terms for every source that may be shown. <em>Shown to you</em> is display on the screen of the signed-in person whose subscription fetched it. <em>Republished</em> is reproduction somewhere anyone can read, which is a much narrower right. <em>Sent to a model</em> is placement in a language model's context, including through the MCP server &mdash; a value you may be shown is not thereby allowed into a prompt. <em>Terms verified</em> says whether a person has read that source's licence page; where it says no, the profile records the stricter reading until somebody has.</p>
-          <div class="rights-wrap reveal">
-          <!-- rights-table:start (generated by tools/data_rights_web.py — do not edit by hand) -->
-          <table class="slo-table rights-table" aria-label="Every source and what its licence permits">
-            <thead>
-              <tr><th>Provider</th><th>What we read</th><th>Shown to you</th><th>Republished</th><th>Sent to a model</th><th>Used for training</th><th>Kept for</th><th>Terms verified</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>ACLED</td><td>Conflict event data</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
-              <tr><td>Alpha Vantage</td><td>REST API</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
-              <tr><td>Association of Mutual Funds in India (AMFI)</td><td>Daily NAV file (NAVAll), NAV history and expense-ratio pages</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>session</td><td>yes</td></tr>
-              <tr><td>Bank of England</td><td>Bank of England Database (Bank Rate, SONIA), directly or as republished on FRED</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>Bank of England</td><td>SONIA (as republished on FRED: IUDSOIA)</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>BlackRock iShares</td><td>Fund holdings files (public web pages)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
-              <tr><td>BSE Ltd</td><td>Corporate announcements (public exchange endpoint)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
-              <tr><td>CME Group</td><td>Market data (any product)</td><td>no</td><td>no</td><td>no</td><td>no</td><td>session</td><td>no</td></tr>
-              <tr><td>CoinGecko</td><td>API</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
-              <tr><td>European Central Bank</td><td>ECB Data Portal (statistics)</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>Federal Reserve Bank of St. Louis</td><td>FRED / ALFRED API</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>Financial Modeling Prep</td><td>REST API (fund holdings, ESG, dividends)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
-              <tr><td>FINRA</td><td>Bond market data and short-interest reports (public web services)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>session</td><td>yes</td></tr>
-              <tr><td>GDELT Project</td><td>DOC 2.0 / GKG</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>Global Disaster Alert and Coordination System</td><td>Disaster alerts feed</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
-              <tr><td>Global Legal Entity Identifier Foundation</td><td>Global LEI Index (ISIN-to-LEI mapping)</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>GNews</td><td>Search API (headlines)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>1 day</td><td>no</td></tr>
-              <tr><td>Google News</td><td>RSS search feeds (headlines)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>1 day</td><td>no</td></tr>
-              <tr><td>ImportKey</td><td>US customs import records</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
-              <tr><td>MarketScreener</td><td>Company pages (shareholders and peers)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
-              <tr><td>Nasdaq</td><td>Delayed quotes and derived data (nasdaq.com site API)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>1 day</td><td>no</td></tr>
-              <tr><td>National Stock Exchange of India</td><td>Corporate announcements (public exchange endpoint)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
-              <tr><td>NewsAPI</td><td>REST API</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>1 day</td><td>no</td></tr>
-              <tr><td>NewsData.io</td><td>REST API</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>1 day</td><td>no</td></tr>
-              <tr><td>OECD</td><td>Main Economic Indicators series, as republished on FRED</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>OpenSky Network</td><td>ADS-B</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>1 day</td><td>no</td></tr>
-              <tr><td>Polygon.io</td><td>REST API</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>no</td></tr>
-              <tr><td>Publisher RSS feeds</td><td>Headlines</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
-              <tr><td>Quantify Terminal</td><td>Derived analytics</td><td>yes</td><td>no</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>Quantify Terminal Data Fabric</td><td>A series read from the canonical store, carried without its sources</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>session</td><td>no</td></tr>
-              <tr><td>Quantify Terminal models</td><td>Cells computed by a model from its inputs</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>unlimited</td><td>no</td></tr>
-              <tr><td>Quantify Terminal relationship map</td><td>Ownership, subsidiary, index and peer edges</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>unlimited</td><td>no</td></tr>
-              <tr><td>Quantify Terminal sector models</td><td>Sector cells summed across issuers</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>unlimited</td><td>no</td></tr>
-              <tr><td>Quantify Terminal supply-chain map</td><td>Supplier and customer edges</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>unlimited</td><td>no</td></tr>
-              <tr><td>Reddit</td><td>Public posts (sentiment desk)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>1 day</td><td>no</td></tr>
-              <tr><td>Reserve Bank of India (in the OECD's Main Economic Indicators, on FRED)</td><td>India 10-year government bond yield (INDIRLTLT01STM, IRLTLT01INM156N)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>session</td><td>no</td></tr>
-              <tr><td>State Street Global Advisors</td><td>SPDR fund holdings files (public web pages)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>7 days</td><td>yes</td></tr>
-              <tr><td>Supplied by the caller</td><td>Rows handed to a backtest or a signal study</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>session</td><td>no</td></tr>
-              <tr><td>Taiwan Stock Exchange</td><td>Open data API and market information pages</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
-              <tr><td>The signed-in user</td><td>Notebook and private data</td><td>yes</td><td>no</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>Twelve Data</td><td>Quotes, streaming prices, history, fundamentals and reference data, served through the cloud market-data service</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>unlimited</td><td>no</td></tr>
-              <tr><td>U.S. Securities and Exchange Commission</td><td>EDGAR current filings feed</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>U.S. Securities and Exchange Commission</td><td>EDGAR APIs</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>U.S. Securities and Exchange Commission</td><td>EDGAR full and daily indexes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>Uppsala Conflict Data Program</td><td>UCDP Georeferenced Event Dataset (API)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
-              <tr><td>Wikimedia Foundation</td><td>Pageviews REST API and the Wikidata Action API</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>Wikipedia (Wikimedia Foundation)</td><td>Article text: the published S&amp;P 500 and Nasdaq-100 constituent lists with their sectors, page summaries</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
-              <tr><td>World Bank</td><td>Indicators API</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>unlimited</td><td>yes</td></tr>
-              <tr><td>XBRL International</td><td>filings.xbrl.org (ESEF / UKSEF annual reports as Inline XBRL)</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>unlimited</td><td>no</td></tr>
-              <tr><td>Yahoo Finance (via the terminal price path)</td><td>Daily bars backfilled for a backtest</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
-              <tr><td>Yahoo Finance (via yfinance)</td><td>Quotes, fundamentals, estimates, news</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>30 days</td><td>no</td></tr>
-            </tbody>
-          </table>
-          <p class="rights-stamp">51 sources, generated from the licence profiles the terminal enforces, on 2 December 2026.</p>
-          <!-- rights-table:end -->
-          </div>
+          <h2>Checking permissions for a specific use</h2>
+          <p>Permissions vary by dataset and intended use. Before republishing data, sharing it outside your firm or using it for model training, contact us with the dataset and use you have in mind so we can review the applicable terms.</p>
 
           <h2>Licensing conversations</h2>
           <p>If you are evaluating for a firm, bringing your own data licences, or need a specific feed entitled, write to <a href="mailto:sales@mail.quantifyterminal.com">sales@mail.quantifyterminal.com</a>. For how the rest of the system handles security, data and exports, see <a href="/trust">Trust</a>.</p>

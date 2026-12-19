@@ -18,7 +18,7 @@ For analysts and portfolio managers who maintain their own models. A desktop ter
 
 - [Accuracy](https://www.quantifyterminal.com/accuracy): what is measured and when it abstains. The method is published; the numbers are not, and will not be invented.
 - [Trust](https://www.quantifyterminal.com/trust): security, data handling, export formats, escrow. No installer or signed release is published yet.
-- [Data rights](https://www.quantifyterminal.com/data-rights): where launch market data comes from (live US quotes and fundamentals from the company's data service; charts, history and Indian prices fetched by the customer's own app from public sources such as Yahoo Finance, which carry no redistribution licence), no real-time Indian prices, and the company's data policy on export and AI use.
+- [Data rights](https://www.quantifyterminal.com/data-rights): where launch market data comes from (live US quotes and fundamentals from the company's data service; charts, history and Indian prices fetched by the customer's own app from public sources, which carry no redistribution licence), no real-time Indian prices, and the company's data policy on export and AI use.
 
 ## Company
 
