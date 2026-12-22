@@ -41,7 +41,6 @@ PAGES = [
     "demo-video",
     "vision",
     "pricing",
-    "download",
     "accuracy",
     "what-changed-today",
     "blog",

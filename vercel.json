@@ -37,6 +37,11 @@
       "source": "/early-access",
       "destination": "/pricing",
       "permanent": true
+    },
+    {
+      "source": "/download",
+      "destination": "https://console.quantifyterminal.com/account/download",
+      "permanent": false
     }
   ],
   "rewrites": [

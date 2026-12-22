@@ -7,7 +7,7 @@ the moment one of them is edited. Run from the site root:
     python3 tools/build-footer.py           # rewrite every footer
     python3 tools/build-footer.py --check   # exit 1 if a footer has drifted
 
-Covers the root pages and blog/. A page opts out by having no <footer class="site-footer"> at all (download.html, a
+Covers the root pages and blog/. A page opts out by having no <footer class="site-footer"> at all (a
 single-screen holding page, is one).
 """
 import html
@@ -19,7 +19,6 @@ COLUMNS = [
     ("Product", [
         ("Overview", "/product"),
         ("Pricing", "/pricing"),
-        ("Download", "/download"),
     ]),
     ("Resources", [
         ("Blog", "/blog"),
