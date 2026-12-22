@@ -6855,7 +6855,18 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   top: 0;
   padding: 6px 16px;
   padding-top: calc(6px + env(safe-area-inset-top));
+  /* The colour stays, because it is what Safari samples for its tab bar. Over
+     it sits the footer's ground in miniature: the same grain, deep violet
+     behind the sentence so white keeps 4.5:1, and the pale haze kept to the
+     two ends where there is no text. */
   background-color: #9810fa;
+  background-image:
+    url("/Public/footer-grain-v1.png"),
+    radial-gradient(26% 220% at 88% -40%, rgba(232, 212, 255, 0.62), rgba(232, 212, 255, 0) 100%),
+    radial-gradient(22% 220% at 7% 140%, rgba(190, 146, 255, 0.5), rgba(190, 146, 255, 0) 100%),
+    linear-gradient(90deg, #9810fa 0%, #7409da 34%, #6a07cf 52%, #7409da 68%, #9810fa 100%);
+  background-size: 128px 128px, auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
   color: #ffffff;
   text-align: center;
 }
@@ -6889,6 +6900,15 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
 
 @media (max-width: 767.98px) {
   .topbar-bar { padding: 7px 14px; padding-top: calc(7px + env(safe-area-inset-top)); }
+  /* On a phone the sentence runs nearly edge to edge, so the haze is held to
+     a third and the ground under it is deep all the way across. */
+  .topbar-bar {
+    background-image:
+      url("/Public/footer-grain-v1.png"),
+      radial-gradient(34% 220% at 92% -40%, rgba(232, 212, 255, 0.3), rgba(232, 212, 255, 0) 100%),
+      radial-gradient(30% 220% at 4% 140%, rgba(190, 146, 255, 0.22), rgba(190, 146, 255, 0) 100%),
+      linear-gradient(90deg, #7a0bdc 0%, #6a07cf 50%, #7a0bdc 100%);
+  }
   .topbar .topbar-in { font-size: 13.5px; line-height: 1.5; }
 }
 
@@ -7424,20 +7444,71 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
    ===================================================================== */
 .site-footer,
 .minimal .site-footer {
-  padding: 72px 0 32px;
-  border-top: 1px solid var(--line);
+  /* The ground is the brand violet as a soft banded gradient under film grain.
+     Everything the footer draws reads its ink from these, so the links, the
+     rule and the profiles turn white here without a second set of rules. The
+     three text values measure 4.5:1 or better on the deep violet they sit on. */
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.9);
+  --quiet: rgba(255, 255, 255, 0.8);
+  --line: rgba(255, 255, 255, 0.3);
+  --dash-h: linear-gradient(to right, rgba(255, 255, 255, 0.42) 0 4px, transparent 4px 8px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 150px 0 32px;
+  border-top: 0;
   color: var(--quiet);
+  background-color: #6a07cf;
+  /* Two quiet clouds low down, one in the open space under the brand line and
+     one in the corner by the profiles, over the ground itself. Both stay under
+     a third of the haze's strength wherever small text crosses them. */
+  background-image:
+    radial-gradient(36% 170px at 19% calc(100% - 215px), rgba(180, 128, 250, 0.5), rgba(180, 128, 250, 0) 100%),
+    radial-gradient(44% 150px at 92% 100%, rgba(190, 146, 255, 0.36), rgba(190, 146, 255, 0) 100%),
+    linear-gradient(180deg, #9810fa 0, #7a0bdc 170px, #6a07cf 440px);
 }
 
-/* Both footer rules are drawn like every other horizontal on the page:
-   dashed, 4px and 4px, edge to edge. */
-.minimal .site-footer {
-  border-top: 0;
-  background-image: var(--dash-h);
-  background-repeat: repeat-x;
-  background-position: left top;
-  background-size: 8px 1px;
+/* The band of light across the top, above the first line: one pale haze,
+   brightest toward the right. It is a sheet wider than the page and turned a
+   few degrees, so it runs slightly off level the way light does on a wall,
+   higher on the side where the small column headings are. It fades to nothing
+   on both sides, so it has no edge, and is down to a third by the brand line. */
+.site-footer::after {
+  content: "";
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  top: -90px;
+  z-index: -2;
+  height: 400px;
+  transform: rotate(-3deg);
+  background-image:
+    radial-gradient(40% 16% at 78% 34%, rgba(232, 212, 255, 0.55), rgba(232, 212, 255, 0) 100%),
+    linear-gradient(180deg,
+      rgba(152, 16, 250, 0) 0%,
+      rgba(152, 16, 250, 0) 10%,
+      rgba(186, 136, 252, 0.74) 37%,
+      rgba(176, 122, 250, 0.3) 54%,
+      rgba(106, 7, 207, 0) 73%,
+      rgba(106, 7, 207, 0) 100%);
+  pointer-events: none;
 }
+
+/* The grain: one small tile of white and black specks, laid over the ground
+   and under the text. It is a file rather than an SVG filter because a filter
+   that size is redrawn on every scroll in Safari. The tile is drawn at half
+   its size so the specks stay fine on a high-density screen. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/Public/footer-grain-v1.png") 0 0 / 128px 128px repeat;
+  pointer-events: none;
+}
+
+.site-footer .mark-dot { color: inherit; }
 
 .foot {
   width: min(var(--max), calc(100% - 40px));
@@ -7560,7 +7631,7 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
 @media (max-width: 767.98px) {
   .site-footer,
   .minimal .site-footer {
-    padding: 52px 0 24px;
+    padding: 118px 0 24px;
   }
   .foot {
     width: calc(100% - 40px);
