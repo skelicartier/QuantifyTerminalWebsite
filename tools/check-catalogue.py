@@ -15,7 +15,9 @@ and then pays on the other, so the two must agree on what is sold:
 - Enterprise;
 - the add-ons on sale: key, name, monthly price in every currency, the plans each is for, and
   whether any can be bought at checkout (while none can, the website says "On request");
-- what each priced add-on is: its line on the page against the backend's description.
+- what each priced add-on is: its line on the page against the backend's description;
+- the market data packs while none is on sale: their status, and the page's line against the
+  backend's label and description.
 
 Not compared yet: the lines on the plan cards against the backend's `features`. The website's
 cards say what a plan gives you ("Label: what it is"); the backend still carries its earlier
@@ -238,6 +240,11 @@ def compare(site, doc):
     packs = doc.get("data_packs") or {}
     if not packs.get("available"):
         same("market data packs", site["addons"].get("data_packs_status"), packs.get("status"))
+        # The page's line for the packs is the backend's label and description, word for word
+        # (12 Dec 2026: "Real-time exchange data" had been on both, and the data is Yahoo's).
+        lines = [i.get("shown_as") for i in site["addons"].get("also", []) if i.get("data_packs")]
+        words = ". ".join(w for w in (packs.get("label"), packs.get("description")) if w)
+        same("market data packs line", lines, [words] if words else [])
     return diffs
 
 

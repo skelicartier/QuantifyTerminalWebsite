@@ -54,7 +54,7 @@
         "Charts: multi-chart boards with indicators, comparisons and drawing tools",
         "Company research: company profiles, financial statements, valuation, filings and analyst ratings",
         "Screener and analysis: filter the market on price, fundamentals and technicals, then read one company's ratios, peers and a DCF",
-        "Portfolio and trade desk: {portfolios} portfolios with holdings, performance and transactions, and orders through your connected broker",
+        "Portfolio and trade desk: {portfolios} portfolios with holdings, performance and transactions, paper and practice orders, live brokers read-only",
         "Ownership and links: funds and top investors with their holdings, a company's relationship map, and its suppliers and customers",
         "News and alerts: a news desk, live news channels on screen, and price, indicator and news alerts",
         "AI Chat: {ai_chat} messages a month on the market and your own book",
@@ -92,7 +92,7 @@
         "Portfolios and risk: every mandate with its drift and limits, the Portfolio Digital Twin and Scenario Lab, and value at risk",
         "Decision record: the Financial Model Compiler, and a Decision Ledger of what you decided and why",
         "Economics and geopolitics: country indicators and the economic calendar, a globe of world events, and conflict incidents by country",
-        "Quant Studio and Algo Trading: a Python strategy notebook and backtest engine, and a visual builder for rule-based strategies",
+        "Live trading and algos: live orders on a broker that takes them, and Algo Trading and Quant Studio to build, backtest and run strategies",
         "Allowances: {portfolios} portfolios and {ai_chat} AI Chat messages a month"
       ],
       "trial_days": 0,
@@ -246,7 +246,7 @@
           {
             "tab": "trade_desk",
             "name": "Trade Desk",
-            "desc": "An order ticket, open positions and open orders through your connected broker.",
+            "desc": "Paper and practice orders, and a connected broker's positions and orders; live orders on Terminal Pro.",
             "plans": [
               "terminal",
               "terminal-pro"
@@ -500,8 +500,8 @@
     ]
   },
   "addons": {
-    "_about": "`items` are the add-ons the page lists with a price, in order: each takes its monthly price from `catalogue` by key and says what it is in `desc`. `also` are the ones the page names without a price. `catalogue` mirrors the cloud's add-ons (commerce.DEFAULT_ADDONS, served by public/pricing) by key: name, monthly price and the plans each is for (`plans`, by the website's plan keys), so tools/check-catalogue.py can tell when the two drift; `shown_as` is the page's words for it.",
-    "_prices": "Monthly, before GST, as decided on 10 Dec 2026: the six tab add-ons and Extra Deep Research. AI Plus is the catalogue's own figure, unchanged. Add-on prices are monthly only; the page shows no yearly add-on price.",
+    "_about": "`items` are the add-ons the page lists with a price, in order: each takes its monthly price from `catalogue` by key and says what it is in `desc`. `also` are the ones the page names without a price: today only the market data packs as a kind (the entry marked `data_packs`), whose words are the cloud's `data_packs.label` and `data_packs.description` joined by '. ', which tools/check-catalogue.py holds equal while no pack is on sale. `catalogue` mirrors the cloud's add-ons (commerce.DEFAULT_ADDONS, served by public/pricing) by key: name, monthly price and the plans each is for (`plans`, by the website's plan keys), so tools/check-catalogue.py can tell when the two drift; `shown_as` is the page's words for it.",
+    "_prices": "Monthly, before GST, as decided on 10 Dec 2026: the six tab add-ons and Extra Deep Research. AI Plus, Extra portfolios and API access are the catalogue's own figures, unchanged; the last two are priced on the page since 12 Dec 2026, as the others are. Add-on prices are monthly only; the page shows no yearly add-on price.",
     "purchasable": false,
     "_purchasable": "False while the cloud serves every add-on with `purchasable: false` (payment is by one-time order, so no add-on is sold at checkout): the page shows each price with 'On request' and the contact address, and no button. tools/check-catalogue.py fails when this and the cloud differ.",
     "items": [
@@ -538,26 +538,29 @@
       {
         "key": "ai_plus",
         "shown_as": "AI Plus",
-        "desc": "The strongest AI model for chat and research, plus 1,000 more chat messages a month."
+        "desc": "1,000 more AI Chat messages a month, on the strongest AI model, which Deep Research also uses on Terminal Pro."
       },
       {
         "key": "extra_research",
         "shown_as": "Extra Deep Research",
         "desc": "20 more Deep Research runs a month. Terminal Pro only."
+      },
+      {
+        "key": "extra_portfolios",
+        "shown_as": "Extra portfolios",
+        "desc": "5 more portfolios."
+      },
+      {
+        "key": "api_access",
+        "shown_as": "API access",
+        "desc": "The Python SDK and MCP server, set up with you."
       }
     ],
     "also": [
       {
-        "key": "extra_portfolios",
-        "shown_as": "Extra portfolios"
-      },
-      {
-        "key": "api_access",
-        "shown_as": "API access, set up with you"
-      },
-      {
         "key": null,
-        "shown_as": "Real-time exchange data, on request"
+        "data_packs": true,
+        "shown_as": "Market data packs. More markets and feeds, as a later add-on. None is on sale yet."
       }
     ],
     "catalogue": {

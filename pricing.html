@@ -205,7 +205,9 @@
       <a class="hdr-mark" href="/" aria-label="Quantify Terminal home">quantify terminal<span class="mark-dot">.</span></a>
       <nav class="hdr-nav" aria-label="Primary">
         <a href="/product">Product</a>
+        <a href="/vision">Vision</a>
         <a href="/pricing">Pricing</a>
+        <a href="/early-access">Early access</a>
       </nav>
       <div class="hdr-end">
         <a class="hdr-cta" data-cta href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0bgtmQ5K_1eIkHAGPxAsiL6CfQIcGP59pbL7S6eczc90J622K7vXzTKD653jwS1h9AZWvi9rFu" target="_blank" rel="noopener"><span class="hdr-cta-long">Book a call</span><span class="hdr-cta-short">Book</span></a>
@@ -218,7 +220,9 @@
     <div class="menu-in">
       <nav class="menu-nav" aria-label="Menu">
         <a href="/product">Product</a>
+        <a href="/vision">Vision</a>
         <a href="/pricing">Pricing</a>
+        <a href="/early-access">Early access</a>
       </nav>
       <div class="menu-rule"></div>
       <a class="menu-cta" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0bgtmQ5K_1eIkHAGPxAsiL6CfQIcGP59pbL7S6eczc90J622K7vXzTKD653jwS1h9AZWvi9rFu" target="_blank" rel="noopener">Book a call</a>
@@ -244,15 +248,13 @@
               <button type="button" data-interval="month" aria-pressed="true">Monthly</button>
               <button type="button" data-interval="year" aria-pressed="false">Yearly <span class="pr-save">2 months free</span></button>
             </div>
-            <!-- Shown by pricing.js only while more than one currency is on sale (purchasable in tools/pricing.json). -->
-            <div class="pr-seg" role="group" aria-label="Currency" data-pr-currency hidden>
-              <button type="button" data-currency="INR" aria-pressed="true">INR &#8377;</button>
-              <button type="button" data-currency="USD" aria-pressed="false">USD $</button>
+            <div class="pr-seg" role="group" aria-label="Currency">
+              <button type="button" data-currency="USD" aria-pressed="true">USD $</button>
+              <button type="button" data-currency="INR" aria-pressed="false">INR &#8377;</button>
             </div>
           </div>
         </div>
 
-        <p class="pr-pay-note">Payments by Razorpay, in Indian rupees. See the <a href="/refund-policy">Refund and Cancellation Policy</a> and the <a href="/delivery-policy">Shipping and Delivery Policy</a>.</p>
         <div class="pr-grid">
           <!-- pricing:plans (written by tools/build-pricing.py from tools/pricing.json; do not edit by hand) -->
           <article class="pr-plan" id="terminal" data-plan="terminal" aria-labelledby="plan-terminal">
@@ -268,7 +270,7 @@
               <li><strong>Charts:</strong> multi-chart boards with indicators, comparisons and drawing tools</li>
               <li><strong>Company research:</strong> company profiles, financial statements, valuation, filings and analyst ratings</li>
               <li><strong>Screener and analysis:</strong> filter the market on price, fundamentals and technicals, then read one company&#x27;s ratios, peers and a DCF</li>
-              <li><strong>Portfolio and trade desk:</strong> 2 portfolios with holdings, performance and transactions, and orders through your connected broker</li>
+              <li><strong>Portfolio and trade desk:</strong> 2 portfolios with holdings, performance and transactions, paper and practice orders, live brokers read-only</li>
               <li><strong>Ownership and links:</strong> funds and top investors with their holdings, a company&#x27;s relationship map, and its suppliers and customers</li>
               <li><strong>News and alerts:</strong> a news desk, live news channels on screen, and price, indicator and news alerts</li>
               <li><strong>AI Chat:</strong> 300 messages a month on the market and your own book</li>
@@ -294,7 +296,7 @@
               <li><strong>Portfolios and risk:</strong> every mandate with its drift and limits, the Portfolio Digital Twin and Scenario Lab, and value at risk</li>
               <li><strong>Decision record:</strong> the Financial Model Compiler, and a Decision Ledger of what you decided and why</li>
               <li><strong>Economics and geopolitics:</strong> country indicators and the economic calendar, a globe of world events, and conflict incidents by country</li>
-              <li><strong>Quant Studio and Algo Trading:</strong> a Python strategy notebook and backtest engine, and a visual builder for rule-based strategies</li>
+              <li><strong>Live trading and algos:</strong> live orders on a broker that takes them, and Algo Trading and Quant Studio to build, backtest and run strategies</li>
               <li><strong>Allowances:</strong> 10 portfolios and 1,000 AI Chat messages a month</li>
             </ul>
             <p class="pr-dev">In development, not yet in the plan: Overnight running for you around the clock on our own machines, rather than while the terminal is open on yours.</p>
@@ -392,7 +394,7 @@
                 <td><span class="pr-cmp-yes"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.6l3.3 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="pr-sr">Included</span></td>
               </tr>
               <tr>
-                <th scope="row"><div class="pr-cmp-cap"><span class="pr-cmp-name">Trade Desk</span> <span class="pr-cmp-desc">An order ticket, open positions and open orders through your connected broker.</span></div></th>
+                <th scope="row"><div class="pr-cmp-cap"><span class="pr-cmp-name">Trade Desk</span> <span class="pr-cmp-desc">Paper and practice orders, and a connected broker&#x27;s positions and orders; live orders on Terminal Pro.</span></div></th>
                 <td><span class="pr-cmp-yes"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.6l3.3 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="pr-sr">Included</span></td>
                 <td><span class="pr-cmp-yes"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8.6l3.3 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="pr-sr">Included</span></td>
               </tr>
@@ -614,7 +616,7 @@
             </li>
             <li class="pr-addon" data-addon="ai_plus">
               <span class="pr-addon-name">AI Plus</span>
-              <span class="pr-addon-desc">The strongest AI model for chat and research, plus 1,000 more chat messages a month.</span>
+              <span class="pr-addon-desc">1,000 more AI Chat messages a month, on the strongest AI model, which Deep Research also uses on Terminal Pro.</span>
               <span class="pr-addon-price"><span class="pr-addon-amount" data-amount>₹4,999</span> <span class="pr-per" data-per>/ month + GST</span></span>
             </li>
             <li class="pr-addon" data-addon="extra_research">
@@ -622,13 +624,21 @@
               <span class="pr-addon-desc">20 more Deep Research runs a month. Terminal Pro only.</span>
               <span class="pr-addon-price"><span class="pr-addon-amount" data-amount>₹4,999</span> <span class="pr-per" data-per>/ month + GST</span></span>
             </li>
+            <li class="pr-addon" data-addon="extra_portfolios">
+              <span class="pr-addon-name">Extra portfolios</span>
+              <span class="pr-addon-desc">5 more portfolios.</span>
+              <span class="pr-addon-price"><span class="pr-addon-amount" data-amount>₹999</span> <span class="pr-per" data-per>/ month + GST</span></span>
+            </li>
+            <li class="pr-addon" data-addon="api_access">
+              <span class="pr-addon-name">API access</span>
+              <span class="pr-addon-desc">The Python SDK and MCP server, set up with you.</span>
+              <span class="pr-addon-price"><span class="pr-addon-amount" data-amount>₹7,999</span> <span class="pr-per" data-per>/ month + GST</span></span>
+            </li>
           </ul>
           <div class="pr-addons-more">
             <p class="pr-addons-h">Also</p>
             <ul class="pr-addons-list">
-              <li>Extra portfolios</li>
-              <li>API access, set up with you</li>
-              <li>Real-time exchange data, on request</li>
+              <li>Market data packs. More markets and feeds, as a later add-on. None is on sale yet.</li>
             </ul>
           </div>
         </div>
@@ -706,6 +716,7 @@
             <li><a href="/product">Overview</a></li>
             <li><a href="/pricing" aria-current="page">Pricing</a></li>
             <li><a href="/download">Download</a></li>
+            <li><a href="/early-access">Early access</a></li>
           </ul>
         </div>
         <div class="foot-col">
@@ -734,7 +745,7 @@
             <li><a href="/data-rights">Data rights</a></li>
             <li><a href="/privacy">Privacy</a></li>
             <li><a href="/terms">Terms</a></li>
-            <li><a href="/refund-policy">Refund and cancellation</a></li>
+            <li><a href="/refund-policy">Refund policy</a></li>
             <li><a href="/delivery-policy">Shipping and delivery</a></li>
             <li><a href="#cookie-settings" data-cookie-settings>Cookie settings</a></li>
           </ul>
@@ -752,7 +763,7 @@
   </footer>
 
   <!-- pricing:data (written by tools/build-pricing.py from tools/pricing.json; do not edit by hand) -->
-  <script type="application/json" id="qt-pricing">{"signup":"https://console.quantifyterminal.com/signup","currencies":["INR"],"default":"INR","symbols":{"INR":"₹","USD":"$"},"per":{"INR":{"month":"/ month + GST","year":"/ year + GST"},"USD":{"month":"/ month","year":"/ year"}},"plans":{"terminal":{"amounts":{"INR":{"month":24999,"year":249990},"USD":{"month":299,"year":2990}},"billing":{"month":"One payment for a month; nothing renews automatically.","year":"One payment for a year, 2 months free; nothing renews automatically."}},"terminal-pro":{"amounts":{"INR":{"month":33499,"year":334990},"USD":{"month":399,"year":3990}},"billing":{"month":"One payment for a month; nothing renews automatically.","year":"One payment for a year, 2 months free; nothing renews automatically."}}},"addons":{"mutual_funds":{"INR":999,"USD":12},"dividend_tracker":{"INR":999,"USD":12},"insider_trading":{"INR":1499,"USD":19},"bond_market":{"INR":1999,"USD":25},"options_chain":{"INR":2999,"USD":39},"derivatives":{"INR":2999,"USD":39},"ai_plus":{"INR":4999,"USD":59},"extra_research":{"INR":4999,"USD":59}}}</script>
+  <script type="application/json" id="qt-pricing">{"signup":"https://console.quantifyterminal.com/signup","currencies":["INR"],"default":"INR","symbols":{"INR":"₹","USD":"$"},"per":{"INR":{"month":"/ month + GST","year":"/ year + GST"},"USD":{"month":"/ month","year":"/ year"}},"plans":{"terminal":{"amounts":{"INR":{"month":24999,"year":249990},"USD":{"month":299,"year":2990}},"billing":{"month":"One payment for a month; nothing renews automatically.","year":"One payment for a year, 2 months free; nothing renews automatically."}},"terminal-pro":{"amounts":{"INR":{"month":33499,"year":334990},"USD":{"month":399,"year":3990}},"billing":{"month":"One payment for a month; nothing renews automatically.","year":"One payment for a year, 2 months free; nothing renews automatically."}}},"addons":{"mutual_funds":{"INR":999,"USD":12},"dividend_tracker":{"INR":999,"USD":12},"insider_trading":{"INR":1499,"USD":19},"bond_market":{"INR":1999,"USD":25},"options_chain":{"INR":2999,"USD":39},"derivatives":{"INR":2999,"USD":39},"ai_plus":{"INR":4999,"USD":59},"extra_research":{"INR":4999,"USD":59},"extra_portfolios":{"INR":999,"USD":12},"api_access":{"INR":7999,"USD":99}}}</script>
   <!-- /pricing:data -->
   <script src="/pricing.js" defer></script>
   <script src="/main.js"></script>
