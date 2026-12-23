@@ -241,7 +241,7 @@ def compare(site, doc):
     if not packs.get("available"):
         same("market data packs", site["addons"].get("data_packs_status"), packs.get("status"))
         # The page's line for the packs is the backend's label and description, word for word
-        # (12 Dec 2026: "Real-time exchange data" had been on both, and the data is Yahoo's).
+        # (12 Dec 2026: "Real-time exchange data" had been on both, and the data is not licensed as such).
         lines = [i.get("shown_as") for i in site["addons"].get("also", []) if i.get("data_packs")]
         words = ". ".join(w for w in (packs.get("label"), packs.get("description")) if w)
         same("market data packs line", lines, [words] if words else [])
