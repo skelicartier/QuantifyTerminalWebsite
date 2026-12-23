@@ -8147,6 +8147,7 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
 /* "Add-ons" heads the box like a group heading in the Compare table; "Also" is a plain label. */
 .minimal .pr-addons-h {
   margin: 0;
+  line-height: inherit;
   color: var(--text);
   font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   font-size: 17px;

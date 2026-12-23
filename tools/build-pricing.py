@@ -313,7 +313,7 @@ def card(cat, plan, region):
         button = f'<a class="{btn}" data-signup="{key}" href="{html.escape(signup(cat, key, region))}">{html.escape(cta(cat, plan))}</a>'
     return f"""        <article class="{cls}" id="{key}" data-plan="{key}" aria-labelledby="plan-{key}">
           <div class="pr-plan-top">
-            <h3 class="pr-plan-name" id="plan-{key}">{html.escape(plan["name"])}</h3>{badge}
+            <h2 class="pr-plan-name" id="plan-{key}">{html.escape(plan["name"])}</h2>{badge}
           </div>
           <p class="pr-plan-line">{html.escape(plan["tagline"])}</p>
           <p class="pr-price"><span class="pr-amount" data-amount>{money(cat, cur, price)}</span> <span class="pr-per" data-per>{html.escape(per_label(cat, cur, "month"))}</span></p>
@@ -384,7 +384,7 @@ def block_compare(cat, region):
     note = f'\n            <p class="pr-cmp-note">{html.escape(c["note"])}</p>' if c.get("note") else ""
     return f"""        <div class="pr-cmp" id="compare">
           <div class="pr-cmp-top">
-            <h3 class="pr-cmp-h" id="compare-h">{html.escape(c["heading"])}</h3>{note}
+            <h2 class="pr-cmp-h" id="compare-h">{html.escape(c["heading"])}</h2>{note}
           </div>
           <table class="pr-cmp-table" aria-labelledby="compare-h">
             <colgroup><col>{cols}</colgroup>
@@ -426,7 +426,7 @@ def block_addons(cat, region):
           </div>""" if also else ""
     return f"""        <div class="pr-addons" aria-labelledby="addons-h">
           <div class="pr-addons-top">
-            <h3 class="pr-addons-h" id="addons-h">Add-ons</h3>
+            <h2 class="pr-addons-h" id="addons-h">Add-ons</h2>
             <p class="pr-addons-note">{note}</p>
           </div>
           <ul class="pr-addon-rows">
