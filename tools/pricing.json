@@ -17,7 +17,7 @@
     }
   },
   "_purchasable": "A currency with purchasable false is not sold yet: the page offers no switch to it, no button links to it and the structured data has no offer in it. The default currency must be purchasable. US dollars went on sale on 23 Dec 2026, when Razorpay enabled international cards for the account.",
-  "_prices": "INR prices are before 18% GST; USD prices carry no GST. Both exactly as the founder wrote them on 30 Nov 2026.",
+  "_prices": "INR prices are before 18% GST; USD prices carry no GST. Terminal exactly as the founder wrote it on 30 Nov 2026; Terminal Pro $499 and ₹41,999 a month from 23 Dec 2026 (the founder: \"change the Terminal Pro plan to 499\"), as the cloud catalogue sells it.",
   "yearly_months_charged": 10,
   "_yearly": "Yearly = 10 x the monthly price, billed upfront, labelled '2 months free'.",
   "yearly_label": "2 months free",
@@ -54,7 +54,7 @@
         "Charts: multi-chart boards with indicators, comparisons and drawing tools",
         "Company research: company profiles, financial statements, valuation, filings and analyst ratings",
         "Screener and analysis: filter the market on price, fundamentals and technicals, then read one company's ratios, peers and a DCF",
-        "Portfolio and trade desk: {portfolios} portfolios with holdings, performance and transactions, paper and practice orders, live brokers read-only",
+        "Portfolio and trade desk: {portfolios} portfolios with holdings, performance and transactions, and paper trading",
         "Ownership and links: funds and top investors with their holdings, a company's relationship map, and its suppliers and customers",
         "News and alerts: a news desk, live news channels on screen, and price, indicator and news alerts",
         "AI Chat: {ai_chat} messages a month on the market and your own book",
@@ -69,8 +69,8 @@
       "name": "Terminal Pro",
       "tagline": "Terminal, plus the overnight desk, exposure and risk, Deep Research and a decision record.",
       "price": {
-        "INR": 33499,
-        "USD": 399
+        "INR": 41999,
+        "USD": 499
       },
       "deep_research_runs": {
         "value": 40,
@@ -92,7 +92,7 @@
         "Portfolios and risk: every mandate with its drift and limits, the Portfolio Digital Twin and Scenario Lab, and value at risk",
         "Decision record: the Financial Model Compiler, and a Decision Ledger of what you decided and why",
         "Economics and geopolitics: country indicators and the economic calendar, a globe of world events, and conflict incidents by country",
-        "Live trading and algos: live orders on a broker that takes them, and Algo Trading and Quant Studio to build, backtest and run strategies",
+        "Brokers and algos: connect your broker for live and practice trading, with Algo Trading and Quant Studio to build, backtest and run strategies",
         "Allowances: {portfolios} portfolios and {ai_chat} AI Chat messages a month"
       ],
       "trial_days": 0,
@@ -246,7 +246,7 @@
           {
             "tab": "trade_desk",
             "name": "Trade Desk",
-            "desc": "Paper and practice orders, and a connected broker's positions and orders; live orders on Terminal Pro.",
+            "desc": "Built-in paper trading; on Terminal Pro, connect your broker for live and practice trading.",
             "plans": [
               "terminal",
               "terminal-pro"
@@ -310,7 +310,7 @@
           {
             "tab": "account",
             "name": "Account / System",
-            "desc": "Your account, plan, brokers, preferences and data settings.",
+            "desc": "Your account, plan, preferences and data settings, and your brokers on Terminal Pro.",
             "plans": [
               "terminal",
               "terminal-pro"
