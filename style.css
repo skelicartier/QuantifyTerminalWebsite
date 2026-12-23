@@ -2780,12 +2780,12 @@ ul.terminal-list {
    root, so the root was still declaring dark on a white page -- and Safari
    will not tint its tab bar from a page it has been told is dark.
 
-   The canvas is the strip's purple so the strip reads as bleeding off the
-   top of the page rather than starting at it. The body paints white over
-   all of it, so only the overscroll edges ever show. */
+   The canvas is the strip's dark ground (set under GROUND, at the end) so
+   the strip reads as bleeding off the top of the page rather than starting
+   at it. The body paints white over all of it, so only the overscroll edges
+   ever show. */
 html:has(.minimal) {
   color-scheme: light;
-  background: #9810fa;
 }
 /* the body has to cover the canvas even on a page shorter than the window */
 body.minimal {
@@ -6846,9 +6846,9 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
    falling back to the body's background. A static strip is never sampled,
    which is why declaring the colour three other ways did nothing.
 
-   White on this purple measures 5.5:1, so the strip's text clears AA. The
-   value lives in three places: the canvas, the strip, and each page's
-   theme-color meta. */
+   The strip is the dark ground (see GROUND below), on which white measures
+   over 12:1. Its colour lives in three places: the canvas, the strip, and
+   each page's theme-color meta. */
 .topbar { position: relative; }
 .topbar-bar {
   position: sticky;
@@ -6856,17 +6856,17 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   padding: 6px 16px;
   padding-top: calc(6px + env(safe-area-inset-top));
   /* The colour stays, because it is what Safari samples for its tab bar. Over
-     it sits the footer's ground in miniature: the same grain, deep violet
-     behind the sentence so white keeps 4.5:1, and the pale haze kept to the
-     two ends where there is no text. */
-  background-color: #9810fa;
+     it sits a slice of the ground's fields and its grain, with a little more
+     light at the two ends, where there is no text. */
+  background-color: var(--ground);
   background-image:
-    url("/Public/footer-grain-v1.png"),
-    radial-gradient(26% 220% at 88% -40%, rgba(232, 212, 255, 0.62), rgba(232, 212, 255, 0) 100%),
-    radial-gradient(22% 220% at 7% 140%, rgba(190, 146, 255, 0.5), rgba(190, 146, 255, 0) 100%),
-    linear-gradient(90deg, #9810fa 0%, #7409da 34%, #6a07cf 52%, #7409da 68%, #9810fa 100%);
-  background-size: 128px 128px, auto, auto, auto;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+    var(--ground-grain),
+    radial-gradient(24% 240% at 92% -60%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(20% 240% at 6% 160%, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 100%),
+    var(--ground-fields);
+  background-size: var(--ground-grain-size), auto, auto, var(--ground-fields-size);
+  background-position: var(--ground-grain-at), 0 0, 0 0, 100% 62%;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
   color: #ffffff;
   text-align: center;
 }
@@ -6900,15 +6900,6 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
 
 @media (max-width: 767.98px) {
   .topbar-bar { padding: 7px 14px; padding-top: calc(7px + env(safe-area-inset-top)); }
-  /* On a phone the sentence runs nearly edge to edge, so the haze is held to
-     a third and the ground under it is deep all the way across. */
-  .topbar-bar {
-    background-image:
-      url("/Public/footer-grain-v1.png"),
-      radial-gradient(34% 220% at 92% -40%, rgba(232, 212, 255, 0.3), rgba(232, 212, 255, 0) 100%),
-      radial-gradient(30% 220% at 4% 140%, rgba(190, 146, 255, 0.22), rgba(190, 146, 255, 0) 100%),
-      linear-gradient(90deg, #7a0bdc 0%, #6a07cf 50%, #7a0bdc 100%);
-  }
   .topbar .topbar-in { font-size: 13.5px; line-height: 1.5; }
 }
 
@@ -7444,36 +7435,38 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
    ===================================================================== */
 .site-footer,
 .minimal .site-footer {
-  /* The ground is the brand violet as a soft banded gradient under film grain.
-     Everything the footer draws reads its ink from these, so the links, the
-     rule and the profiles turn white here without a second set of rules. The
-     three text values measure 4.5:1 or better on the deep violet they sit on. */
+  /* The ground is the dark grainy ground (see GROUND). Everything the footer
+     draws reads its ink from these, so the links, the rule and the profiles
+     turn white here without a second set of rules. The quietest of them, the
+     column headings and the copyright, measure about 7:1 on the lightest
+     part of the ground they sit on. */
   --text: #ffffff;
-  --muted: rgba(255, 255, 255, 0.9);
-  --quiet: rgba(255, 255, 255, 0.8);
-  --line: rgba(255, 255, 255, 0.3);
-  --dash-h: linear-gradient(to right, rgba(255, 255, 255, 0.42) 0 4px, transparent 4px 8px);
+  --muted: rgba(255, 255, 255, 0.84);
+  --quiet: rgba(255, 255, 255, 0.66);
+  --line: rgba(255, 255, 255, 0.14);
+  --dash-h: linear-gradient(to right, rgba(255, 255, 255, 0.24) 0 4px, transparent 4px 8px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: 150px 0 32px;
   border-top: 0;
   color: var(--quiet);
-  background-color: #6a07cf;
-  /* Two quiet clouds low down, one in the open space under the brand line and
-     one in the corner by the profiles, over the ground itself. Both stay under
-     a third of the haze's strength wherever small text crosses them. */
+  /* The fields, with the bottom of the footer held a little darker than the
+     top so the light reads as falling from above. */
+  background-color: var(--ground);
   background-image:
-    radial-gradient(36% 170px at 19% calc(100% - 215px), rgba(180, 128, 250, 0.5), rgba(180, 128, 250, 0) 100%),
-    radial-gradient(44% 150px at 92% 100%, rgba(190, 146, 255, 0.36), rgba(190, 146, 255, 0) 100%),
-    linear-gradient(180deg, #9810fa 0, #7a0bdc 170px, #6a07cf 440px);
+    linear-gradient(180deg, rgba(5, 5, 5, 0) 40%, rgba(5, 5, 5, 0.45) 100%),
+    var(--ground-fields);
+  background-size: auto, var(--ground-fields-size);
+  background-position: 0 0, 64% 62%;
+  background-repeat: no-repeat;
 }
 
-/* The band of light across the top, above the first line: one pale haze,
+/* The haze across the top, above the first line: one pale band of light,
    brightest toward the right. It is a sheet wider than the page and turned a
-   few degrees, so it runs slightly off level the way light does on a wall,
-   higher on the side where the small column headings are. It fades to nothing
-   on both sides, so it has no edge, and is down to a third by the brand line. */
+   few degrees, so it runs slightly off level the way light does on a wall.
+   It fades to nothing on both sides, so it has no edge, and it is gone by
+   the column headings. */
 .site-footer::after {
   content: "";
   position: absolute;
@@ -7481,34 +7474,30 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   right: -12%;
   top: -90px;
   z-index: -2;
-  height: 400px;
+  height: 380px;
   transform: rotate(-3deg);
   background-image:
-    radial-gradient(40% 16% at 78% 34%, rgba(232, 212, 255, 0.55), rgba(232, 212, 255, 0) 100%),
+    radial-gradient(42% 18% at 76% 34%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 100%),
     linear-gradient(180deg,
-      rgba(152, 16, 250, 0) 0%,
-      rgba(152, 16, 250, 0) 10%,
-      rgba(186, 136, 252, 0.74) 37%,
-      rgba(176, 122, 250, 0.3) 54%,
-      rgba(106, 7, 207, 0) 73%,
-      rgba(106, 7, 207, 0) 100%);
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0) 12%,
+      rgba(255, 255, 255, 0.075) 36%,
+      rgba(255, 255, 255, 0.03) 54%,
+      rgba(255, 255, 255, 0) 72%,
+      rgba(255, 255, 255, 0) 100%);
   pointer-events: none;
 }
 
-/* The grain: one small tile of white and black specks, laid over the ground
-   and under the text. It is a file rather than an SVG filter because a filter
-   that size is redrawn on every scroll in Safari. The tile is drawn at half
-   its size so the specks stay fine on a high-density screen. */
+/* The grain, over the ground and under the text. */
 .site-footer::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("/Public/footer-grain-v1.png") 0 0 / 128px 128px repeat;
+  background: var(--ground-grain-layers);
   pointer-events: none;
 }
 
-.site-footer .mark-dot { color: inherit; }
 
 .foot {
   width: min(var(--max), calc(100% - 40px));
@@ -8356,3 +8345,136 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
 
 /* Terminal Pro while it is Coming soon: the same black button, not a link (19 Dec 2026). */
 .minimal .pr-cta-soon { cursor: default; pointer-events: none; }
+
+/* ============================================================================
+   GROUND
+   The dark grainy ground, the console sign-in's own, held still: broad, soft
+   fields of grey light on near-black under fine grain, with no hue. It is the
+   top strip, the footer and the home page's first screen.
+
+   Two files, both written by tools/build-ground.py. The fields are drawn at a
+   quarter of their size and shown at a fixed scale, so they are the same size
+   on every surface and every screen; each surface shows its own part of them.
+   The grain tile is laid twice, at 128px and 181px, sizes that never line up,
+   so no repeat or seam can be seen. White text measures over 10:1 on the
+   lightest part of the fields.
+   ========================================================================== */
+:root {
+  --ground: #050505;
+  --ground-fields: url("/Public/ground-fields-v1.webp");
+  --ground-fields-size: max(3200px, 100%) auto;
+  --ground-grain: url("/Public/ground-grain-v1.png"), url("/Public/ground-grain-v1.png");
+  --ground-grain-size: 128px 128px, 181px 181px;
+  --ground-grain-at: 0 0, 37px 91px;
+  --ground-grain-layers:
+    url("/Public/ground-grain-v1.png") 0 0 / 128px 128px repeat,
+    url("/Public/ground-grain-v1.png") 37px 91px / 181px 181px repeat;
+}
+
+/* The canvas behind the page is the strip's colour, so the strip reads as
+   running off the top of the window and the footer off the bottom. */
+html:has(.minimal) { background: var(--ground); }
+
+/* --- The first screen: the header and the hero on the ground ---------------
+   A full-width block round the hero, pulled up under the header (which is
+   transparent there) so the two share one ground. Inside it the page's inks
+   turn over: white text, quiet white rules, and the buttons inverted. */
+.first-screen {
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --quiet: rgba(255, 255, 255, 0.56);
+  --line: rgba(255, 255, 255, 0.22);
+  --rule-dash: rgba(255, 255, 255, 0.2);
+  --rule-line: rgba(255, 255, 255, 0.16);
+  --dash-h: linear-gradient(to right, var(--rule-dash) 0 4px, transparent 4px 8px);
+  --dash-v: linear-gradient(to bottom, var(--rule-dash) 0 4px, transparent 4px 8px);
+  position: relative;
+  isolation: isolate;
+  margin-top: -64px;
+  padding-top: 64px;
+  padding-bottom: 24px;
+  color: var(--text);
+  background-color: var(--ground);
+  /* The top is held dark under the header, and the fields are left to show
+     lower down and toward the sides. */
+  background-image:
+    linear-gradient(180deg, rgba(5, 5, 5, 0.7) 0, rgba(5, 5, 5, 0) 260px),
+    var(--ground-fields);
+  background-size: auto, var(--ground-fields-size);
+  background-position: 0 0, 28% 8%;
+  background-repeat: no-repeat;
+}
+.first-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ground-grain-layers);
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .first-screen { margin-top: -80px; padding-top: 80px; padding-bottom: 40px; }
+}
+/* The ground's own lower edge closes the hero, so its dashed rule goes. */
+.minimal .first-screen .hero-solo-inner::after { content: none; }
+
+.minimal .first-screen .btn {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: transparent;
+  color: #ffffff;
+}
+.minimal .first-screen .btn:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+.minimal .first-screen .btn.primary {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #0b0e17;
+}
+.minimal .first-screen .btn.primary:hover {
+  border-color: #e6e7ea;
+  background: #e6e7ea;
+}
+.minimal .first-screen .btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+
+/* --- The header over it ------------------------------------------------------
+   On the home page the header is on the ground until the first screen has
+   scrolled up past it (main.js then adds .is-on-light), and goes back to the
+   white page's header when the menu is open, since the menu is white. Once
+   stuck, it is the ground itself, so nothing shows through it. */
+.minimal:has(.first-screen) .hdr:not(.is-on-light):not(:has([aria-expanded="true"])) {
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.7);
+  --bg: var(--ground);
+  --dash-h: linear-gradient(to right, rgba(255, 255, 255, 0.16) 0 4px, transparent 4px 8px);
+}
+.minimal:has(.first-screen) .hdr.is-stuck:not(.is-on-light):not(:has([aria-expanded="true"])) {
+  background: var(--ground-grain-layers), var(--ground);
+}
+/* The strip and the header are one dark block here, so a hairline marks
+   where the strip ends. */
+.minimal:has(.first-screen) .topbar-bar { box-shadow: inset 0 -1px rgba(255, 255, 255, 0.08); }
+
+/* --- The enterprise box on /pricing: the same ground, a smaller part of it. */
+.pr-ent {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--ground);
+  background-image: var(--ground-grain), var(--ground-fields);
+  background-size: var(--ground-grain-size), var(--ground-fields-size);
+  background-position: var(--ground-grain-at), 72% 30%;
+  background-repeat: repeat, repeat, no-repeat;
+}
+.minimal .pr-ent-pilot { color: rgba(255, 255, 255, 0.72); }
+.pr-ent-list li { color: rgba(255, 255, 255, 0.88); }
+.pr-ent-list li,
+.pr-ent-list li:last-child {
+  --ent-dash: linear-gradient(to right, rgba(255, 255, 255, 0.18) 0 4px, transparent 4px 8px);
+  background: var(--ent-dash) left top / 8px 1px repeat-x;
+}
+.pr-ent-list li:last-child {
+  background:
+    var(--ent-dash) left top / 8px 1px repeat-x,
+    var(--ent-dash) left bottom / 8px 1px repeat-x;
+}

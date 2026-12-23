@@ -121,8 +121,14 @@
     function trigger() {
       return strip ? Math.max(strip.offsetHeight - 1, 1) : 40;
     }
+    /* On a page that opens on the dark ground (the home page), the header is
+       dark until that block has scrolled up past it. */
+    var dark = document.querySelector(".first-screen");
     function update() {
       header.classList.toggle("is-stuck", window.scrollY > trigger());
+      if (dark) {
+        header.classList.toggle("is-on-light", dark.getBoundingClientRect().bottom <= header.offsetHeight);
+      }
       ticking = false;
     }
     window.addEventListener("resize", update, { passive: true });

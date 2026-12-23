@@ -14,7 +14,8 @@ Bing Webmaster blog, July 2025):
   only while it stays "consistently and verifiably accurate", and says a change
   to the footer or the copyright line is not a significant change -- so a commit
   that only rewrote the shared footer does not move a page's date. Full
-  timestamp with offset, which Bing asks for.
+  timestamp with offset, which Bing asks for. The theme-color meta (the colour the
+  browser tints its bar with) is chrome too, and does not move a date either.
 - No <changefreq> or <priority>: Google and Bing both say they ignore them.
 - A page with a film gets a video entry, read from the page's own VideoObject
   structured data so the two can never disagree.
@@ -72,6 +73,8 @@ EXCLUDED = {
 }
 
 FOOTER = re.compile(r'<footer class="site-footer">.*?</footer>', re.S)
+# The colour the browser tints its own bar with: chrome, like the footer, not what the page says.
+THEME = re.compile(r'<meta name="theme-color" content="[^"]*">')
 
 
 def git(*args):
@@ -79,8 +82,8 @@ def git(*args):
 
 
 def content(text):
-    """What a page says, for dating it: everything but the shared footer."""
-    return FOOTER.sub("", text or "")
+    """What a page says, for dating it: everything but the shared footer and the bar colour."""
+    return THEME.sub("", FOOTER.sub("", text or ""))
 
 
 def lastmod(slug):
