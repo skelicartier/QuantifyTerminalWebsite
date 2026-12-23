@@ -739,28 +739,32 @@
   "_founding_member": "Shown only while purchases_open and founding_member_live are both true. Off at the payments launch (19 Dec 2026): the line still names the waitlist, and the founder has not set its window. Shown only while purchases_open is true: nobody can join or pay while payments are off (audit, 2 Dec 2026). Reword it with a real window before switching payments on.",
   "faq": [
     {
-      "q": "Can I buy today?",
-      "a": "Yes. Choose your plan, create your account and pay through Razorpay; your account opens as soon as your payment is confirmed. For a pilot for your fund, write to sales@mail.quantifyterminal.com."
+      "q": "How do I get started?",
+      "a": "Choose a plan, create your account and pay securely online. Your account opens as soon as your payment is confirmed."
     },
     {
-      "q": "Do prices include GST?",
-      "a": "Prices in rupees are shown before 18% GST, which is added at checkout and shown in your order summary before you pay. Prices in US dollars, for buyers outside India, have no GST added."
+      "q": "Which currencies can I pay in?",
+      "a": "Customers in India pay in Indian rupees, with 18% GST added at checkout. Customers elsewhere pay in US dollars, with no GST added. Your order summary shows the full amount before you pay."
     },
     {
-      "q": "Can I buy from outside India?",
-      "a": "Yes. Buyers outside India pay in US dollars by international card through Razorpay, with no Indian GST: Terminal is $299 a month or $2,990 a year. Your invoice is issued in US dollars as an export of services."
+      "q": "How can I pay?",
+      "a": "By credit or debit card, and in India also by UPI and net banking. Payments are processed securely, and your card details never reach our servers."
     },
     {
-      "q": "Can I get a GST invoice for my company?",
-      "a": "Yes. Enter your company name and GSTIN at checkout, and the tax invoice is issued to your business and emailed to you as soon as you pay."
+      "q": "Will I receive an invoice?",
+      "a": "Yes. An invoice is emailed to you as soon as you pay. To invoice your company, enter its name and GSTIN at checkout."
     },
     {
-      "q": "Can I cancel anytime?",
-      "a": "There is nothing to cancel. Each payment covers one month or one year, and nothing renews automatically. To keep access after that, you pay again."
+      "q": "Does my plan renew automatically?",
+      "a": "No. Each payment covers one month or one year, and nothing is charged again without you. We email you a week before your plan ends, and you renew when you choose."
     },
     {
-      "q": "Can I get a refund?",
+      "q": "What is your refund policy?",
       "a": "Once a paid period has started, it is not refunded. A duplicate or failed charge, or a payment for which we could not give you access, is always refunded in full, to the way you paid, within 5 to 7 working days of approval. Write to support@quantifyterminal.com with your payment ID. The Refund and Cancellation Policy has the details."
+    },
+    {
+      "q": "Do you offer plans for teams?",
+      "a": "Yes. For teams of five or more, or a pilot for your fund, write to sales@mail.quantifyterminal.com."
     }
   ]
 }
