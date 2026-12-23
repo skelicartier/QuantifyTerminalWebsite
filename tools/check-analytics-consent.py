@@ -19,7 +19,8 @@ TAG = re.compile(r"googletagmanager\.com|gtag\(\s*['\"]config['\"]")
 
 
 def main():
-    pages = sorted(glob.glob("*.html")) + sorted(glob.glob("blog/*.html"))
+    # The root pages, the blog and the regional pages (in/pricing).
+    pages = sorted(glob.glob("*.html")) + sorted(glob.glob("blog/*.html")) + sorted(glob.glob("in/*.html"))
     problems = []
     for path in pages:
         text = open(path, encoding="utf-8").read()

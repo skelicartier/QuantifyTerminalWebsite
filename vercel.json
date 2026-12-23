@@ -39,6 +39,24 @@
       "permanent": true
     },
     {
+      "source": "/pricing",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "IN"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "region"
+        }
+      ],
+      "destination": "/in/pricing",
+      "permanent": false
+    },
+    {
       "source": "/download",
       "destination": "https://console.quantifyterminal.com/account/download",
       "permanent": false

@@ -2,7 +2,7 @@
 
 > Terminals tell you what happened. Quantify Terminal tells you what changed because it happened. When a filing or a macro print lands, Quantify Terminal proposes the model changes with the source attached to every changed number, the assumptions behind your thesis move, and your portfolio exposure is recomputed and recorded.
 
-For analysts and portfolio managers who maintain their own models. A desktop terminal for Mac, Windows and Linux, on sale now: Terminal or Terminal Pro, paid by the month or the year in Indian rupees (US-dollar payments open later). No free plan; the download comes with a paid plan.
+For analysts and portfolio managers who maintain their own models. A desktop terminal for Mac, Windows and Linux, on sale now: Terminal, with Terminal Pro coming soon, paid by the month or the year in US dollars, or in India in Indian rupees plus 18% GST. No free plan; the download comes with a paid plan.
 
 ## Main pages
 
@@ -10,7 +10,8 @@ For analysts and portfolio managers who maintain their own models. A desktop ter
 - [What changed today](https://www.quantifyterminal.com/what-changed-today): the format the daily public brief will take, and the ninety-second walkthrough. No brief has been published yet.
 - [Product](https://www.quantifyterminal.com/product): the eight systems: Pulse, Deep Research, Financial Model Compiler, Thesis and Health, Portfolio Digital Twin, Decision Ledger and Replay, Scenario Lab and Red Team, agent access.
 - [Vision](https://www.quantifyterminal.com/vision): the system that maintains conviction, not just information; what it is, the order it is built in, what it is not.
-- [Pricing](https://www.quantifyterminal.com/pricing): Terminal and Terminal Pro, monthly or yearly, paid in INR (before GST) through Razorpay; US-dollar payments are not open yet. Enterprise for teams of five or more. No free plan and no automatic trial.
+- [Pricing](https://www.quantifyterminal.com/pricing): Terminal and Terminal Pro, monthly or yearly, in US dollars with no GST, for buyers outside India. Enterprise for teams of five or more. No free plan and no automatic trial.
+- [Pricing in India](https://www.quantifyterminal.com/in/pricing): the same plans in Indian rupees, plus 18% GST, for buyers in India.
 - [Agents](https://www.quantifyterminal.com/agents): an MCP server with ten read-only verbs for Claude and your own agents; the Python SDK over the same server, with an HTTP API being built next; and Excel and Google Sheets formulas.
 
 ## Proof and trust

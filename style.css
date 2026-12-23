@@ -7800,53 +7800,80 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
 
 /* ============================================================================
    PRICING
-   Two plan cards, the add-ons list, the Enterprise block, the Founding Member line
+   One row with the title, the billing period and the region; then the two plan cards,
+   the Compare table, the add-ons list, the Enterprise block, the Founding Member line
    and the FAQ. Boxes are the site's ink-outlined squares; the one dark box is
    Enterprise, the way the terminal itself is the one dark node in the home page's
-   diagram. Every figure is written by tools/build-pricing.py from tools/pricing.json.
+   diagram. No small uppercase labels anywhere on the page (the founder, 23 Dec 2026).
+   Every figure is written by tools/build-pricing.py from tools/pricing.json, once for
+   /pricing (US dollars) and once for /in/pricing (rupees plus GST).
    ========================================================================== */
-.minimal main.page > #plans { padding-top: 40px; }
-.minimal .pr-head .pr-switches { align-self: end; justify-self: end; }
+.minimal main.page > #plans { padding-top: 48px; }
 
-.pr-switches {
+/* The page opens on this row and nothing above it: no tag, no hero, no subtitle. */
+.pr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 28px;
+}
+.minimal .pr-title {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(32px, 3vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.pr-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  flex: 0 0 auto;
 }
-.pr-switches[hidden],
+/* Two segmented controls: the billing period (buttons) and the region (links to each
+   region's own page, the current one filled). Plain words at body size. */
 .pr-seg[hidden] { display: none; }
 .pr-seg {
   display: inline-flex;
   border: 1px solid var(--text);
   background: #fff;
 }
-.pr-seg button {
+.pr-seg button,
+.pr-seg a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  min-height: 38px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 16px;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
 }
-.pr-seg button + button { border-left: 1px solid var(--text); }
-.pr-seg button:hover { color: var(--text); }
-.pr-seg button[aria-pressed="true"] { background: var(--text); color: #fff; }
-.pr-seg button:focus-visible { outline: 2px solid #9810fa; outline-offset: 2px; }
+.pr-seg > * + * { border-left: 1px solid var(--text); }
+.pr-seg button:hover,
+.pr-seg a:hover { color: var(--text); }
+.pr-seg button[aria-pressed="true"],
+.pr-seg a[aria-current="page"] { background: var(--text); color: #fff; }
+.pr-seg button:focus-visible,
+.pr-seg a:focus-visible { outline: 2px solid #9810fa; outline-offset: 2px; }
 .pr-save {
   color: #9810fa;
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
+  font-size: 14px;
+  font-weight: 500;
 }
 .pr-seg button[aria-pressed="true"] .pr-save { color: #d9b3ff; }
+/* Under the page title, Enterprise and the questions are headed like Compare plans. */
+.minimal .pricing-v2 .pr-head h2 { font-size: clamp(24px, 2.4vw, 30px); }
 
 .pr-grid {
   display: grid;
@@ -8051,12 +8078,11 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
 .pr-cmp-table .pr-cmp-group .pr-cmp-plan {
   color: var(--muted);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  line-height: 16px;
+  letter-spacing: 0;
+  line-height: 20px;
   text-align: center;
-  text-transform: uppercase;
 }
 .pr-cmp-cap {
   display: grid;
@@ -8118,13 +8144,20 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   gap: 6px 28px;
   padding-bottom: 16px;
 }
+/* "Add-ons" heads the box like a group heading in the Compare table; "Also" is a plain label. */
 .minimal .pr-addons-h {
   margin: 0;
-  color: var(--quiet);
-  font-size: 11px;
+  color: var(--text);
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.minimal .pr-addons-more .pr-addons-h {
+  font-family: inherit;
+  font-size: 14.5px;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 .minimal .pr-addons-note {
   margin: 0;
@@ -8305,18 +8338,21 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   .pr-grid,
   .pr-ent { grid-template-columns: 1fr; }
   .pr-addon { grid-template-columns: 150px minmax(0, 1fr) auto; gap: 2px 20px; }
-  .minimal .pr-head .pr-switches { justify-self: start; margin-top: 6px; }
   .pr-cmp-c { width: 108px; }
   .pr-cmp-cap { grid-template-columns: 150px minmax(0, 1fr); gap: 2px 20px; padding-right: 20px; }
 }
 @media (max-width: 640px) {
   .pr-plan { padding: 22px 18px 18px; }
   .pr-ent { padding: 26px 20px; gap: 28px; }
-  .minimal .pr-head .pr-switches { justify-self: stretch; }
+  /* The title on its line, then each control across the full width. */
+  .minimal main.page > #plans { padding-top: 32px; }
+  .pr-bar { gap: 16px; margin-bottom: 22px; }
+  .pr-controls { width: 100%; }
   .minimal .pr-cta,
   .minimal .pr-ent-btn { align-self: stretch; width: 100%; max-width: none; }
   .pr-seg { flex: 1 1 auto; }
-  .pr-seg button { flex: 1 1 auto; justify-content: center; padding: 0 10px; }
+  .pr-seg button,
+  .pr-seg a { flex: 1 1 auto; padding: 0 10px; }
   .pr-addons { padding: 16px 18px 2px; }
   /* Name and price on one line, what it is underneath. */
   .pr-addon { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; }
@@ -8326,12 +8362,13 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
   /* The table keeps its three columns: the name with what it is underneath, and two narrow
      plan columns. An add-on's price sits under its tag. */
   .pr-cmp { margin-top: 48px; }
-  .pr-cmp-c { width: 56px; }
+  .pr-cmp-c { width: 66px; }
   .pr-cmp-cap { grid-template-columns: minmax(0, 1fr); padding-right: 12px; }
   .pr-cmp-desc { font-size: 13.5px; line-height: 20px; }
   .pr-cmp-table .pr-cmp-addon { text-align: center; }
   .pr-cmp-table .pr-cmp-group th { padding-top: 26px; font-size: 16px; }
-  .pr-cmp-table .pr-cmp-group .pr-cmp-plan { font-size: 10px; letter-spacing: 0.06em; line-height: 13px; }
+  /* A plan's name breaks onto two lines in its narrow column, at full size. */
+  .pr-cmp-table .pr-cmp-group .pr-cmp-plan { line-height: 18px; }
   .pr-cmp-price { display: block; min-width: 0; white-space: normal; }
   .pr-cmp-price .pr-per { display: block; font-size: 11.5px; line-height: 15px; }
   .pr-cmp + .pr-addons { margin-top: 36px; }

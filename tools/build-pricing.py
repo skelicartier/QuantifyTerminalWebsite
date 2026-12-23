@@ -1,18 +1,28 @@
 #!/usr/bin/env python3
-"""Write every price on /pricing from tools/pricing.json.
+"""Write every price on the pricing pages from tools/pricing.json.
 
-The prices live in one file so the page, its search snippet, its structured data and the
-Monthly/Yearly (and, once more than one currency is on sale, currency) switches can never disagree. Run from the site root:
+There is one pricing page per region (`regions` in the data file), each in its own currency
+only: /pricing in US dollars for everyone outside India, and /in/pricing in Indian rupees plus
+GST for India. pricing.html is the page edited by hand; in/pricing.html is written whole from
+it, so there are never two copies to keep in step. The prices live in one file so the pages,
+their search snippets, their structured data and the Monthly/Yearly switch can never disagree.
+Run from the site root:
 
-    python3 tools/build-pricing.py           # rewrite the generated parts of pricing.html
-    python3 tools/build-pricing.py --check   # exit 1 if pricing.html is out of date
+    python3 tools/build-pricing.py           # rewrite pricing.html's generated parts, write in/pricing.html
+    python3 tools/build-pricing.py --check   # exit 1 if either page is out of date
 
-What it owns in pricing.html, each between <!-- pricing:NAME --> and <!-- /pricing:NAME -->:
+What it owns in pricing.html, each between <!-- pricing:NAME --> and <!-- /pricing:NAME -->,
+written once per region:
 
-- head:       meta description, Open Graph and Twitter descriptions, Product/Offer JSON-LD;
+- head:       title, meta description, canonical, hreflang alternates (every region, and
+              x-default), Open Graph and Twitter title, description and URL, Product/Offer
+              JSON-LD with offers in the region's currency only, and the breadcrumb;
 - faq-ld:     the FAQ's structured data;
 - topbar:     the line above the header;
-- plans:      the two plan cards, rendered as Monthly in the default currency, so the page
+- regions:    the region chooser beside the Monthly/Yearly switch: a link to each region's
+              page, the current one marked. The global link carries ?region=global, which
+              stops vercel.json sending a visitor in India back to /in/pricing;
+- plans:      the two plan cards, rendered as Monthly in the region's currency, so the page
               reads correctly with scripts off and to a crawler. A card says what the plan
               gives you, a line each ("Label: what it is"), never a bare list of tab names;
 - compare:    the Compare plans table: every tab once, in headed groups, with one line on
@@ -23,11 +33,20 @@ What it owns in pricing.html, each between <!-- pricing:NAME --> and <!-- /prici
 - enterprise: the Enterprise box;
 - founding:   the Founding Member band, empty unless purchases are open and founding_member_live;
 - faq:        the FAQ list;
-- data:       the figures the page's own script switches between (plans by interval and
-              currency, add-ons by currency).
+- data:       the figures the page's own script switches between (each plan by interval).
 
-Every <a data-signup="KEY"> on the page also gets its default sign-up URL here; the
-page script rewrites it when the visitor changes interval or currency.
+Every <a data-signup="KEY"> on the page also gets its default sign-up URL here, in the
+region's currency; the page script rewrites it when the visitor changes interval.
+
+The other region's page is the same page with its own blocks, its own <html lang>, the header
+and menu's Pricing link pointing at its own address, and the footer tools/build-footer.py
+writes for it.
+
+Each page is read back before it is written or passed (check_page): every price, tax note,
+offer and sign-up link in the region's currency only, its own canonical, every region's page
+as an hreflang alternate, and its own entry marked in the region chooser. vercel.json must
+send a visitor from a region's `country` at /pricing to that region's page unless the address
+carries ?region= (check_redirects).
 
 While `purchases_open` is false (payments switched off), every button says what happens
 now (create an account), every billing line says purchases open soon, and the offers are
@@ -42,6 +61,7 @@ The backend catalogue the console sells from is compared with this file by
 tools/check-catalogue.py.
 """
 import html
+import importlib.util
 import json
 import os
 import re
@@ -52,10 +72,11 @@ PAGE = "pricing.html"
 DATA = os.path.join("tools", "pricing.json")
 SITE = "https://www.quantifyterminal.com"
 OG_IMAGE = SITE + "/Public/qt_images/optimized/image_30.jpg?v=2"
+FOOTER = re.compile(r'<footer class="site-footer">.*?</footer>', re.S)
 
 
 def load_catalogue():
-    """The catalogue the page is written from.
+    """The catalogue the pages are written from.
 
     Today this is tools/pricing.json. When the console publishes
     GET https://<account api>/api/v1/public/pricing, this is the one function to change:
@@ -121,8 +142,29 @@ def purchasable(cat):
     return [c for c, v in cat["currencies"].items() if v.get("purchasable", True)]
 
 
-def signup(cat, key, interval="month", currency=None):
-    q = urlencode({"plan": key, "interval": interval, "currency": currency or cat["currency_default"]})
+# --- regions --------------------------------------------------------------------------
+
+def default_region(cat):
+    """The page for everyone else: /pricing, and the hreflang x-default."""
+    return next(r for r in cat["regions"] if r.get("x_default"))
+
+
+def page_url(region):
+    return SITE + region["path"]
+
+
+def slug(region):
+    return region["file"][: -len(".html")]
+
+
+def answer(faq, region):
+    """An FAQ answer: one string for every page, or {region key: string}."""
+    a = faq["a"]
+    return a[region["key"]] if isinstance(a, dict) else a
+
+
+def signup(cat, key, region, interval="month"):
+    q = urlencode({"plan": key, "interval": interval, "currency": region["currency"]})
     return f"{cat['signup_url']}?{q}"
 
 
@@ -161,73 +203,102 @@ def addon_price(cat, item):
     return cat["addons"]["catalogue"][item["key"]]["price"]
 
 
+def ld_script(data):
+    ld = json.dumps(data, indent=2, ensure_ascii=False)
+    ld = "\n".join("  " + line for line in ld.splitlines())
+    return '  <script type="application/ld+json">\n' + ld + "\n  </script>"
+
+
 # --- blocks ---------------------------------------------------------------------------
 
-def block_head(cat):
+def block_head(cat, region):
+    cur = region["currency"]
+    tax = cat["currencies"][cur]["tax_note"]
     t, p = cat["plans"][0], cat["plans"][1]
 
-    def both(plan):
-        line = f"{money(cat, 'INR', plan['price']['INR'])} a month + GST"
-        if "USD" in purchasable(cat):
-            line += f" ({money(cat, 'USD', plan['price']['USD'])})"
-        return line
+    def a_month(plan):
+        return f"{money(cat, cur, plan['price'][cur])} a month" + (f" {tax}" if tax else "")
 
     trial = f", with a {p['trial_days']}-day free trial" if p.get("trial_days") else ""
-    desc = (f"{t['name']} {both(t)}. {p['name']} {both(p)}{trial}. "
+    desc = (f"{t['name']} {a_month(t)}. {p['name']} {a_month(p)}{trial}. "
             f"Yearly plans: {cat['yearly_label']}. Enterprise pricing for teams of five or more.")
     d = html.escape(desc, quote=True)
+    title = html.escape(region["title"], quote=True)
+    url = page_url(region)
 
     graph = []
     for plan in cat["plans"]:
         offers = []
-        for cur, by in amounts(cat, plan).items():
-            if cur not in purchasable(cat):
-                continue  # not sold in this currency yet: no offer in it
-            for interval, price in by.items():
-                spec = {
-                    "@type": "UnitPriceSpecification",
-                    "price": price,
-                    "priceCurrency": cur,
-                    "billingDuration": "P1M" if interval == "month" else "P1Y",
-                    "unitText": interval.upper(),
-                }
-                if cat["currencies"][cur]["gst_rate"]:
-                    spec["valueAddedTaxIncluded"] = False
-                offers.append({
-                    "@type": "Offer",
-                    "name": f"{plan['name']}, {'monthly' if interval == 'month' else 'yearly'}, {cur}",
-                    "price": price,
-                    "priceCurrency": cur,
-                    # Nothing can be bought while payments are off: PreOrder, never InStock.
-                    "availability": "https://schema.org/" + ("InStock" if is_open(cat) and not plan.get("coming_soon") else "PreOrder"),
-                    "url": f"{SITE}/pricing#{plan['key']}",
-                    "priceSpecification": spec,
-                })
+        for interval, price in amounts(cat, plan)[cur].items():
+            spec = {
+                "@type": "UnitPriceSpecification",
+                "price": price,
+                "priceCurrency": cur,
+                "billingDuration": "P1M" if interval == "month" else "P1Y",
+                "unitText": interval.upper(),
+            }
+            if cat["currencies"][cur]["gst_rate"]:
+                spec["valueAddedTaxIncluded"] = False
+            offers.append({
+                "@type": "Offer",
+                "name": f"{plan['name']}, {'monthly' if interval == 'month' else 'yearly'}, {cur}",
+                "price": price,
+                "priceCurrency": cur,
+                # Nothing can be bought while payments are off: PreOrder, never InStock.
+                "availability": "https://schema.org/" + ("InStock" if is_open(cat) and not plan.get("coming_soon") else "PreOrder"),
+                "url": f"{url}#{plan['key']}",
+                "priceSpecification": spec,
+            })
         graph.append({
             "@type": "Product",
-            "@id": f"{SITE}/pricing#{plan['key']}",
+            "@id": f"{url}#{plan['key']}",
             "name": f"Quantify {plan['name']}",
             "description": plan["tagline"],
             "image": OG_IMAGE,
             "brand": {"@type": "Brand", "name": "Quantify Terminal"},
             "category": "Financial research software",
-            "url": f"{SITE}/pricing#{plan['key']}",
+            "url": f"{url}#{plan['key']}",
             "offers": offers,
         })
-    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
-    ld = "\n".join("  " + line for line in ld.splitlines())
+    crumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": region["breadcrumb"], "item": url},
+        ],
+    }
+    alternates = [(r["hreflang"], page_url(r)) for r in cat["regions"]]
+    alternates.append(("x-default", page_url(default_region(cat))))
     return "\n".join([
+        f"  <title>{title}</title>",
         f'  <meta name="description" content="{d}">',
+        f'  <link rel="canonical" href="{url}">',
+        *(f'  <link rel="alternate" hreflang="{lang}" href="{href}">' for lang, href in alternates),
+        f'  <meta property="og:title" content="{title}">',
         f'  <meta property="og:description" content="{d}">',
+        f'  <meta property="og:url" content="{url}">',
+        f'  <meta name="twitter:title" content="{title}">',
         f'  <meta name="twitter:description" content="{d}">',
-        '  <script type="application/ld+json">',
-        ld,
-        '  </script>',
+        ld_script({"@context": "https://schema.org", "@graph": graph}),
+        ld_script(crumbs),
     ])
 
 
-def card(cat, plan):
-    cur = cat["currency_default"]
+def block_regions(cat, region):
+    """The region chooser: one link per region, the page's own marked as current. Each link
+    keeps its address in data-region so the page script can carry the chosen interval."""
+    links = []
+    for r in cat["regions"]:
+        href = html.escape(r["link"])
+        current = ' aria-current="page"' if r["key"] == region["key"] else ""
+        links.append(f'              <a href="{href}" data-region="{href}"{current}>{html.escape(r["label"])}</a>')
+    return ('            <nav class="pr-seg pr-region" aria-label="Region and currency">\n'
+            + "\n".join(links) + "\n            </nav>")
+
+
+def card(cat, plan, region):
+    cur = region["currency"]
     key = plan["key"]
     price = amounts(cat, plan)[cur]["month"]
     cls = "pr-plan pr-plan-featured" if plan.get("featured") else "pr-plan"
@@ -239,7 +310,7 @@ def card(cat, plan):
     if plan.get("coming_soon"):
         button = f'<span class="{btn} pr-cta-soon" aria-disabled="true">Coming soon</span>'
     else:
-        button = f'<a class="{btn}" data-signup="{key}" href="{html.escape(signup(cat, key))}">{html.escape(cta(cat, plan))}</a>'
+        button = f'<a class="{btn}" data-signup="{key}" href="{html.escape(signup(cat, key, region))}">{html.escape(cta(cat, plan))}</a>'
     return f"""        <article class="{cls}" id="{key}" data-plan="{key}" aria-labelledby="plan-{key}">
           <div class="pr-plan-top">
             <h3 class="pr-plan-name" id="plan-{key}">{html.escape(plan["name"])}</h3>{badge}
@@ -254,8 +325,8 @@ def card(cat, plan):
         </article>"""
 
 
-def block_plans(cat):
-    cards = "\n".join(card(cat, p) for p in cat["plans"])
+def block_plans(cat, region):
+    cards = "\n".join(card(cat, p, region) for p in cat["plans"])
     return "\n".join("  " + line if line else line for line in cards.splitlines())
 
 
@@ -263,11 +334,11 @@ TICK = ('<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focu
         '<path d="M3 8.6l3.3 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>')
 
 
-def block_compare(cat):
+def block_compare(cat, region):
     """Every tab in a row, by group: a tick under each plan that opens it, the allowances as
     figures, and the tabs sold as add-ons with their monthly price."""
     c = cat["compare"]
-    cur = cat["currency_default"]
+    cur = region["currency"]
     plans = cat["plans"]
     per = html.escape(per_label(cat, cur, "month"))
     yes = f'<span class="pr-cmp-yes">{TICK}</span><span class="pr-sr">{html.escape(c["included"])}</span>'
@@ -288,8 +359,7 @@ def block_compare(cat):
             if row.get("addon"):
                 key = row["addon"]
                 price = money(cat, cur, cat["addons"]["catalogue"][key]["price"][cur])
-                # The same price under every plan: the add-on is bought on either, for this much a
-                # month. Each cell names the add-on, so the currency switch moves every price.
+                # The same price under every plan: the add-on is bought on either, for this much a month.
                 cell = (f'<td class="pr-cmp-addon" data-addon="{html.escape(key)}"><span class="pr-cmp-price">'
                         f'<span class="pr-addon-amount" data-amount>{price}</span> '
                         f'<span class="pr-per" data-per>{per}</span></span></td>')
@@ -311,10 +381,10 @@ def block_compare(cat):
               </tr>""")
     rows = "\n".join(out)
     cols = '<col class="pr-cmp-c">' * len(plans)
+    note = f'\n            <p class="pr-cmp-note">{html.escape(c["note"])}</p>' if c.get("note") else ""
     return f"""        <div class="pr-cmp" id="compare">
           <div class="pr-cmp-top">
-            <h3 class="pr-cmp-h" id="compare-h">{html.escape(c["heading"])}</h3>
-            <p class="pr-cmp-note">{html.escape(c["note"])}</p>
+            <h3 class="pr-cmp-h" id="compare-h">{html.escape(c["heading"])}</h3>{note}
           </div>
           <table class="pr-cmp-table" aria-labelledby="compare-h">
             <colgroup><col>{cols}</colgroup>
@@ -325,9 +395,9 @@ def block_compare(cat):
         </div>"""
 
 
-def block_addons(cat):
+def block_addons(cat, region):
     a = cat["addons"]
-    cur = cat["currency_default"]
+    cur = region["currency"]
     per = html.escape(per_label(cat, cur, "month"))
     rows = "\n".join(
         f"""            <li class="pr-addon" data-addon="{html.escape(i["key"])}">
@@ -365,7 +435,7 @@ def block_addons(cat):
         </div>"""
 
 
-def block_topbar(cat):
+def block_topbar(cat, region):
     # The plan the banner sells: the first one on sale (Terminal while Pro is Coming soon).
     on_sale = [p for p in cat["plans"] if not p.get("coming_soon")]
     pro = on_sale[-1] if on_sale else cat["plans"][1]
@@ -379,12 +449,12 @@ def block_topbar(cat):
     else:
         line += f" {cat['closed_note']}"
         link = f"{cat['cta_closed']}."
-    href = html.escape(signup(cat, pro["key"]))
+    href = html.escape(signup(cat, pro["key"], region))
     return (f'      <p class="topbar-in">{html.escape(line)} &ndash;\n'
             f'        <a class="topbar-link" data-signup="{pro["key"]}" href="{href}">{html.escape(link)}</a></p>')
 
 
-def block_enterprise(cat):
+def block_enterprise(cat, region):
     e = cat["enterprise"]
     price, _, pilot = e["note"].partition(". ")
     mail = html.escape(e["contact_email"])
@@ -405,7 +475,7 @@ def block_enterprise(cat):
         </div>"""
 
 
-def block_founding(cat):
+def block_founding(cat, region):
     if not (is_open(cat) and cat.get("founding_member_live")):
         return "    <!-- The Founding Member offer shows only while purchases_open and founding_member_live are true (tools/pricing.json). -->"
     head, _, rest = cat["founding_member"].partition(": ")
@@ -417,42 +487,37 @@ def block_founding(cat):
     </section>"""
 
 
-def block_faq(cat):
+def block_faq(cat, region):
     return "\n".join(
-        f"          <li><strong>{html.escape(f['q'], quote=False)}</strong><span>{html.escape(f['a'], quote=False)}</span></li>"
+        f"          <li><strong>{html.escape(f['q'], quote=False)}</strong><span>{html.escape(answer(f, region), quote=False)}</span></li>"
         for f in cat["faq"]
     )
 
 
-def block_faq_ld(cat):
+def block_faq_ld(cat, region):
     entities = [
-        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": answer(f, region)}}
         for f in cat["faq"]
     ]
-    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities},
-                    indent=2, ensure_ascii=False)
-    ld = "\n".join("  " + line for line in ld.splitlines())
-    return "  <script type=\"application/ld+json\">\n" + ld + "\n  </script>"
+    return ld_script({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities})
 
 
-def block_data(cat):
+def block_data(cat, region):
+    cur = region["currency"]
     data = {
         "signup": cat["signup_url"],
-        # Only the currencies on sale: the page offers no switch to, and no button in, any other.
-        "currencies": purchasable(cat),
-        "default": cat["currency_default"],
-        "symbols": {c: v["symbol"] for c, v in cat["currencies"].items()},
-        "per": {c: {i: per_label(cat, c, i) for i in ("month", "year")} for c in cat["currencies"]},
+        # The page's one currency: every sign-up link from it carries this.
+        "currency": cur,
+        "per": {i: per_label(cat, cur, i) for i in ("month", "year")},
+        # Each price as the page writes it, so the script formats nothing itself. Add-ons are
+        # priced by the month only, so the interval switch leaves them as written.
         "plans": {
             p["key"]: {
-                "amounts": amounts(cat, p),
+                "price": {i: money(cat, cur, n) for i, n in amounts(cat, p)[cur].items()},
                 "billing": {i: billing(cat, p, i) for i in ("month", "year")},
             }
             for p in cat["plans"]
         },
-        # Add-ons are priced by the month only; the currency switch moves them, the interval does not.
-        # The page shows a price wherever data-addon names one: the add-ons list and the Compare table.
-        "addons": {i["key"]: addon_price(cat, i) for i in cat["addons"]["items"]},
     }
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     return f'  <script type="application/json" id="qt-pricing">{body}</script>'
@@ -462,6 +527,7 @@ BLOCKS = {
     "head": block_head,
     "faq-ld": block_faq_ld,
     "topbar": block_topbar,
+    "regions": block_regions,
     "plans": block_plans,
     "compare": block_compare,
     "addons": block_addons,
@@ -472,12 +538,12 @@ BLOCKS = {
 }
 
 
-def render(text, cat):
+def render(text, cat, region):
     for name, fn in BLOCKS.items():
         pat = re.compile(rf"(<!-- pricing:{name} [^>]*-->)\n.*?\n?([ \t]*<!-- /pricing:{name} -->)", re.S)
         if not pat.search(text):
             sys.exit(f"{PAGE}: no <!-- pricing:{name} --> block")
-        text = pat.sub(lambda m: m.group(1) + "\n" + fn(cat) + "\n" + m.group(2), text, count=1)
+        text = pat.sub(lambda m: m.group(1) + "\n" + fn(cat, region) + "\n" + m.group(2), text, count=1)
 
     keys = {p["key"] for p in cat["plans"]}
 
@@ -485,9 +551,100 @@ def render(text, cat):
         key = m.group(2)
         if key not in keys:
             sys.exit(f"{PAGE}: data-signup=\"{key}\" is not a plan in {DATA}")
-        return f'{m.group(1)}href="{html.escape(signup(cat, key))}"'
+        return f'{m.group(1)}href="{html.escape(signup(cat, key, region))}"'
 
     return re.sub(r'(<a [^>]*data-signup="([^"]+)" )href="[^"]*"', fix, text)
+
+
+def site_footer(page_slug, consent):
+    """The footer tools/build-footer.py writes for a page, so the two tools agree on it."""
+    sys.dont_write_bytecode = True  # leave no tools/__pycache__ behind in the repository
+    spec = importlib.util.spec_from_file_location("build_footer", os.path.join("tools", "build-footer.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.footer(page_slug, consent)
+
+
+def once(text, old, new, what):
+    if text.count(old) != 1:
+        sys.exit(f"{PAGE}: expected {what} once ({old!r}), found it {text.count(old)} times")
+    return text.replace(old, new)
+
+
+def page_for(source, cat, region):
+    """A region's whole page: pricing.html with the region's blocks, and for any region but
+    the default, its own language, Pricing links and footer."""
+    text = render(source, cat, region)
+    home = default_region(cat)
+    if region["key"] == home["key"]:
+        return text
+    text = once(text, f'<html lang="{home["lang"]}">', f'<html lang="{region["lang"]}">', "the page's language")
+    # The header and the menu keep a visitor in the region: their Pricing link is this page.
+    # (The global chooser link is /pricing?region=global, so it is not this exact address.)
+    text = text.replace(f'href="{home["path"]}"', f'href="{region["path"]}"')
+    consent = '<script src="/consent.js"' in text
+    if len(FOOTER.findall(text)) != 1:
+        sys.exit(f"{PAGE}: expected one site footer")
+    return FOOTER.sub(lambda _: site_footer(slug(region), consent), text, count=1)
+
+
+def check_page(text, cat, region):
+    """Read a written page back: what a region's page must never get wrong. Its prices, the
+    tax note after them, its offers and its sign-up links are all in its own currency; its
+    canonical is its own address; it names every region's page as an alternate."""
+    cur = region["currency"]
+    sym = cat["currencies"][cur]["symbol"]
+    tax = cat["currencies"][cur]["tax_note"]
+    problems = []
+    shown = re.findall(r"data-amount>([^<]*)<", text)
+    if not shown or any(not a.startswith(sym) for a in shown):
+        problems.append(f"a price not in {cur}: {sorted(set(a for a in shown if not a.startswith(sym))) or 'none shown'}")
+    pers = [html.unescape(p) for p in re.findall(r"data-per>([^<]*)<", text)]
+    if tax and any(tax not in p for p in pers):
+        problems.append(f"a price without {tax!r} after it")
+    if not tax and any("GST" in p for p in pers):
+        problems.append("a price with GST after it")
+    offered = set(re.findall(r'"priceCurrency": "([A-Z]{3})"', text))
+    if offered != {cur}:
+        problems.append(f"structured-data offers in {sorted(offered)}, not only {cur}")
+    linked = set(re.findall(r"[?&](?:amp;)?currency=([A-Z]{3})", text))
+    data = json.loads(re.search(r'<script type="application/json" id="qt-pricing">(.*?)</script>', text).group(1))
+    if linked != {cur} or data["currency"] != cur:
+        problems.append(f"sign-up links in {sorted(linked | {data['currency']})}, not only {cur}")
+    canonical = re.findall(r'<link rel="canonical" href="([^"]+)">', text)
+    if canonical != [page_url(region)]:
+        problems.append(f"canonical {canonical}, not {page_url(region)}")
+    alternates = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', text)
+    expected = [(r["hreflang"], page_url(r)) for r in cat["regions"]] + [("x-default", page_url(default_region(cat)))]
+    if alternates != expected:
+        problems.append(f"hreflang alternates {alternates}, not {expected}")
+    if f'<html lang="{region["lang"]}">' not in text:
+        problems.append(f'no <html lang="{region["lang"]}">')
+    current = re.findall(r'<a href="([^"]+)" data-region="[^"]*" aria-current="page">', text)
+    if current != [html.escape(region["link"])]:
+        problems.append(f"the region chooser marks {current} as current, not {region['link']}")
+    if problems:
+        sys.exit(f"{region['file']}: " + "; ".join(problems))
+
+
+def check_redirects(cat):
+    """vercel.json sends a visitor from each region's country to its page, unless the address
+    carries ?region= (the global chooser link), and never permanently: the same address
+    answers differently by country."""
+    home = default_region(cat)
+    if "region=" not in home["link"]:
+        sys.exit(f"{DATA}: the global chooser link must carry ?region= or an Indian visitor cannot stay on it")
+    rules = json.load(open("vercel.json", encoding="utf-8")).get("redirects", [])
+    for r in cat["regions"]:
+        if not r.get("country"):
+            continue
+        want = {"type": "header", "key": "x-vercel-ip-country", "value": r["country"]}
+        found = [x for x in rules if x.get("source") == home["path"] and x.get("destination") == r["path"]
+                 and want in (x.get("has") or []) and {"type": "query", "key": "region"} in (x.get("missing") or [])
+                 and x.get("permanent") is False]
+        if len(found) != 1:
+            sys.exit(f"vercel.json: needs one temporary redirect from {home['path']} to {r['path']} when "
+                     f"x-vercel-ip-country is {r['country']} and the query has no region")
 
 
 def check_data(cat):
@@ -557,8 +714,28 @@ def check_data(cat):
         for cur in cat["currencies"]:
             if not isinstance(known[key]["price"].get(cur), int):
                 sys.exit(f"{DATA}: add-on {key} has no whole-number {cur} price")
-    if cat["currency_default"] not in purchasable(cat):
-        sys.exit(f"{DATA}: currency_default {cat['currency_default']} is not purchasable")
+    # The regions: one page each, in a currency on sale, exactly one of them the default (the
+    # page edited by hand, at /pricing), and every FAQ answer written for every region.
+    regions = cat.get("regions") or []
+    fields = ("key", "path", "file", "currency", "lang", "hreflang", "label", "link", "title", "breadcrumb")
+    for r in regions:
+        missing = [f for f in fields if not r.get(f)]
+        if missing:
+            sys.exit(f"{DATA}: region {r.get('key')!r} needs {missing}")
+        if r["currency"] not in purchasable(cat):
+            sys.exit(f"{DATA}: region {r['key']} sells in {r['currency']}, which is not purchasable")
+        if r["file"] != r["path"].lstrip("/") + ".html":
+            sys.exit(f"{DATA}: region {r['key']}'s file {r['file']} is not the page at {r['path']} (cleanUrls)")
+    for field in ("key", "path", "file", "hreflang", "link"):
+        values = [r.get(field) for r in regions]
+        if len(set(values)) != len(values):
+            sys.exit(f"{DATA}: two regions share a {field}: {values}")
+    defaults = [r for r in regions if r.get("x_default")]
+    if len(defaults) != 1 or defaults[0]["file"] != PAGE:
+        sys.exit(f"{DATA}: exactly one region must be x_default, and its file must be {PAGE}")
+    for f in cat["faq"]:
+        if isinstance(f["a"], dict) and set(f["a"]) != {r["key"] for r in regions}:
+            sys.exit(f"{DATA}: the answer to {f['q']!r} must be written for every region, and only those")
     if not is_open(cat) and not (cat.get("cta_closed") and cat.get("closed_note")):
         sys.exit(f"{DATA}: purchases are closed, so cta_closed and closed_note are needed")
 
@@ -567,23 +744,33 @@ def main():
     check_only = "--check" in sys.argv[1:]
     cat = load_catalogue()
     check_data(cat)
-    text = open(PAGE, encoding="utf-8").read()
-    new = render(text, cat)
+    source = open(PAGE, encoding="utf-8").read()
+    home = default_region(cat)
+    if f'<html lang="{home["lang"]}">' not in source:
+        sys.exit(f'{PAGE}: its <html lang> is not the default region\'s "{home["lang"]}"')
     unconfirmed = [f"{p['name']} {p['deep_research_runs']['value']}" for p in cat["plans"]
                    if not p["deep_research_runs"].get("confirmed")]
     if unconfirmed:
         print("note: Deep Research runs not yet confirmed by the founder: " + ", ".join(unconfirmed))
-    if check_only:
-        if new != text:
-            print(f"{PAGE} is out of date with {DATA}: run python3 tools/build-pricing.py")
-            sys.exit(1)
-        print(f"{PAGE} matches {DATA}")
-        return
-    if new != text:
-        open(PAGE, "w", encoding="utf-8").write(new)
-        print(f"{PAGE} written from {DATA}")
-    else:
-        print(f"{PAGE} already matches {DATA}")
+    check_redirects(cat)
+    stale = []
+    for region in cat["regions"]:
+        path = region["file"]
+        new = page_for(source, cat, region)
+        check_page(new, cat, region)
+        old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+        if new == old:
+            print(f"{path} {'matches' if check_only else 'already matches'} {DATA}")
+        elif check_only:
+            stale.append(path)
+            print(f"{path} is out of date with {DATA}: run python3 tools/build-pricing.py")
+        else:
+            if os.path.dirname(path):
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+            open(path, "w", encoding="utf-8").write(new)
+            print(f"{path} written from {DATA}")
+    if stale:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

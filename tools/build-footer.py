@@ -7,8 +7,11 @@ the moment one of them is edited. Run from the site root:
     python3 tools/build-footer.py           # rewrite every footer
     python3 tools/build-footer.py --check   # exit 1 if a footer has drifted
 
-Covers the root pages and blog/. A page opts out by having no <footer class="site-footer"> at all (a
-single-screen holding page, is one).
+Covers the root pages, blog/ and the regional pages (in/). A page opts out by having no
+<footer class="site-footer"> at all (a single-screen holding page, is one).
+
+A regional page's footer keeps the visitor in their region: where the region has its own page
+(REGIONAL), the link goes there. /in/pricing's footer links Pricing to /in/pricing.
 """
 import html
 import os
@@ -45,6 +48,9 @@ COLUMNS = [
     ]),
 ]
 
+#: Folders of regional pages, and the pages each region has its own copy of.
+REGIONAL = {"in": {"/pricing": "/in/pricing"}}
+
 TAGLINE = "Desktop research terminal for funds and investment teams."
 COPYRIGHT = "&copy; 2026 Quantify Terminal &middot; Narwana, Haryana, India"
 #: The About page names the company in full.
@@ -64,12 +70,14 @@ def footer(slug, consent=True):
     """consent: whether the page loads consent.js; a page that never loads analytics has
     nothing to answer a Cookie settings link, so it gets none."""
     here = "/" if slug == "index" else "/" + slug
+    own = REGIONAL.get(slug.split("/", 1)[0], {}) if "/" in slug else {}
     cols = []
     for heading, links in COLUMNS:
         items = []
         for label, href in links:
             if href == "#cookie-settings" and not consent:
                 continue
+            href = own.get(href, href)
             current = ' aria-current="page"' if href == here else ""
             extra = " data-cookie-settings" if href == "#cookie-settings" else ""
             items.append(f'            <li><a href="{href}"{current}{extra}>{html.escape(label)}</a></li>')
@@ -107,7 +115,9 @@ def main():
     pattern = re.compile(r'<footer class="site-footer">.*?</footer>', re.S)
     changed = 0
     pages = sorted(n for n in os.listdir(".") if n.endswith(".html"))
-    pages += sorted(os.path.join("blog", n) for n in os.listdir("blog") if n.endswith(".html"))
+    for folder in ["blog", *REGIONAL]:
+        if os.path.isdir(folder):
+            pages += sorted(os.path.join(folder, n) for n in os.listdir(folder) if n.endswith(".html"))
     for name in pages:
         text = open(name, encoding="utf-8").read()
         if not pattern.search(text):

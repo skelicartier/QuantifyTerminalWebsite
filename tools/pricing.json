@@ -1,7 +1,35 @@
 {
-  "_about": "Every price and every plan, add-on and Enterprise line on /pricing comes from this file and nowhere else. Edit it, then run `python3 tools/build-pricing.py` from the site root, which rewrites the generated parts of pricing.html (meta description, Product/Offer JSON-LD, the FAQ JSON-LD, the two plan cards, the Compare plans table, the add-ons list, Enterprise, the Founding Member band and the figures the Monthly/Yearly and INR/USD switches use). `python3 tools/build-pricing.py --check` fails when pricing.html no longer matches this file. `python3 tools/check-catalogue.py --backend <account_function dir>` (or `--url <public pricing URL>`) fails when this file and the backend catalogue the console sells from say different things.",
+  "_about": "Every price and every plan, add-on and Enterprise line on the pricing pages comes from this file and nowhere else. There is one pricing page per region, each in its own currency only: /pricing in US dollars for buyers outside India (pricing.html, the page edited by hand) and /in/pricing in Indian rupees plus GST for India (in/pricing.html, written whole from pricing.html; never edit it by hand). Edit this file, then run `python3 tools/build-pricing.py` from the site root, which rewrites the generated parts of pricing.html (title, meta description, canonical and hreflang links, Product/Offer and breadcrumb JSON-LD, the FAQ JSON-LD, the region chooser, the two plan cards, the Compare plans table, the add-ons list, Enterprise, the Founding Member band and the figures the Monthly/Yearly switch uses) and writes in/pricing.html. `python3 tools/build-pricing.py --check` fails when either page no longer matches this file. `python3 tools/check-catalogue.py --backend <account_function dir>` (or `--url <public pricing URL>`) fails when this file and the backend catalogue the console sells from say different things.",
   "_console_api": "The console will publish the catalogue at GET https://<account api>/api/v1/public/pricing. When it does, a build can read it instead of this file: fetch that URL in tools/build-pricing.py (load_catalogue), map its plans to the shape below (key, name, price.INR, price.USD, deep_research_runs) and write the page exactly as now, so the site still ships static HTML with the prices in it. Nothing fetches it today, at build time or in the browser; this file is the source until that is wired up and checked.",
-  "currency_default": "INR",
+  "regions": [
+    {
+      "key": "global",
+      "path": "/pricing",
+      "file": "pricing.html",
+      "currency": "USD",
+      "lang": "en",
+      "hreflang": "en",
+      "x_default": true,
+      "label": "Global · US$",
+      "link": "/pricing?region=global",
+      "title": "Pricing: Terminal and Terminal Pro | Quantify Terminal",
+      "breadcrumb": "Pricing"
+    },
+    {
+      "key": "in",
+      "path": "/in/pricing",
+      "file": "in/pricing.html",
+      "currency": "INR",
+      "country": "IN",
+      "lang": "en-IN",
+      "hreflang": "en-IN",
+      "label": "India · ₹",
+      "link": "/in/pricing",
+      "title": "Pricing in India: Terminal and Terminal Pro | Quantify Terminal",
+      "breadcrumb": "Pricing in India"
+    }
+  ],
+  "_regions": "One pricing page per region (the founder, 23 Dec 2026: dollars by default, India on /in/). Each page shows only its own currency: its cards, Compare table, add-ons, meta description, Product offers and sign-up links. `x_default` marks the page for everyone else, which is also the hreflang x-default. `link` is the region chooser's address: the global one carries ?region=global because vercel.json sends a visitor in India who opens /pricing to /in/pricing unless that query is present, so choosing dollars sticks with no cookie. A region's currency must be purchasable. An FAQ answer given as {region key: text} is written per page; a plain string is the same on every page. `country` is the visitor country (Vercel's x-vercel-ip-country) that vercel.json sends from /pricing to the region's page; tools/build-pricing.py fails when that redirect is missing.",
   "currencies": {
     "INR": {
       "symbol": "₹",
@@ -16,7 +44,7 @@
       "purchasable": true
     }
   },
-  "_purchasable": "A currency with purchasable false is not sold yet: the page offers no switch to it, no button links to it and the structured data has no offer in it. The default currency must be purchasable. US dollars went on sale on 23 Dec 2026, when Razorpay enabled international cards for the account.",
+  "_purchasable": "A currency with purchasable false is not sold yet: no region may use it, no button links to it and the structured data has no offer in it. US dollars went on sale on 23 Dec 2026, when Razorpay enabled international cards for the account.",
   "_prices": "INR prices are before 18% GST; USD prices carry no GST. Terminal exactly as the founder wrote it on 30 Nov 2026; Terminal Pro $499 and ₹41,999 a month from 23 Dec 2026 (the founder: \"change the Terminal Pro plan to 499\"), as the cloud catalogue sells it.",
   "yearly_months_charged": 10,
   "_yearly": "Yearly = 10 x the monthly price, billed upfront, labelled '2 months free'.",
@@ -27,7 +55,7 @@
   },
   "_billing_lines": "The line under each price. Payment at launch is one-time: the customer pays for one month or one year and pays again to renew; nothing is charged automatically, so nothing here may say 'billed monthly', 'renews' or 'cancel anytime'. While purchases are closed the page puts closed_note in front.",
   "signup_url": "https://console.quantifyterminal.com/signup",
-  "_signup": "Buttons link to signup_url?plan=<key>&interval=<month|year>&currency=<INR|USD>. `key` is the website's plan name; `console_plan` is the key the console stores (no data migration of keys).",
+  "_signup": "Buttons link to signup_url?plan=<key>&interval=<month|year>&currency=<the page's currency: USD on /pricing, INR on /in/pricing>. `key` is the website's plan name; `console_plan` is the key the console stores (no data migration of keys).",
   "plans": [
     {
       "key": "terminal",
@@ -108,7 +136,8 @@
   "compare": {
     "_about": "The Compare plans table under the cards: every desktop tab once, in headed groups, with one line on what it does. `tab` is the cloud's tab id and `name` the founder's name for it (the cloud's `tab_names`); `plans` are the plans that open it, by plan key. A row with `addon` is a tab sold as an add-on: its line is that add-on's `desc` and its cell says Add-on with the monthly price. A row with `allowance` shows a figure per plan (portfolios, ai_chat_messages or deep_research_runs; nothing where a plan has none). tools/check-catalogue.py fails when a plan's tabs, a tab's name or an add-on's tab here and in the cloud differ, or when a tab is missing or listed twice.",
     "heading": "Compare plans",
-    "note": "Every tab, by plan.",
+    "note": "",
+    "_note": "A line beside the Compare plans heading; left empty, the page shows none.",
     "included": "Included",
     "not_included": "Not included",
     "addon": "Add-on",
@@ -744,15 +773,24 @@
     },
     {
       "q": "Which currencies can I pay in?",
-      "a": "Customers in India pay in Indian rupees, with 18% GST added at checkout. Customers elsewhere pay in US dollars, with no GST added. Your order summary shows the full amount before you pay."
+      "a": {
+        "global": "Prices on this page are in US dollars, with no GST added. Customers in India pay in Indian rupees, plus 18% GST, and have their own pricing page. Your order summary shows the full amount before you pay.",
+        "in": "Prices on this page are in Indian rupees, and 18% GST is added at checkout. Customers outside India pay in US dollars, with no GST added. Your order summary shows the full amount before you pay."
+      }
     },
     {
       "q": "How can I pay?",
-      "a": "By credit or debit card, and in India also by UPI and net banking. Payments are processed securely, and your card details never reach our servers."
+      "a": {
+        "global": "By credit or debit card. Payments are processed securely, and your card details never reach our servers.",
+        "in": "By credit or debit card, UPI or net banking. Payments are processed securely, and your card details never reach our servers."
+      }
     },
     {
       "q": "Will I receive an invoice?",
-      "a": "Yes. An invoice is emailed to you as soon as you pay. To invoice your company, enter its name and GSTIN at checkout."
+      "a": {
+        "global": "Yes. An invoice is emailed to you as soon as you pay.",
+        "in": "Yes. An invoice is emailed to you as soon as you pay. To invoice your company, enter its name and GSTIN at checkout."
+      }
     },
     {
       "q": "Does my plan renew automatically?",

@@ -35,7 +35,8 @@ def resolves(path, known):
 
 def main():
     known = routes()
-    pages = sorted(glob.glob("*.html")) + sorted(glob.glob("blog/*.html"))
+    # The root pages, the blog and the regional pages (in/pricing).
+    pages = sorted(glob.glob("*.html")) + sorted(glob.glob("blog/*.html")) + sorted(glob.glob("in/*.html"))
     broken = []
     count = 0
     for page in pages:

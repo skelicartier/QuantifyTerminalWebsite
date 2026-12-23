@@ -19,6 +19,9 @@ Bing Webmaster blog, July 2025):
 - No <changefreq> or <priority>: Google and Bing both say they ignore them.
 - A page with a film gets a video entry, read from the page's own VideoObject
   structured data so the two can never disagree.
+- A page with regional versions (/pricing and /in/pricing) lists them as xhtml:link
+  alternates, read from the page's own <link rel="alternate" hreflang> tags. Every
+  alternate must be a page in the sitemap that names the same set back, itself included.
 
 To drop a page from the sitemap, move its slug to EXCLUDED with a reason. That
 stops it being submitted; it does not deindex it -- for that the page itself
@@ -34,6 +37,9 @@ from xml.sax.saxutils import escape
 
 BASE = "https://www.quantifyterminal.com"
 VIDEO_NS = "http://www.google.com/schemas/sitemap-video/1.1"
+XHTML_NS = "http://www.w3.org/1999/xhtml"
+ALTERNATE = re.compile(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">')
+QUOTE = {'"': "&quot;"}  # for attribute values, on top of escape()'s &, < and >
 
 # in the order a reader would want them
 PAGES = [
@@ -42,6 +48,7 @@ PAGES = [
     "demo-video",
     "vision",
     "pricing",
+    "in/pricing",
     "accuracy",
     "what-changed-today",
     "blog",
@@ -167,16 +174,37 @@ if unlisted:
     sys.exit("on disk but neither listed nor excluded — add it to PAGES, or a reason to "
              f"EXCLUDED: {unlisted}")
 
+def loc_of(slug):
+    return BASE + ("/" if slug == "index" else "/" + slug)
+
+
+# Regional versions: each page's hreflang alternates, held to the rules in the docstring.
+ALTERNATES = {slug: ALTERNATE.findall(head_of(slug)) for slug in PAGES}
+LOCS = {loc_of(slug): slug for slug in PAGES}
+for slug, alternates in ALTERNATES.items():
+    if not alternates:
+        continue
+    hrefs = [href for _, href in alternates]
+    if loc_of(slug) not in hrefs:
+        sys.exit(f"{slug}.html: its hreflang alternates leave the page itself out")
+    for href in hrefs:
+        if href not in LOCS:
+            sys.exit(f"{slug}.html: hreflang alternate {href} is not a page in the sitemap")
+        if ALTERNATES[LOCS[href]] != alternates:
+            sys.exit(f"{slug}.html and {LOCS[href]}.html name different hreflang alternates")
+
 lines = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<?xml-stylesheet type="text/css" href="/sitemap.css"?>',
-         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="{VIDEO_NS}">']
+         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="{VIDEO_NS}" xmlns:xhtml="{XHTML_NS}">']
 films = 0
 for slug in PAGES:
-    loc = BASE + ("/" if slug == "index" else "/" + slug)
+    loc = loc_of(slug)
     check(slug, loc)
     lines += ["  <url>",
               f"    <loc>{loc}</loc>",
               f"    <lastmod>{lastmod(slug)}</lastmod>"]
+    lines += [f'    <xhtml:link rel="alternate" hreflang="{escape(lang, QUOTE)}" href="{escape(href, QUOTE)}"/>'
+              for lang, href in ALTERNATES[slug]]
     for v in videos(slug):
         if v.get("embedUrl") == loc:
             sys.exit(f"{slug}.html: the VideoObject embedUrl is the page itself; Google rejects that")

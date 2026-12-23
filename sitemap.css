@@ -1,6 +1,12 @@
 /* How /sitemap.xml reads when a person opens it. Crawlers never load this.
    CSS, not XSLT: Chrome stops running XSLT on stable on 17 November 2026,
    and an xml-stylesheet of type text/css stays supported. */
+/* The @namespace rules come first: after any other rule (the @font-face included) a browser
+   ignores them, and every video| and xhtml| rule below goes with them. */
+@namespace url(http://www.sitemaps.org/schemas/sitemap/0.9);
+@namespace video url(http://www.google.com/schemas/sitemap-video/1.1);
+@namespace xhtml url(http://www.w3.org/1999/xhtml);
+
 @font-face {
   font-family: "Space Grotesk";
   font-style: normal;
@@ -8,8 +14,10 @@
   font-display: swap;
   src: url("/Public/fonts/space-grotesk-latin-wght.woff2") format("woff2");
 }
-@namespace url(http://www.sitemaps.org/schemas/sitemap/0.9);
-@namespace video url(http://www.google.com/schemas/sitemap-video/1.1);
+
+/* A page's regional versions (hreflang alternates) are for crawlers; the list shows each
+   regional page as its own entry already. */
+xhtml|link { display: none; }
 
 urlset {
   display: block;

@@ -22,7 +22,8 @@ INLINE = re.compile(r"<script(?P<attrs>[^>]*)>(?P<body>.*?)</script>", re.S)
 
 
 def inline_scripts():
-    for path in sorted(glob.glob("*.html")) + sorted(glob.glob("blog/*.html")):
+    # The root pages, the blog and the regional pages (in/pricing).
+    for path in sorted(glob.glob("*.html")) + sorted(glob.glob("blog/*.html")) + sorted(glob.glob("in/*.html")):
         text = open(path, encoding="utf-8").read()
         for m in INLINE.finditer(text):
             attrs = m.group("attrs")
