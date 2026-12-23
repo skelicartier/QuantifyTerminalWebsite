@@ -8350,7 +8350,7 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
    GROUND
    The dark grainy ground, the console sign-in's own, held still: broad, soft
    fields of grey light on near-black under fine grain, with no hue. It is the
-   top strip, the footer and the home page's first screen.
+   top strip and the footer.
 
    Two files, both written by tools/build-ground.py. The fields are drawn at a
    quarter of their size and shown at a fixed scale, so they are the same size
@@ -8374,107 +8374,3 @@ a.benefit-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
 /* The canvas behind the page is the strip's colour, so the strip reads as
    running off the top of the window and the footer off the bottom. */
 html:has(.minimal) { background: var(--ground); }
-
-/* --- The first screen: the header and the hero on the ground ---------------
-   A full-width block round the hero, pulled up under the header (which is
-   transparent there) so the two share one ground. Inside it the page's inks
-   turn over: white text, quiet white rules, and the buttons inverted. */
-.first-screen {
-  --text: #ffffff;
-  --muted: rgba(255, 255, 255, 0.72);
-  --quiet: rgba(255, 255, 255, 0.56);
-  --line: rgba(255, 255, 255, 0.22);
-  --rule-dash: rgba(255, 255, 255, 0.2);
-  --rule-line: rgba(255, 255, 255, 0.16);
-  --dash-h: linear-gradient(to right, var(--rule-dash) 0 4px, transparent 4px 8px);
-  --dash-v: linear-gradient(to bottom, var(--rule-dash) 0 4px, transparent 4px 8px);
-  position: relative;
-  isolation: isolate;
-  margin-top: -64px;
-  padding-top: 64px;
-  padding-bottom: 24px;
-  color: var(--text);
-  background-color: var(--ground);
-  /* The top is held dark under the header, and the fields are left to show
-     lower down and toward the sides. */
-  background-image:
-    linear-gradient(180deg, rgba(5, 5, 5, 0.7) 0, rgba(5, 5, 5, 0) 260px),
-    var(--ground-fields);
-  background-size: auto, var(--ground-fields-size);
-  background-position: 0 0, 28% 8%;
-  background-repeat: no-repeat;
-}
-.first-screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--ground-grain-layers);
-  pointer-events: none;
-}
-@media (min-width: 1024px) {
-  .first-screen { margin-top: -80px; padding-top: 80px; padding-bottom: 40px; }
-}
-/* The ground's own lower edge closes the hero, so its dashed rule goes. */
-.minimal .first-screen .hero-solo-inner::after { content: none; }
-
-.minimal .first-screen .btn {
-  border-color: rgba(255, 255, 255, 0.32);
-  background: transparent;
-  color: #ffffff;
-}
-.minimal .first-screen .btn:hover {
-  border-color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
-}
-.minimal .first-screen .btn.primary {
-  border-color: #ffffff;
-  background: #ffffff;
-  color: #0b0e17;
-}
-.minimal .first-screen .btn.primary:hover {
-  border-color: #e6e7ea;
-  background: #e6e7ea;
-}
-.minimal .first-screen .btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
-
-/* --- The header over it ------------------------------------------------------
-   On the home page the header is on the ground until the first screen has
-   scrolled up past it (main.js then adds .is-on-light), and goes back to the
-   white page's header when the menu is open, since the menu is white. Once
-   stuck, it is the ground itself, so nothing shows through it. */
-.minimal:has(.first-screen) .hdr:not(.is-on-light):not(:has([aria-expanded="true"])) {
-  --text: #ffffff;
-  --muted: rgba(255, 255, 255, 0.7);
-  --bg: var(--ground);
-  --dash-h: linear-gradient(to right, rgba(255, 255, 255, 0.16) 0 4px, transparent 4px 8px);
-}
-.minimal:has(.first-screen) .hdr.is-stuck:not(.is-on-light):not(:has([aria-expanded="true"])) {
-  background: var(--ground-grain-layers), var(--ground);
-}
-/* The strip and the header are one dark block here, so a hairline marks
-   where the strip ends. */
-.minimal:has(.first-screen) .topbar-bar { box-shadow: inset 0 -1px rgba(255, 255, 255, 0.08); }
-
-/* --- The enterprise box on /pricing: the same ground, a smaller part of it. */
-.pr-ent {
-  position: relative;
-  isolation: isolate;
-  background-color: var(--ground);
-  background-image: var(--ground-grain), var(--ground-fields);
-  background-size: var(--ground-grain-size), var(--ground-fields-size);
-  background-position: var(--ground-grain-at), 72% 30%;
-  background-repeat: repeat, repeat, no-repeat;
-}
-.minimal .pr-ent-pilot { color: rgba(255, 255, 255, 0.72); }
-.pr-ent-list li { color: rgba(255, 255, 255, 0.88); }
-.pr-ent-list li,
-.pr-ent-list li:last-child {
-  --ent-dash: linear-gradient(to right, rgba(255, 255, 255, 0.18) 0 4px, transparent 4px 8px);
-  background: var(--ent-dash) left top / 8px 1px repeat-x;
-}
-.pr-ent-list li:last-child {
-  background:
-    var(--ent-dash) left top / 8px 1px repeat-x,
-    var(--ent-dash) left bottom / 8px 1px repeat-x;
-}
