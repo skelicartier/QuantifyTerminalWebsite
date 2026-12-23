@@ -286,15 +286,9 @@ def block_head(cat, region):
 
 
 def block_regions(cat, region):
-    """The region chooser: one link per region, the page's own marked as current. Each link
-    keeps its address in data-region so the page script can carry the chosen interval."""
-    links = []
-    for r in cat["regions"]:
-        href = html.escape(r["link"])
-        current = ' aria-current="page"' if r["key"] == region["key"] else ""
-        links.append(f'              <a href="{href}" data-region="{href}"{current}>{html.escape(r["label"])}</a>')
-    return ('            <nav class="pr-seg pr-region" aria-label="Region and currency">\n'
-            + "\n".join(links) + "\n            </nav>")
+    """No region chooser (the founder, 23 Dec 2026): the visitor's country picks the page and
+    its currency, through the redirects in vercel.json. The block stays empty."""
+    return ""
 
 
 def card(cat, plan, region):
@@ -620,9 +614,8 @@ def check_page(text, cat, region):
         problems.append(f"hreflang alternates {alternates}, not {expected}")
     if f'<html lang="{region["lang"]}">' not in text:
         problems.append(f'no <html lang="{region["lang"]}">')
-    current = re.findall(r'<a href="([^"]+)" data-region="[^"]*" aria-current="page">', text)
-    if current != [html.escape(region["link"])]:
-        problems.append(f"the region chooser marks {current} as current, not {region['link']}")
+    if "data-region=" in text or "pr-region" in text:
+        problems.append("a region chooser on the page: the visitor's country picks the currency")
     if problems:
         sys.exit(f"{region['file']}: " + "; ".join(problems))
 
@@ -645,6 +638,14 @@ def check_redirects(cat):
         if len(found) != 1:
             sys.exit(f"vercel.json: needs one temporary redirect from {home['path']} to {r['path']} when "
                      f"x-vercel-ip-country is {r['country']} and the query has no region")
+        # And back: a visitor from elsewhere who lands on a region's page is sent to the
+        # default page, so nobody sees a currency that is not theirs.
+        back = [x for x in rules if x.get("source") == r["path"] and x.get("destination") == home["path"]
+                and want in (x.get("missing") or []) and {"type": "query", "key": "region"} in (x.get("missing") or [])
+                and x.get("permanent") is False]
+        if len(back) != 1:
+            sys.exit(f"vercel.json: needs one temporary redirect from {r['path']} to {home['path']} when "
+                     f"x-vercel-ip-country is not {r['country']} and the query has no region")
 
 
 def check_data(cat):

@@ -773,10 +773,7 @@
     },
     {
       "q": "Which currencies can I pay in?",
-      "a": {
-        "global": "Prices on this page are in US dollars, with no GST added. Customers in India pay in Indian rupees, plus 18% GST, and have their own pricing page. Your order summary shows the full amount before you pay.",
-        "in": "Prices on this page are in Indian rupees, and 18% GST is added at checkout. Customers outside India pay in US dollars, with no GST added. Your order summary shows the full amount before you pay."
-      }
+      "a": "Prices are shown in your currency. Customers in India pay in Indian rupees, plus 18% GST; customers elsewhere pay in US dollars, with no GST added. Your order summary shows the full amount before you pay."
     },
     {
       "q": "How can I pay?",

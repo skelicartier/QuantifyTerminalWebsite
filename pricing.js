@@ -1,15 +1,14 @@
 /* The Monthly/Yearly switch on the pricing pages.
  *
  * Each region has its own page in its own currency: /pricing in US dollars, /in/pricing in
- * Indian rupees plus GST. The currency is the page's, never guessed here; changing it is a
- * link to the other page (the region chooser), which works with this script off.
+ * Indian rupees plus GST. The visitor's country picks the page (vercel.json redirects); the
+ * currency is the page's, never guessed here, and there is no region chooser.
  *
  * Every figure comes from the JSON that tools/build-pricing.py writes into the page
  * (#qt-pricing) from tools/pricing.json; nothing here holds a price, and nothing is
  * fetched. The page is already correct with this script off: it shows Monthly.
  *
- * ?interval=year opens the page on Yearly. The region links carry the period chosen, so
- * moving between regions keeps it. Nothing is stored: no cookie, no local storage.
+ * ?interval=year opens the page on Yearly. Nothing is stored: no cookie, no local storage.
  */
 (function () {
   "use strict";
