@@ -67,9 +67,10 @@ print(json.dumps(doc, ensure_ascii=False))
 
 
 def from_backend(path):
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
-    run = subprocess.run([sys.executable, "-I", "-c", _BACKEND_DOCUMENT, os.path.abspath(path)],
-                         capture_output=True, text=True, env=env)
+    # -B, not PYTHONDONTWRITEBYTECODE: -I ignores every PYTHON* variable, so the variable alone
+    # let the backend's modules leave __pycache__ files in its tree.
+    run = subprocess.run([sys.executable, "-I", "-B", "-c", _BACKEND_DOCUMENT, os.path.abspath(path)],
+                         capture_output=True, text=True)
     if run.returncode != 0:
         print(f"could not build the backend catalogue from {path}:\n{run.stderr.strip()}", file=sys.stderr)
         sys.exit(2)
