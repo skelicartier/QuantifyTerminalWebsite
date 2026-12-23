@@ -4,10 +4,12 @@
  * (#qt-pricing) from tools/pricing.json; nothing here holds a price, and nothing is
  * fetched. The page is already correct with this script off: it shows Monthly in INR.
  *
- * Currency: ?currency= wins when it names a currency on sale; otherwise the catalogue's
- * default (INR). data.currencies lists only the currencies on sale, so a currency that is
- * not sold yet (USD, until international payments are approved) is never selected, never
- * put in a sign-up link, and the currency switch stays hidden while only one is on sale.
+ * Currency: ?currency= wins when it names a currency on sale; otherwise a visitor whose
+ * clock is not on Indian time sees US dollars (buyers outside India pay in dollars, with no
+ * GST), and everyone else the catalogue's default (INR). Either can be switched by hand.
+ * data.currencies lists only the currencies on sale, so a currency that is not sold is never
+ * selected, never put in a sign-up link, and the currency switch stays hidden while only one
+ * is on sale.
  */
 (function () {
   "use strict";
@@ -23,10 +25,20 @@
     return params ? (params.get(name) || "").trim() : "";
   }
 
+  // Indian time zones: anyone else is most likely buying from outside India.
+  var INDIA_ZONES = ["Asia/Kolkata", "Asia/Calcutta"];
+
+  function localCurrency() {
+    var zone = "";
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { zone = ""; }
+    if (zone && INDIA_ZONES.indexOf(zone) === -1 && data.currencies.indexOf("USD") !== -1) return "USD";
+    return data.default;
+  }
+
   function guessCurrency() {
     var asked = param("currency").toUpperCase();
     if (data.currencies.indexOf(asked) !== -1) return asked;
-    return data.default;
+    return localCurrency();
   }
 
   var state = {

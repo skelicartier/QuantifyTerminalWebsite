@@ -7,9 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pricing: Terminal and Terminal Pro | Quantify Terminal</title>
   <!-- pricing:head (written by tools/build-pricing.py from tools/pricing.json; do not edit by hand) -->
-  <meta name="description" content="Terminal ₹24,999 a month + GST. Terminal Pro ₹33,499 a month + GST. Yearly plans: 2 months free. Enterprise pricing for teams of five or more.">
-  <meta property="og:description" content="Terminal ₹24,999 a month + GST. Terminal Pro ₹33,499 a month + GST. Yearly plans: 2 months free. Enterprise pricing for teams of five or more.">
-  <meta name="twitter:description" content="Terminal ₹24,999 a month + GST. Terminal Pro ₹33,499 a month + GST. Yearly plans: 2 months free. Enterprise pricing for teams of five or more.">
+  <meta name="description" content="Terminal ₹24,999 a month + GST ($299). Terminal Pro ₹33,499 a month + GST ($399). Yearly plans: 2 months free. Enterprise pricing for teams of five or more.">
+  <meta property="og:description" content="Terminal ₹24,999 a month + GST ($299). Terminal Pro ₹33,499 a month + GST ($399). Yearly plans: 2 months free. Enterprise pricing for teams of five or more.">
+  <meta name="twitter:description" content="Terminal ₹24,999 a month + GST ($299). Terminal Pro ₹33,499 a month + GST ($399). Yearly plans: 2 months free. Enterprise pricing for teams of five or more.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,6 +58,36 @@
               "unitText": "YEAR",
               "valueAddedTaxIncluded": false
             }
+          },
+          {
+            "@type": "Offer",
+            "name": "Terminal, monthly, USD",
+            "price": 299,
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.quantifyterminal.com/pricing#terminal",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 299,
+              "priceCurrency": "USD",
+              "billingDuration": "P1M",
+              "unitText": "MONTH"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Terminal, yearly, USD",
+            "price": 2990,
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.quantifyterminal.com/pricing#terminal",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 2990,
+              "priceCurrency": "USD",
+              "billingDuration": "P1Y",
+              "unitText": "YEAR"
+            }
           }
         ]
       },
@@ -104,6 +134,36 @@
               "billingDuration": "P1Y",
               "unitText": "YEAR",
               "valueAddedTaxIncluded": false
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Terminal Pro, monthly, USD",
+            "price": 399,
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://www.quantifyterminal.com/pricing#terminal-pro",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 399,
+              "priceCurrency": "USD",
+              "billingDuration": "P1M",
+              "unitText": "MONTH"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Terminal Pro, yearly, USD",
+            "price": 3990,
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/PreOrder",
+            "url": "https://www.quantifyterminal.com/pricing#terminal-pro",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 3990,
+              "priceCurrency": "USD",
+              "billingDuration": "P1Y",
+              "unitText": "YEAR"
             }
           }
         ]
@@ -159,7 +219,15 @@
         "name": "Do prices include GST?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Prices are shown before 18% GST, which is added at checkout and shown in your order summary before you pay."
+          "text": "Prices in rupees are shown before 18% GST, which is added at checkout and shown in your order summary before you pay. Prices in US dollars, for buyers outside India, have no GST added."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I buy from outside India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Buyers outside India pay in US dollars by international card through Razorpay, with no Indian GST: Terminal is $299 a month or $2,990 a year. Your invoice is issued in US dollars as an export of services."
         }
       },
       {
@@ -248,7 +316,7 @@
               <button type="button" data-interval="month" aria-pressed="true">Monthly</button>
               <button type="button" data-interval="year" aria-pressed="false">Yearly <span class="pr-save">2 months free</span></button>
             </div>
-            <div class="pr-seg" role="group" aria-label="Currency">
+            <div class="pr-seg" role="group" aria-label="Currency" data-pr-currency>
               <button type="button" data-currency="USD" aria-pressed="true">USD $</button>
               <button type="button" data-currency="INR" aria-pressed="false">INR &#8377;</button>
             </div>
@@ -692,7 +760,8 @@
         <ul class="rule-list pr-faq">
           <!-- pricing:faq (written by tools/build-pricing.py from tools/pricing.json; do not edit by hand) -->
           <li><strong>Can I buy today?</strong><span>Yes. Choose your plan, create your account and pay through Razorpay; your account opens as soon as your payment is confirmed. For a pilot for your fund, write to sales@mail.quantifyterminal.com.</span></li>
-          <li><strong>Do prices include GST?</strong><span>Prices are shown before 18% GST, which is added at checkout and shown in your order summary before you pay.</span></li>
+          <li><strong>Do prices include GST?</strong><span>Prices in rupees are shown before 18% GST, which is added at checkout and shown in your order summary before you pay. Prices in US dollars, for buyers outside India, have no GST added.</span></li>
+          <li><strong>Can I buy from outside India?</strong><span>Yes. Buyers outside India pay in US dollars by international card through Razorpay, with no Indian GST: Terminal is $299 a month or $2,990 a year. Your invoice is issued in US dollars as an export of services.</span></li>
           <li><strong>Can I get a GST invoice for my company?</strong><span>Yes. Enter your company name and GSTIN at checkout, and the tax invoice is issued to your business and emailed to you as soon as you pay.</span></li>
           <li><strong>Can I cancel anytime?</strong><span>There is nothing to cancel. Each payment covers one month or one year, and nothing renews automatically. To keep access after that, you pay again.</span></li>
           <li><strong>Can I get a refund?</strong><span>Once a paid period has started, it is not refunded. A duplicate or failed charge, or a payment for which we could not give you access, is always refunded in full, to the way you paid, within 5 to 7 working days of approval. Write to support@quantifyterminal.com with your payment ID. The Refund and Cancellation Policy has the details.</span></li>
@@ -761,7 +830,7 @@
   </footer>
 
   <!-- pricing:data (written by tools/build-pricing.py from tools/pricing.json; do not edit by hand) -->
-  <script type="application/json" id="qt-pricing">{"signup":"https://console.quantifyterminal.com/signup","currencies":["INR"],"default":"INR","symbols":{"INR":"₹","USD":"$"},"per":{"INR":{"month":"/ month + GST","year":"/ year + GST"},"USD":{"month":"/ month","year":"/ year"}},"plans":{"terminal":{"amounts":{"INR":{"month":24999,"year":249990},"USD":{"month":299,"year":2990}},"billing":{"month":"One payment for a month; nothing renews automatically.","year":"One payment for a year, 2 months free; nothing renews automatically."}},"terminal-pro":{"amounts":{"INR":{"month":33499,"year":334990},"USD":{"month":399,"year":3990}},"billing":{"month":"One payment for a month; nothing renews automatically.","year":"One payment for a year, 2 months free; nothing renews automatically."}}},"addons":{"mutual_funds":{"INR":999,"USD":12},"dividend_tracker":{"INR":999,"USD":12},"insider_trading":{"INR":1499,"USD":19},"bond_market":{"INR":1999,"USD":25},"options_chain":{"INR":2999,"USD":39},"derivatives":{"INR":2999,"USD":39},"ai_plus":{"INR":4999,"USD":59},"extra_research":{"INR":4999,"USD":59},"extra_portfolios":{"INR":999,"USD":12},"api_access":{"INR":7999,"USD":99}}}</script>
+  <script type="application/json" id="qt-pricing">{"signup":"https://console.quantifyterminal.com/signup","currencies":["INR","USD"],"default":"INR","symbols":{"INR":"₹","USD":"$"},"per":{"INR":{"month":"/ month + GST","year":"/ year + GST"},"USD":{"month":"/ month","year":"/ year"}},"plans":{"terminal":{"amounts":{"INR":{"month":24999,"year":249990},"USD":{"month":299,"year":2990}},"billing":{"month":"One payment for a month; nothing renews automatically.","year":"One payment for a year, 2 months free; nothing renews automatically."}},"terminal-pro":{"amounts":{"INR":{"month":33499,"year":334990},"USD":{"month":399,"year":3990}},"billing":{"month":"One payment for a month; nothing renews automatically.","year":"One payment for a year, 2 months free; nothing renews automatically."}}},"addons":{"mutual_funds":{"INR":999,"USD":12},"dividend_tracker":{"INR":999,"USD":12},"insider_trading":{"INR":1499,"USD":19},"bond_market":{"INR":1999,"USD":25},"options_chain":{"INR":2999,"USD":39},"derivatives":{"INR":2999,"USD":39},"ai_plus":{"INR":4999,"USD":59},"extra_research":{"INR":4999,"USD":59},"extra_portfolios":{"INR":999,"USD":12},"api_access":{"INR":7999,"USD":99}}}</script>
   <!-- /pricing:data -->
   <script src="/pricing.js" defer></script>
   <script src="/main.js"></script>

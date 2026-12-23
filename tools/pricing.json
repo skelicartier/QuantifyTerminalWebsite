@@ -13,10 +13,10 @@
       "symbol": "$",
       "tax_note": "",
       "gst_rate": 0,
-      "purchasable": false
+      "purchasable": true
     }
   },
-  "_purchasable": "A currency with purchasable false is not sold yet (US-dollar payments wait for Razorpay to approve international payments, 19 Dec 2026): the page offers no switch to it, no button links to it and the structured data has no offer in it. The default currency must be purchasable.",
+  "_purchasable": "A currency with purchasable false is not sold yet: the page offers no switch to it, no button links to it and the structured data has no offer in it. The default currency must be purchasable. US dollars went on sale on 23 Dec 2026, when Razorpay enabled international cards for the account.",
   "_prices": "INR prices are before 18% GST; USD prices carry no GST. Both exactly as the founder wrote them on 30 Nov 2026.",
   "yearly_months_charged": 10,
   "_yearly": "Yearly = 10 x the monthly price, billed upfront, labelled '2 months free'.",
@@ -744,7 +744,11 @@
     },
     {
       "q": "Do prices include GST?",
-      "a": "Prices are shown before 18% GST, which is added at checkout and shown in your order summary before you pay."
+      "a": "Prices in rupees are shown before 18% GST, which is added at checkout and shown in your order summary before you pay. Prices in US dollars, for buyers outside India, have no GST added."
+    },
+    {
+      "q": "Can I buy from outside India?",
+      "a": "Yes. Buyers outside India pay in US dollars by international card through Razorpay, with no Indian GST: Terminal is $299 a month or $2,990 a year. Your invoice is issued in US dollars as an export of services."
     },
     {
       "q": "Can I get a GST invoice for my company?",
