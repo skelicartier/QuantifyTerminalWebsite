@@ -4,21 +4,37 @@
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.querySelector("[data-next-version]");
 
-  function rise() {
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".library-grid .image-card"));
-    if (calm || !("IntersectionObserver" in window) || window.innerWidth < 1025) return;
+  // the designs: one kind of page at a time, or all of them
+  function designs() {
+    var home = document.querySelector("[data-designs]");
+    if (!home) return;
+    var buttons = Array.prototype.slice.call(home.querySelectorAll("[data-family]"));
+    var parts = Array.prototype.slice.call(home.querySelectorAll("[data-plans]"));
+    var strip = home.querySelector(".plans-tabs");
+    function show(kind, moved) {
+      buttons.forEach(function (b) {
+        var on = b.getAttribute("data-family") === kind;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on && moved) strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+      });
+      parts.forEach(function (part) { part.hidden = kind !== "all" && part.getAttribute("data-plans") !== kind; });
+    }
+    buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-family"), true); }); });
+    show(parts[0].getAttribute("data-plans"));
+
+    if (calm || !("IntersectionObserver" in window)) return;
     var watch = new IntersectionObserver(function (seen) {
       var turn = 0;
       seen.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.style.transitionDelay = turn++ * 70 + "ms";
+        if (!entry.isIntersecting) { entry.target.classList.remove("has-risen"); entry.target.style.transitionDelay = "0ms"; return; }
+        entry.target.style.transitionDelay = Math.min(turn++, 8) * 60 + "ms";
         entry.target.classList.add("has-risen");
-        watch.unobserve(entry.target);
       });
-    }, { rootMargin: "0px 0px -6% 0px" });
-    cards.forEach(function (card) { card.classList.add("rises"); watch.observe(card); });
+    }, { rootMargin: "80px 0px 80px 0px" });
+    home.querySelectorAll(".plan").forEach(function (card) { card.classList.add("rises"); watch.observe(card); });
   }
-  rise();
+  designs();
   if (!root) return;
 
   var HOLD = 6500;

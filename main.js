@@ -18,7 +18,7 @@
 
   function setupLightbox() {
     var images = Array.prototype.slice.call(
-      document.querySelectorAll(".library-grid img, .image-grid img, .media-panel img, .next-rows img, .next-slide")
+      document.querySelectorAll(".library-grid img, .image-grid img, .media-panel img, .next-rows img, .next-slide, .plans img")
     );
     if (!images.length) return;
 
@@ -29,7 +29,9 @@
     overlay.setAttribute("aria-hidden", "true");
     overlay.innerHTML =
       '<button class="lightbox-close" type="button" aria-label="Close image">×</button>' +
-      "<figure><img alt=\"\"><figcaption></figcaption></figure>";
+      "<figure><img alt=\"\"><figcaption></figcaption></figure>" +
+      '<button class="lightbox-step is-back" type="button" aria-label="Previous image">\u2039</button>' +
+      '<button class="lightbox-step is-on" type="button" aria-label="Next image">\u203a</button>';
     document.body.appendChild(overlay);
 
     var bigImg = overlay.querySelector("img");
@@ -52,9 +54,29 @@
       bigImg.setAttribute("src", "");
     }
 
+    // the arrows go through the pictures of the same part of the page
+    var current = null;
+    function step(by) {
+      var home = current && current.closest("section");
+      var row = images.filter(function (img) {
+        return img.closest("section") === home && (img.classList.contains("next-slide") || img.offsetParent !== null);
+      });
+      if (row.length < 2) return;
+      current = row[(row.indexOf(current) + by + row.length) % row.length];
+      openImage(current.getAttribute("data-full") || current.getAttribute("src") || current.getAttribute("data-src"), current.getAttribute("alt"));
+    }
+    overlay.querySelector(".is-back").addEventListener("click", function () { step(-1); });
+    overlay.querySelector(".lightbox-step.is-on").addEventListener("click", function () { step(1); });
+    document.addEventListener("keydown", function (event) {
+      if (!overlay.classList.contains("is-open")) return;
+      if (event.key === "ArrowRight") step(1);
+      if (event.key === "ArrowLeft") step(-1);
+    });
+
     images.forEach(function (img) {
       img.classList.add("gallery-zoom");
       img.addEventListener("click", function () {
+        current = images.indexOf(img) >= 0 ? img : null;
         openImage(img.getAttribute("data-full") || img.getAttribute("src"), img.getAttribute("alt"));
       });
     });
