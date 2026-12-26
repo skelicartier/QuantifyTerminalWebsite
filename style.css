@@ -507,6 +507,13 @@ h3 {
   gap: 12px;
 }
 
+/* The first screens are shown large enough to read */
+@media (min-width: 1025px) {
+  .library-grid .image-card.wide {
+    grid-column: span 2;
+  }
+}
+
 /* "and much more" closing text in the screenshot library */
 .more-card {
   display: flex;
