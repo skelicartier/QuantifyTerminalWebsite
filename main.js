@@ -18,7 +18,7 @@
 
   function setupLightbox() {
     var images = Array.prototype.slice.call(
-      document.querySelectorAll(".library-grid img, .image-grid img, .media-panel img")
+      document.querySelectorAll(".library-grid img, .image-grid img, .media-panel img, .next-rows img, .next-slide")
     );
     if (!images.length) return;
 
@@ -55,7 +55,7 @@
     images.forEach(function (img) {
       img.classList.add("gallery-zoom");
       img.addEventListener("click", function () {
-        openImage(img.getAttribute("src"), img.getAttribute("alt"));
+        openImage(img.getAttribute("data-full") || img.getAttribute("src"), img.getAttribute("alt"));
       });
     });
 
