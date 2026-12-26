@@ -1,40 +1,52 @@
-/* The next version on the product page: a stage that turns its own pages, two belts of pictures, and cards that rise
-   as they come into view. Everything stands still for people who ask for less motion, and one button stops it for anyone. */
+/* The next version on the product page: a stage that turns its own pages, and every other picture by kind, rising
+   as it comes into view. Everything stands still for people who ask for less motion, and one button stops it for anyone. */
 (function () {
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.querySelector("[data-next-version]");
 
-  // the designs: one kind of page at a time, or all of them
-  function designs() {
+  // every picture is on the page: the bar goes to a kind and says which one is on show
+  function pages() {
     var home = document.querySelector("[data-designs]");
     if (!home) return;
-    var buttons = Array.prototype.slice.call(home.querySelectorAll("[data-family]"));
-    var parts = Array.prototype.slice.call(home.querySelectorAll("[data-plans]"));
     var strip = home.querySelector(".plans-tabs");
-    function show(kind, moved) {
-      buttons.forEach(function (b) {
-        var on = b.getAttribute("data-family") === kind;
-        b.classList.toggle("is-on", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-        if (on && moved) strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+    var links = Array.prototype.slice.call(strip.querySelectorAll("[data-family]"));
+    var parts = Array.prototype.slice.call(home.querySelectorAll("[data-plans]"));
+    var now = -1, due = false;
+    function look() {
+      due = false;
+      var line = strip.getBoundingClientRect().bottom + window.innerHeight * 0.3, at = 0;
+      parts.forEach(function (part, n) { if (part.getBoundingClientRect().top <= line) at = n; });
+      if (at === now) return;
+      now = at;
+      links.forEach(function (link, n) {
+        link.classList.toggle("is-on", n === at);
+        if (n === at) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current");
       });
-      parts.forEach(function (part) { part.hidden = kind !== "all" && part.getAttribute("data-plans") !== kind; });
+      strip.scrollTo({ left: links[at].offsetLeft - (strip.clientWidth - links[at].offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
     }
-    buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-family"), true); }); });
-    show(parts[0].getAttribute("data-plans"));
+    links.forEach(function (link, n) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        parts[n].scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      });
+    });
+    window.addEventListener("scroll", function () { if (!due) { due = true; window.requestAnimationFrame(look); } }, { passive: true });
+    window.addEventListener("resize", look);
+    look();
 
     if (calm || !("IntersectionObserver" in window)) return;
     var watch = new IntersectionObserver(function (seen) {
       var turn = 0;
       seen.forEach(function (entry) {
-        if (!entry.isIntersecting) { entry.target.classList.remove("has-risen"); entry.target.style.transitionDelay = "0ms"; return; }
-        entry.target.style.transitionDelay = Math.min(turn++, 8) * 60 + "ms";
+        if (!entry.isIntersecting) return;
+        entry.target.style.transitionDelay = Math.min(turn++, 5) * 60 + "ms";
         entry.target.classList.add("has-risen");
+        watch.unobserve(entry.target);
       });
-    }, { rootMargin: "80px 0px 80px 0px" });
+    }, { rootMargin: "160px 0px 160px 0px" });
     home.querySelectorAll(".plan").forEach(function (card) { card.classList.add("rises"); watch.observe(card); });
   }
-  designs();
+  pages();
   if (!root) return;
 
   var HOLD = 6500;
@@ -72,16 +84,8 @@
   frame.addEventListener("mouseleave", function () { held = false; run(); });
   document.addEventListener("visibilitychange", run);
 
-  // the belts are doubled so that they can turn without an end
   if (!calm) {
     root.classList.add("is-moving");
-    root.querySelectorAll(".next-belt").forEach(function (belt) {
-      Array.prototype.slice.call(belt.children).forEach(function (figure) {
-        var twin = figure.cloneNode(true);
-        twin.setAttribute("aria-hidden", "true");
-        belt.appendChild(twin);
-      });
-    });
     pause.addEventListener("click", function () {
       stopped = !stopped;
       root.classList.toggle("is-stopped", stopped);
